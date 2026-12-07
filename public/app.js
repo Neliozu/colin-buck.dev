@@ -1,9 +1,9 @@
 const STATUS_LABELS = {
-  all: "Alle",
-  active: "Aktiv",
-  planned: "Geplant",
-  paused: "Pausiert",
-  completed: "Fertig",
+  all: "ALLE",
+  active: "AKTIV",
+  planned: "GEPLANT",
+  paused: "PAUSIERT",
+  completed: "FERTIG",
 };
 
 const state = {
@@ -14,24 +14,23 @@ const state = {
 
 const els = {
   siteTitle: document.getElementById("siteTitle"),
-  heroTitle: document.getElementById("heroTitle"),
+  aboutRole: document.getElementById("aboutRole"),
+  aboutBio: document.getElementById("aboutBio"),
+  statusText: document.getElementById("statusText"),
+  emailLink: document.getElementById("emailLink"),
+  copyEmailBtn: document.getElementById("copyEmailBtn"),
+  aboutLocation: document.getElementById("aboutLocation"),
+  socialList: document.getElementById("socialList"),
+  footerCopy: document.getElementById("footerCopy"),
+  footerUpdated: document.getElementById("footerUpdated"),
   heroSubtitle: document.getElementById("heroSubtitle"),
-  introMeta: document.getElementById("introMeta"),
+  telemetryStats: document.getElementById("telemetryStats"),
   statusFilters: document.getElementById("statusFilters"),
   projectSearch: document.getElementById("projectSearch"),
   projectsGrid: document.getElementById("projectsGrid"),
   emptyState: document.getElementById("emptyState"),
   infosGrid: document.getElementById("infosGrid"),
-  aboutRole: document.getElementById("aboutRole"),
-  aboutBio: document.getElementById("aboutBio"),
   focusList: document.getElementById("focusList"),
-  locationRow: document.getElementById("locationRow"),
-  aboutLocation: document.getElementById("aboutLocation"),
-  emailLink: document.getElementById("emailLink"),
-  copyEmailBtn: document.getElementById("copyEmailBtn"),
-  socialList: document.getElementById("socialList"),
-  footerCopy: document.getElementById("footerCopy"),
-  footerUpdated: document.getElementById("footerUpdated"),
   themeToggle: document.getElementById("themeToggle"),
   dialog: document.getElementById("projectDialog"),
   dialogCloseBtn: document.getElementById("dialogCloseBtn"),
@@ -164,7 +163,7 @@ function formatDate(isoDate) {
   if (Number.isNaN(parsed.getTime())) return isoDate;
   return new Intl.DateTimeFormat("de-DE", {
     day: "2-digit",
-    month: "short",
+    month: "2-digit",
     year: "numeric",
   }).format(parsed);
 }
@@ -186,37 +185,104 @@ function el(tag, className, text) {
   return node;
 }
 
+function createSegmentedMeter(progress, status, labelText) {
+  const block = el("div", "meter-block");
+  const meta = el("div", "meter-meta");
+  meta.append(el("span", "", labelText || "FORTSCHRITT"), el("span", "", `${progress}%`));
+
+  const segs = el("div", "meter-segments");
+  segs.setAttribute("role", "progressbar");
+  segs.setAttribute("aria-valuenow", String(progress));
+  segs.setAttribute("aria-valuemin", "0");
+  segs.setAttribute("aria-valuemax", "100");
+
+  const filledCount = Math.round(Math.max(0, Math.min(100, progress)) / 10);
+  const fillClass =
+    status === "active"
+      ? "meter-seg--active"
+      : status === "completed"
+        ? "meter-seg--completed"
+        : "meter-seg--filled";
+
+  for (let i = 0; i < 10; i++) {
+    segs.append(el("span", `meter-seg ${i < filledCount ? fillClass : ""}`));
+  }
+
+  block.append(meta, segs);
+  return block;
+}
+
 /* ==========================================================================
    Renderers
    ========================================================================== */
-function renderIntro(data) {
-  document.title = `${data.profile.name} — Projekte & Infos`;
-  els.siteTitle.textContent = data.site.title;
-  els.heroTitle.textContent = `${data.profile.name} — Projekte & Notizen`;
-  els.heroSubtitle.textContent = data.site.subtitle;
+function renderRailAndHeader(data) {
+  const { profile, site, projects } = data;
+  document.title = `${profile.name.toUpperCase()} // PROJEKTE`;
+  els.siteTitle.textContent = profile.name;
+  els.aboutRole.textContent = profile.role;
+  els.aboutBio.textContent = profile.bio;
+  els.statusText.textContent = profile.statusText;
+  els.heroSubtitle.textContent = site.subtitle;
 
-  const projects = data.projects;
-  const active = projects.filter((p) => p.status === "active").length;
-  const completed = projects.filter((p) => p.status === "completed").length;
-  const planned = projects.filter((p) => p.status === "planned").length;
+  els.emailLink.textContent = profile.email;
+  els.emailLink.href = `mailto:${profile.email}`;
+  els.aboutLocation.textContent = profile.location ? `STANDORT: ${profile.location.toUpperCase()}` : "";
 
-  const items = [
-    { strong: `${active}`, text: " aktiv" },
-    { strong: `${planned}`, text: " geplant" },
-    { strong: `${completed}`, text: " fertig" },
-  ];
-
-  const metaNodes = items.map((item) => {
-    const span = el("span", "intro-meta-item");
-    span.append(el("strong", "", item.strong), document.createTextNode(item.text));
-    return span;
+  els.copyEmailBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      showToast("E-MAIL KOPIERT");
+    } catch {
+      showToast("KOPIEREN FEHLGESCHLAGEN");
+    }
   });
 
-  if (data.profile.statusText) {
-    metaNodes.push(el("span", "intro-meta-item", `· ${data.profile.statusText}`));
-  }
+  els.socialList.replaceChildren(
+    ...(profile.socialLinks ?? []).map((item) => {
+      const li = document.createElement("li");
+      const a = el("a", "rail-social-link");
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.append(
+        el("span", "", item.label),
+        el("span", "rail-social-handle", `${item.handle || ""} ↗`)
+      );
+      li.append(a);
+      return li;
+    })
+  );
 
-  els.introMeta.replaceChildren(...metaNodes);
+  const year = new Date().getFullYear();
+  els.footerCopy.textContent = `© ${year} ${profile.name.toUpperCase()}`;
+  els.footerUpdated.textContent = site.lastUpdated ? `STAND ${formatDate(site.lastUpdated)}` : "";
+
+  const active = projects.filter((p) => p.status === "active").length;
+  const planned = projects.filter((p) => p.status === "planned").length;
+  const completed = projects.filter((p) => p.status === "completed").length;
+
+  const stats = [
+    { label: "AKTIV", value: String(active).padStart(2, "0"), signal: true },
+    { label: "GEPLANT", value: String(planned).padStart(2, "0"), signal: false },
+    { label: "FERTIG", value: String(completed).padStart(2, "0"), signal: false },
+  ];
+
+  els.telemetryStats.replaceChildren(
+    ...stats.map((s) => {
+      const cell = el("div", "stat-cell");
+      cell.append(
+        el("span", "micro-label", s.label),
+        el("span", `stat-num ${s.signal ? "stat-num--signal" : ""}`, s.value)
+      );
+      return cell;
+    })
+  );
+
+  els.focusList.replaceChildren(
+    ...(profile.focusAreas ?? []).map((area, idx) =>
+      el("li", "focus-cell", `${String(idx + 1).padStart(2, "0")} / ${area}`)
+    )
+  );
 }
 
 function renderStatusFilters(projects) {
@@ -231,13 +297,9 @@ function renderStatusFilters(projects) {
 
   els.statusFilters.replaceChildren(
     ...keys.map((key) => {
-      const btn = el("button", "filter-tab");
+      const btn = el("button", "filter-key", `${STATUS_LABELS[key]} [${counts[key]}]`);
       btn.type = "button";
       btn.setAttribute("aria-pressed", String(state.statusFilter === key));
-      btn.append(
-        document.createTextNode(STATUS_LABELS[key]),
-        el("span", "filter-count", `(${counts[key]})`)
-      );
       btn.addEventListener("click", () => {
         state.statusFilter = key;
         renderStatusFilters(state.data.projects);
@@ -246,28 +308,6 @@ function renderStatusFilters(projects) {
       return btn;
     })
   );
-}
-
-function createProgressInline(progress, status, updatedAt) {
-  const wrap = el("div", "progress-inline");
-  const meta = el("div", "progress-inline-meta");
-  meta.append(
-    el("span", "", updatedAt ? formatDate(updatedAt) : "Fortschritt"),
-    el("span", "", `${progress}%`)
-  );
-
-  const bar = el("div", "progress-bar");
-  bar.setAttribute("role", "progressbar");
-  bar.setAttribute("aria-valuenow", String(progress));
-  bar.setAttribute("aria-valuemin", "0");
-  bar.setAttribute("aria-valuemax", "100");
-
-  const fill = el("div", `progress-bar-fill progress-bar-fill--${status}`);
-  fill.style.width = `${Math.max(0, Math.min(100, progress))}%`;
-
-  bar.append(fill);
-  wrap.append(meta, bar);
-  return wrap;
 }
 
 function renderProjects() {
@@ -284,70 +324,65 @@ function renderProjects() {
 
   els.projectsGrid.replaceChildren(
     ...filtered.map((project, idx) => {
-      const row = el("article", "project-row");
-      const num = el("div", "project-index", String(idx + 1).padStart(2, "0"));
+      const card = el("article", "spec-card");
 
-      const body = el("div", "project-body");
-      const headingLine = el("div", "project-heading-line");
-      const titleBtn = el("button", "project-title-btn", project.title);
-      titleBtn.type = "button";
-      titleBtn.addEventListener("click", () => openProjectDialog(project));
-
-      headingLine.append(titleBtn, el("span", "project-category", project.category ?? ""));
-      body.append(headingLine, el("p", "project-summary", project.summary));
-
-      if (project.tags?.length) {
-        body.append(el("p", "project-tags", project.tags.join(" · ")));
-      }
-
-      const aside = el("div", "project-aside");
-      aside.append(
-        el(
-          "span",
-          `status-label status-label--${project.status}`,
-          STATUS_LABELS[project.status] ?? project.status
-        ),
-        createProgressInline(project.progress ?? 0, project.status, project.updatedAt)
+      const head = el("div", "spec-head");
+      head.append(
+        el("span", "spec-code", `PRJ-${String(idx + 1).padStart(2, "0")} // ${(project.category || "").toUpperCase()}`)
       );
 
-      const detailBtn = el("button", "row-detail-btn", "Details →");
-      detailBtn.type = "button";
-      detailBtn.addEventListener("click", () => openProjectDialog(project));
-      aside.append(detailBtn);
+      const led = el("span", `led-status led-status--${project.status}`);
+      led.append(el("span", "led-dot"), document.createTextNode(STATUS_LABELS[project.status] ?? project.status));
+      head.append(led);
 
-      row.append(num, body, aside);
-      return row;
+      const title = el("h3", "spec-title", project.title);
+      const summary = el("p", "spec-summary", project.summary);
+      const meter = createSegmentedMeter(
+        project.progress ?? 0,
+        project.status,
+        `UPDATE ${formatDate(project.updatedAt)}`
+      );
+
+      const foot = el("div", "spec-foot");
+      foot.append(el("span", "spec-tags", (project.tags ?? []).join(" / ")));
+
+      const openBtn = el("button", "key-btn", "DETAILS ↗");
+      openBtn.type = "button";
+      openBtn.addEventListener("click", () => openProjectDialog(project, idx + 1));
+      foot.append(openBtn);
+
+      card.append(head, title, summary, meter, foot);
+      return card;
     })
   );
 }
 
-function openProjectDialog(project) {
+function openProjectDialog(project, num) {
+  const led = el("span", `led-status led-status--${project.status}`);
+  led.append(el("span", "led-dot"), document.createTextNode(STATUS_LABELS[project.status] ?? project.status));
+
   els.dialogMeta.replaceChildren(
-    el(
-      "span",
-      `status-label status-label--${project.status}`,
-      STATUS_LABELS[project.status] ?? project.status
-    ),
-    el("span", "", project.category ?? ""),
-    el("span", "", `Stand ${formatDate(project.updatedAt)}`)
+    el("span", "", `PRJ-${String(num).padStart(2, "0")}`),
+    led,
+    el("span", "", `STAND ${formatDate(project.updatedAt)}`)
   );
 
   els.dialogTitle.textContent = project.title;
   els.dialogDescription.textContent = project.description || project.summary;
   els.dialogProgressWrap.replaceChildren(
-    createProgressInline(project.progress ?? 0, project.status, "")
+    createSegmentedMeter(project.progress ?? 0, project.status, "FORTSCHRITT")
   );
-  els.dialogTags.textContent = project.tags?.length ? `Themen: ${project.tags.join(" · ")}` : "";
+  els.dialogTags.textContent = project.tags?.length ? `TAGS: ${project.tags.join(" / ")}` : "";
 
   const milestones = project.milestones ?? [];
   els.dialogMilestones.replaceChildren(
     ...(milestones.length
       ? milestones.map((m) => {
           const li = el("li", `milestone-item ${m.done ? "milestone-item--done" : ""}`);
-          li.append(el("span", "milestone-check", m.done ? "[x]" : "[ ]"), el("span", "", m.title));
+          li.append(el("span", "milestone-check", m.done ? "[X]" : "[ ]"), el("span", "", m.title));
           return li;
         })
-      : [el("li", "milestone-item", "Noch keine Meilensteine eingetragen.")])
+      : [el("li", "milestone-item", "Keine Meilensteine eingetragen.")])
   );
 
   const updates = project.updates ?? [];
@@ -358,26 +393,26 @@ function openProjectDialog(project) {
           li.append(el("span", "update-date", formatDate(u.date)), el("span", "", u.text));
           return li;
         })
-      : [el("li", "update-item", "Noch keine Einträge.")])
+      : [el("li", "update-item", "Keine Logbuch-Einträge.")])
   );
 
   const links = [];
   if (project.links?.demo) {
-    const a = el("a", "text-link", "Live-Demo ↗");
+    const a = el("a", "signal-link", "LIVE-DEMO ↗");
     a.href = project.links.demo;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     links.push(a);
   }
   if (project.links?.repo) {
-    const a = el("a", "text-link", "Repository ↗");
+    const a = el("a", "signal-link", "REPOSITORY ↗");
     a.href = project.links.repo;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
     links.push(a);
   }
   if (project.links?.docs) {
-    const a = el("a", "text-link", "Dokumentation ↗");
+    const a = el("a", "signal-link", "DOKUMENTATION ↗");
     a.href = project.links.docs;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
@@ -391,71 +426,27 @@ function openProjectDialog(project) {
 
 function renderInfos(infos) {
   els.infosGrid.replaceChildren(
-    ...infos.map((info) => {
-      const item = el("article", "info-item");
-      const meta = el("div", "info-meta");
-      meta.append(el("span", "", info.badge || "Info"), el("span", "", formatDate(info.updatedAt)));
+    ...infos.map((info, idx) => {
+      const card = el("article", "notice-card");
+      const top = el("div", "notice-top");
+      top.append(
+        el("span", "", `${String(idx + 1).padStart(2, "0")} // ${info.badge || "INFO"}`),
+        el("span", "", formatDate(info.updatedAt))
+      );
 
-      item.append(meta, el("h3", "info-title", info.title), el("p", "info-desc", info.description));
+      card.append(top, el("h3", "notice-title", info.title), el("p", "notice-desc", info.description));
 
       if (info.url) {
-        const link = el("a", "text-link", `${info.linkLabel || "Öffnen"} ↗`);
+        const link = el("a", "signal-link", `${(info.linkLabel || "ÖFFNEN").toUpperCase()} ↗`);
         link.href = info.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        item.append(link);
+        card.append(link);
       }
 
-      return item;
+      return card;
     })
   );
-}
-
-function renderAbout(profile, site) {
-  els.aboutRole.textContent = profile.role;
-  els.aboutBio.textContent = profile.bio;
-  els.focusList.textContent = (profile.focusAreas ?? []).join(" · ");
-
-  if (profile.location) {
-    els.aboutLocation.textContent = profile.location;
-    els.locationRow.hidden = false;
-  } else {
-    els.locationRow.hidden = true;
-  }
-
-  els.emailLink.textContent = profile.email;
-  els.emailLink.href = `mailto:${profile.email}`;
-
-  els.copyEmailBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      showToast("E-Mail kopiert");
-    } catch {
-      showToast("Kopieren nicht möglich");
-    }
-  });
-
-  els.socialList.replaceChildren(
-    ...(profile.socialLinks ?? []).map((item) => {
-      const li = document.createElement("li");
-      const a = el("a", "social-link");
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.append(
-        el("span", "social-label", item.label),
-        el("span", "social-handle", `${item.handle || ""} ↗`)
-      );
-      li.append(a);
-      return li;
-    })
-  );
-
-  const year = new Date().getFullYear();
-  els.footerCopy.textContent = `© ${year} ${profile.name}`;
-  els.footerUpdated.textContent = site.lastUpdated
-    ? `Stand: ${formatDate(site.lastUpdated)}`
-    : "";
 }
 
 /* ==========================================================================
@@ -468,11 +459,10 @@ async function init() {
     const data = await response.json();
     state.data = data;
 
-    renderIntro(data);
+    renderRailAndHeader(data);
     renderStatusFilters(data.projects);
     renderProjects();
     renderInfos(data.importantInfos ?? []);
-    renderAbout(data.profile, data.site);
 
     els.projectSearch.addEventListener("input", (event) => {
       state.searchQuery = event.target.value;
@@ -481,7 +471,7 @@ async function init() {
   } catch (error) {
     console.error("Fehler beim Laden der Projektdaten:", error);
     els.projectsGrid.replaceChildren(
-      el("p", "empty-state", "Projektdaten konnten nicht geladen werden.")
+      el("p", "empty-state", "DATEN KONNTEN NICHT GELADEN WERDEN.")
     );
   }
 }
