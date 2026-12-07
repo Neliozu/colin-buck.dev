@@ -1,0 +1,175 @@
+{
+  "site": {
+    "title": "Colin",
+    "subtitle": "Laufende Projekte, Fortschritte und ein paar gesammelte Links.",
+    "lastUpdated": "2026-12-07"
+  },
+  "profile": {
+    "name": "Colin",
+    "role": "Projekte, Code & Experimente",
+    "statusText": "Gerade in Arbeit: Projekt-Hub & Automations-Skripte",
+    "bio": "Hier halte ich fest, woran ich gerade arbeite, was schon fertig ist und welche Ideen noch in der Schublade liegen. Daneben sammle ich ein paar Links und Infos, die ich öfter teile.",
+    "location": "Deutschland",
+    "email": "kontakt@beispiel.de",
+    "focusAreas": [
+      "Web-Entwicklung",
+      "Kleine Tools & Automation",
+      "Side-Projects",
+      "Interface-Design"
+    ],
+    "socialLinks": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/",
+        "handle": "@dein-handle"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/",
+        "handle": "Dein Profil"
+      },
+      {
+        "label": "Website",
+        "url": "https://example.com/",
+        "handle": "example.com"
+      }
+    ]
+  },
+  "importantInfos": [
+    {
+      "id": "info-1",
+      "badge": "Aktuell",
+      "title": "Woran ich gerade sitze",
+      "description": "Im Moment baue ich diese Seite als zentrales Projekt-Logbuch aus und arbeite nebenbei an ein paar kleinen Automations-Skripten.",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "id": "info-2",
+      "badge": "Links",
+      "title": "Nützliche Ressourcen & Downloads",
+      "description": "Platz für öffentliche Dokumente, Demos, Roadmaps oder andere Links, die Besucher schnell finden sollen.",
+      "linkLabel": "Beispiel-Link öffnen",
+      "url": "https://example.com",
+      "updatedAt": "2026-12-05"
+    },
+    {
+      "id": "info-3",
+      "badge": "Kontakt",
+      "title": "Fragen oder Feedback",
+      "description": "Wenn dir zu einem Projekt etwas auffällt oder du dich austauschen willst, schreib mir einfach kurz per Mail.",
+      "updatedAt": "2026-12-01"
+    }
+  ],
+  "projects": [
+    {
+      "id": "projekt-hub",
+      "title": "Projekt-Hub",
+      "summary": "Statische Übersichtsseite für meine Projekte, Meilensteine und Links – ohne Backend, auf Cloudflare gehostet.",
+      "description": "Eine schlanke, statische Seite, bei der alle Projekte, Updates und Infos in einer einzigen JSON-Datei liegen. Schnell ladend, ohne Datenbank-Ballast und jederzeit einfach erweiterbar.",
+      "status": "active",
+      "progress": 85,
+      "category": "Web",
+      "tags": ["HTML/CSS", "JavaScript", "Cloudflare Workers"],
+      "startedAt": "2026-12-01",
+      "updatedAt": "2026-12-07",
+      "links": {
+        "demo": "https://example.com",
+        "repo": "https://github.com/"
+      },
+      "milestones": [
+        { "title": "Datenstruktur in site-data.json anlegen", "done": true },
+        { "title": "Projekt-Liste mit Filter, Suche & Detailansicht", "done": true },
+        { "title": "Info-Bereich & Über-mich-Teil", "done": true },
+        { "title": "Eigene Projekte eintragen & deployen", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-07",
+          "text": "Design überarbeitet: reduziertes Editorial-Layout statt Dashboard-Look."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Grundstruktur für statisches Hosting auf Cloudflare angelegt."
+        }
+      ]
+    },
+    {
+      "id": "automations-toolkit",
+      "title": "Alltags-Automationen",
+      "summary": "Kleine Skripte und Workflows, die wiederkehrende Aufgaben wie Backups und Dateisortierung übernehmen.",
+      "description": "Sammlung aus mehreren kleinen CLI-Skripten, die im Hintergrund laufen und lästige Routineaufgaben abnehmen.",
+      "status": "active",
+      "progress": 55,
+      "category": "Tooling",
+      "tags": ["Automation", "CLI", "Skripte"],
+      "startedAt": "2026-10-15",
+      "updatedAt": "2026-12-03",
+      "links": {
+        "repo": "https://github.com/"
+      },
+      "milestones": [
+        { "title": "Erste Workflows festgelegt", "done": true },
+        { "title": "Drei Skripte im täglichen Einsatz", "done": true },
+        { "title": "Kurze Doku schreiben", "done": false },
+        { "title": "Fehlerbenachrichtigungen ergänzen", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-03",
+          "text": "Backup-Skript aufgeräumt und stabilisiert."
+        }
+      ]
+    },
+    {
+      "id": "ideen-notizbuch",
+      "title": "Notizen & Ideen-Archiv",
+      "summary": "Öffentliche Sammlung für kurze Learnings, Artikel-Notizen und offene Projektideen.",
+      "description": "Ein ruhiger Bereich für kurze Aufschriebe, Buchnotizen und kleine Guides, die sonst nur lokal verstauben.",
+      "status": "planned",
+      "progress": 15,
+      "category": "Notizen",
+      "tags": ["Wissen", "Konzept"],
+      "startedAt": "2026-12-06",
+      "updatedAt": "2026-12-06",
+      "links": {},
+      "milestones": [
+        { "title": "Themen & Struktur skizzieren", "done": true },
+        { "title": "Erste 5 Einträge schreiben", "done": false },
+        { "title": "Hier auf der Seite verlinken", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-06",
+          "text": "Grobe Struktur und erste Themen gesammelt."
+        }
+      ]
+    },
+    {
+      "id": "mini-dashboard",
+      "title": "Start-Dashboard",
+      "summary": "Kleines Wochenend-Projekt: schnelle lokale Startseite mit Links und Fokus-Timer.",
+      "description": "Entstanden als Experiment für schnelle Ladezeiten ohne Frameworks. Läuft seit September ohne Änderungen im Alltag.",
+      "status": "completed",
+      "progress": 100,
+      "category": "Web",
+      "tags": ["Vanilla JS", "UI"],
+      "startedAt": "2026-08-10",
+      "updatedAt": "2026-09-02",
+      "links": {
+        "demo": "https://example.com",
+        "repo": "https://github.com/"
+      },
+      "milestones": [
+        { "title": "Layout & Timer umgesetzt", "done": true },
+        { "title": "Tastaturkürzel ergänzt", "done": true },
+        { "title": "Version 1.0 abgeschlossen", "done": true }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-02",
+          "text": "Fertiggestellt und im täglichen Einsatz."
+        }
+      ]
+    }
+  ]
+}

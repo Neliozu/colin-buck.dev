@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projekte, Fortschritte und wichtige Infos an einem Ort.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Colin — Projekte &amp; Infos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Direkt zum Inhalt</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" id="siteTitle">Colin</a>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Hauptnavigation">
+          <a href="#projekte">Projekte</a>
+          <a href="#infos">Infos</a>
+          <a href="#ueber-mich">Über mich</a>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Farbschema umschalten">
+          <span class="theme-option theme-option--to-dark">Dunkel</span>
+          <span class="theme-option theme-option--to-light">Hell</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="top">
+      <div class="wrap">
+        <h1 class="intro-title" id="heroTitle">Projekte &amp; Notizen</h1>
+        <p class="intro-lead" id="heroSubtitle">
+          Laufende Projekte, Fortschritte und ein paar gesammelte Links.
+        </p>
+
+        <div class="intro-meta" id="introMeta" aria-label="Übersicht">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projekte" aria-labelledby="projectsHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="projectsHeading">Projekte</h2>
+          <div class="search-wrap">
+            <input type="search" id="projectSearch" placeholder="Suchen…" aria-label="Projekte oder Tags suchen">
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="statusFilters" role="group" aria-label="Nach Status filtern">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="project-list" id="projectsGrid" aria-live="polite">
+          <!-- Populated dynamically -->
+        </div>
+
+        <p class="empty-state" id="emptyState" hidden>
+          Keine passenden Projekte gefunden.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="infos" aria-labelledby="infosHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="infosHeading">Wichtige Infos &amp; Links</h2>
+        </div>
+
+        <div class="infos-list" id="infosGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ueber-mich" aria-labelledby="aboutHeading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="aboutHeading">Über mich</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-main">
+            <p class="about-role" id="aboutRole"></p>
+            <p class="about-bio" id="aboutBio"></p>
+
+            <div class="focus-line">
+              <span class="meta-label">Schwerpunkte</span>
+              <p class="focus-text" id="focusList"></p>
+            </div>
+          </div>
+
+          <aside class="contact-aside">
+            <dl class="contact-dl">
+              <div class="contact-row">
+                <dt>E-Mail</dt>
+                <dd class="email-dd">
+                  <a href="mailto:" class="text-link" id="emailLink">kontakt@beispiel.de</a>
+                  <button type="button" class="inline-btn" id="copyEmailBtn">Kopieren</button>
+                </dd>
+              </div>
+              <div class="contact-row" id="locationRow">
+                <dt>Ort</dt>
+                <dd id="aboutLocation"></dd>
+              </div>
+            </dl>
+
+            <ul class="social-list" id="socialList"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p id="footerCopy">© 2026 Colin</p>
+      <p id="footerUpdated"></p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Dialog -->
+  <dialog id="projectDialog" class="project-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-top">
+        <div class="dialog-meta" id="dialogMeta"></div>
+        <button type="button" class="inline-btn" id="dialogCloseBtn">Schließen ✕</button>
+      </div>
+
+      <h2 class="dialog-title" id="dialogTitle"></h2>
+      <p class="dialog-description" id="dialogDescription"></p>
+
+      <div class="dialog-progress" id="dialogProgressWrap"></div>
+      <p class="dialog-tags" id="dialogTags"></p>
+
+      <div class="dialog-columns">
+        <section aria-labelledby="milestonesTitle">
+          <h3 class="meta-label" id="milestonesTitle">Meilensteine</h3>
+          <ul class="milestone-list" id="dialogMilestones"></ul>
+        </section>
+
+        <section aria-labelledby="updatesTitle">
+          <h3 class="meta-label" id="updatesTitle">Logbuch / Updates</h3>
+          <ol class="updates-list" id="dialogUpdates"></ol>
+        </section>
+      </div>
+
+      <div class="dialog-links" id="dialogLinks"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

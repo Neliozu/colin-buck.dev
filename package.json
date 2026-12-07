@@ -1,0 +1,11 @@
+{
+  "name": "projekt-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statischer Projekt-Hub mit wichtigen Infos & Über-mich-Sektion für Cloudflare Workers Static Assets",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "deploy:dry-run": "npx wrangler deploy --dry-run"
+  }
+}
