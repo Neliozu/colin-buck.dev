@@ -241,10 +241,16 @@ async function init() {
   $("aboutLocation").textContent = profile.location || "Deutschland";
   $("focusList").textContent = (profile.focusAreas ?? []).join(" · ");
 
-  $("emailLink").textContent = profile.email;
-  $("emailLink").href = `mailto:${profile.email}`;
-  $("copyEmailBtn").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(profile.email); toast("E-Mail kopiert"); } catch {}
+  const emailBtn = $("emailBtn");
+  emailBtn.textContent = profile.email;
+  emailBtn.setAttribute("aria-label", `E-Mail-Adresse kopieren: ${profile.email}`);
+  emailBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      toast("E-Mail kopiert");
+    } catch {
+      toast("Kopieren nicht möglich");
+    }
   });
 
   const socials = (profile.socialLinks ?? []).map((s) => {
