@@ -229,7 +229,14 @@ async function init() {
   const active = projects.filter((p) => p.status === "active").length;
   const completed = projects.filter((p) => p.status === "completed").length;
   const planned = projects.filter((p) => p.status === "planned").length;
-  $("projectTally").textContent = `${active} aktiv · ${completed} fertig · ${planned} geplant`;
+  const paused = projects.filter((p) => p.status === "paused").length;
+  const parts = [
+    `${active} aktiv`,
+    `${completed} fertig`,
+    `${planned} geplant`,
+    ...(paused > 0 ? [`${paused} pausiert`] : []),
+  ];
+  $("projectTally").textContent = parts.join(" · ");
 
   $("emailLink").textContent = profile.email;
   $("emailLink").href = `mailto:${profile.email}`;
