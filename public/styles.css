@@ -304,6 +304,23 @@ button { font: inherit; color: inherit; }
   font-size: 0.8rem;
 }
 
+.copy-icon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.copy-icon--check {
+  display: none;
+}
+
+.action-btn[data-copied="true"] .copy-icon--copy {
+  display: none;
+}
+
+.action-btn[data-copied="true"] .copy-icon--check {
+  display: inline-block;
+}
+
 .fact-highlight {
   margin: 0;
   font-size: 0.94rem;

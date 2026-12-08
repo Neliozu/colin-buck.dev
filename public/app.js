@@ -242,11 +242,15 @@ async function init() {
   $("focusList").textContent = (profile.focusAreas ?? []).join(" · ");
 
   const emailBtn = $("emailBtn");
-  emailBtn.textContent = profile.email;
+  $("emailText").textContent = profile.email;
   emailBtn.setAttribute("aria-label", `E-Mail-Adresse kopieren: ${profile.email}`);
+  let copiedTimer;
   emailBtn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
+      emailBtn.dataset.copied = "true";
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(() => { delete emailBtn.dataset.copied; }, 1800);
       toast("E-Mail kopiert");
     } catch {
       toast("Kopieren nicht möglich");
