@@ -1,288 +1,108 @@
-const STATUS_LABELS = {
+const STATUS = {
   all: "Alle",
   active: "Aktiv",
+  completed: "Fertig",
   planned: "Geplant",
   paused: "Pausiert",
-  completed: "Fertig",
 };
 
-const state = {
-  data: null,
-  activeTab: "all",
-  statusFilter: "all",
-  searchQuery: "",
-};
+const state = { data: null, filter: "all" };
+const $ = (id) => document.getElementById(id);
 
-const els = {
-  siteStamp: document.getElementById("siteStamp"),
-  footerUpdated: document.getElementById("footerUpdated"),
-  folderTabs: document.getElementById("folderTabs"),
-  tabProjectsCount: document.getElementById("tabProjectsCount"),
-  tabInfosCount: document.getElementById("tabInfosCount"),
-  heroTitle: document.getElementById("heroTitle"),
-  heroSubtitle: document.getElementById("heroSubtitle"),
-  heroCounters: document.getElementById("heroCounters"),
-  statusText: document.getElementById("statusText"),
-  statusFilters: document.getElementById("statusFilters"),
-  projectSearch: document.getElementById("projectSearch"),
-  projectsGrid: document.getElementById("projectsGrid"),
-  emptyState: document.getElementById("emptyState"),
-  infosGrid: document.getElementById("infosGrid"),
-  aboutRole: document.getElementById("aboutRole"),
-  aboutBio: document.getElementById("aboutBio"),
-  focusList: document.getElementById("focusList"),
-  emailLink: document.getElementById("emailLink"),
-  copyEmailBtn: document.getElementById("copyEmailBtn"),
-  aboutLocation: document.getElementById("aboutLocation"),
-  socialList: document.getElementById("socialList"),
-  footerCopy: document.getElementById("footerCopy"),
-  themeToggle: document.getElementById("themeToggle"),
-  dialog: document.getElementById("projectDialog"),
-  dialogSpine: document.getElementById("dialogSpine"),
-  dialogCloseBtn: document.getElementById("dialogCloseBtn"),
-  dialogMeta: document.getElementById("dialogMeta"),
-  dialogTitle: document.getElementById("dialogTitle"),
-  dialogDescription: document.getElementById("dialogDescription"),
-  dialogProgressWrap: document.getElementById("dialogProgressWrap"),
-  dialogTags: document.getElementById("dialogTags"),
-  dialogMilestones: document.getElementById("dialogMilestones"),
-  dialogUpdates: document.getElementById("dialogUpdates"),
-  dialogLinks: document.getElementById("dialogLinks"),
-  toast: document.getElementById("toast"),
-};
-
-/* ==========================================================================
-   Theme Toggle (Modern Web Guidance dark-mode-toggle)
-   ========================================================================== */
+/* Theme toggle (Modern Web Guidance dark-mode-toggle) */
 const schemeMeta = document.querySelector('meta[name="color-scheme"]');
-const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-function getSystemScheme() {
-  return darkMediaQuery.matches ? "dark" : "light";
-}
-
-function getStoredScheme() {
+const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
+const getStored = () => {
   try {
-    const val = localStorage.getItem("color-scheme");
-    return val === "light" || val === "dark" ? val : null;
+    const v = localStorage.getItem("color-scheme");
+    return v === "light" || v === "dark" ? v : null;
   } catch {
     return null;
   }
-}
+};
 
-function applySchemeToMeta(scheme) {
-  schemeMeta.content = scheme ?? "light dark";
-}
-
-els.themeToggle.addEventListener("click", () => {
-  const rendered = getStoredScheme() ?? getSystemScheme();
-  const target = rendered === "dark" ? "light" : "dark";
-  const system = getSystemScheme();
-
-  if (target === system) {
-    try {
-      localStorage.removeItem("color-scheme");
-    } catch {}
-    applySchemeToMeta(null);
+$("themeToggle").addEventListener("click", () => {
+  const sys = darkMQ.matches ? "dark" : "light";
+  const target = (getStored() ?? sys) === "dark" ? "light" : "dark";
+  if (target === sys) {
+    try { localStorage.removeItem("color-scheme"); } catch {}
+    schemeMeta.content = "light dark";
   } else {
-    try {
-      localStorage.setItem("color-scheme", target);
-    } catch {}
-    applySchemeToMeta(target);
+    try { localStorage.setItem("color-scheme", target); } catch {}
+    schemeMeta.content = target;
   }
 });
-
-window.addEventListener("storage", (event) => {
-  if (event.key === "color-scheme") {
-    applySchemeToMeta(getStoredScheme());
-  }
+window.addEventListener("storage", (e) => {
+  if (e.key === "color-scheme") schemeMeta.content = getStored() ?? "light dark";
 });
 
-/* ==========================================================================
-   Folder Tabs Logic
-   ========================================================================== */
-function setActiveTab(tab) {
-  state.activeTab = tab;
-  const tabButtons = els.folderTabs.querySelectorAll(".folder-tab");
-  for (const btn of tabButtons) {
-    btn.setAttribute("aria-pressed", String(btn.dataset.tab === tab));
-  }
-
-  const sections = document.querySelectorAll("[data-section]");
-  for (const sec of sections) {
-    const name = sec.dataset.section;
-    if (tab === "all") {
-      sec.hidden = false;
-    } else if (name === "intro") {
-      sec.hidden = true;
-    } else {
-      sec.hidden = name !== tab;
-    }
-  }
-}
-
-els.folderTabs.addEventListener("click", (event) => {
-  const btn = event.target.closest(".folder-tab");
-  if (!btn) return;
-  setActiveTab(btn.dataset.tab);
-});
-
-/* ==========================================================================
-   Dialog Exit & Light-Dismiss Fallbacks
-   ========================================================================== */
-let supportsDisplayTransition;
-function canTransitionDisplay() {
-  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
-  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
-    return false;
-  }
-  const probe = document.createElement("div");
-  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
-  document.body.appendChild(probe);
-  getComputedStyle(probe).display;
-  probe.style.display = "none";
-  supportsDisplayTransition = getComputedStyle(probe).display === "block";
-  probe.remove();
-  return supportsDisplayTransition;
-}
-
-function supportsTopLayerExit() {
-  return Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
-}
-
-async function closeDialog(dialog) {
-  if (!dialog.open) return;
-  if (!supportsTopLayerExit()) {
-    dialog.setAttribute("data-closing", "");
-    const animations = dialog.getAnimations({ subtree: true });
-    if (animations.length > 0) {
-      await Promise.race([
-        Promise.allSettled(animations.map((a) => a.finished)),
-        new Promise((r) => setTimeout(r, 1000)),
-      ]);
-    }
-    if (!dialog.hasAttribute("data-closing")) return;
-    dialog.removeAttribute("data-closing");
-  }
-  dialog.close();
-}
-
-els.dialogCloseBtn.addEventListener("click", () => closeDialog(els.dialog));
-
-els.dialog.addEventListener("cancel", (event) => {
-  if (!supportsTopLayerExit()) {
-    event.preventDefault();
-    closeDialog(els.dialog);
-  }
-});
-
+/* Dialog light-dismiss fallback */
+const dialog = $("projectDialog");
+$("dialogCloseBtn").addEventListener("click", () => dialog.close());
 if (!("closedBy" in HTMLDialogElement.prototype)) {
-  els.dialog.addEventListener("click", (event) => {
-    if (event.target !== els.dialog) return;
-    const rect = els.dialog.getBoundingClientRect();
-    const inside =
-      rect.top <= event.clientY &&
-      event.clientY <= rect.top + rect.height &&
-      rect.left <= event.clientX &&
-      event.clientX <= rect.left + rect.width;
-    if (!inside) closeDialog(els.dialog);
+  dialog.addEventListener("click", (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) {
+      dialog.close();
+    }
   });
 }
 
-/* ==========================================================================
-   Helpers
-   ========================================================================== */
-function formatDate(isoDate) {
-  if (!isoDate) return "";
-  const parsed = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(parsed.getTime())) return isoDate;
-  return new Intl.DateTimeFormat("de-DE", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(parsed);
-}
+const el = (tag, cls, txt) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt !== undefined) n.textContent = txt;
+  return n;
+};
+
+const fmtDate = (iso) => {
+  if (!iso) return "";
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "short", year: "numeric" }).format(d);
+};
 
 let toastTimer;
-function showToast(message) {
-  els.toast.textContent = message;
-  els.toast.hidden = false;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    els.toast.hidden = true;
-  }, 2200);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2000);
 }
 
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function createChunkyProgress(progress, status) {
-  const wrap = el("div", "chunky-progress");
-  const meta = el("div", "chunky-progress-meta");
-  meta.append(el("span", "", "Fortschritt"), el("span", "", `${progress}%`));
-
-  const track = el("div", "chunky-track");
+function makeProgress(pct, status) {
+  const row = el("div", "progress-row");
+  const track = el("div", "progress-track");
   track.setAttribute("role", "progressbar");
-  track.setAttribute("aria-valuenow", String(progress));
+  track.setAttribute("aria-valuenow", String(pct));
   track.setAttribute("aria-valuemin", "0");
   track.setAttribute("aria-valuemax", "100");
-
-  const fill = el("div", `chunky-fill chunky-fill--${status}`);
-  fill.style.width = `${Math.max(0, Math.min(100, progress))}%`;
-
+  const fill = el("div", `progress-fill progress-fill--${status}`);
+  fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
   track.append(fill);
-  wrap.append(meta, track);
-  return wrap;
+  row.append(track, el("span", "mono-meta", `${pct}%`));
+  return row;
 }
 
-/* ==========================================================================
-   Renderers
-   ========================================================================== */
-function renderHeaderAndIntro(data) {
-  const { profile, site, projects, importantInfos } = data;
-  document.title = `${profile.name} — Projekt-Mappe`;
-  els.siteStamp.textContent = `${profile.name.toUpperCase()} · PROJEKT-MAPPE`;
-  els.footerUpdated.textContent = site.lastUpdated ? `Stand: ${formatDate(site.lastUpdated)}` : "";
-  els.heroTitle.textContent = `${profile.name}s Projekte`;
-  els.heroSubtitle.textContent = site.subtitle;
-  els.statusText.textContent = profile.statusText;
-
-  els.tabProjectsCount.textContent = String(projects.length);
-  els.tabInfosCount.textContent = String((importantInfos ?? []).length);
-
-  const active = projects.filter((p) => p.status === "active").length;
-  const completed = projects.filter((p) => p.status === "completed").length;
-  const planned = projects.filter((p) => p.status === "planned").length;
-
-  els.heroCounters.replaceChildren(
-    el("span", "counter-chip counter-chip--butter", `${active} Aktiv`),
-    el("span", "counter-chip counter-chip--sky", `${planned} Geplant`),
-    el("span", "counter-chip counter-chip--mint", `${completed} Fertig`)
-  );
-}
-
-function renderStatusFilters(projects) {
-  const counts = { all: projects.length, active: 0, planned: 0, paused: 0, completed: 0 };
-  for (const p of projects) {
-    if (counts[p.status] !== undefined) counts[p.status] += 1;
-  }
-
-  const keys = ["all", "active", "planned", "paused", "completed"].filter(
+function renderFilters() {
+  const projects = state.data.projects;
+  const counts = { all: projects.length, active: 0, completed: 0, planned: 0, paused: 0 };
+  for (const p of projects) if (counts[p.status] !== undefined) counts[p.status]++;
+  const keys = ["all", "active", "completed", "planned", "paused"].filter(
     (k) => k === "all" || counts[k] > 0
   );
 
-  els.statusFilters.replaceChildren(
-    ...keys.map((key) => {
-      const btn = el("button", "switch-pill", `${STATUS_LABELS[key]} (${counts[key]})`);
+  $("statusFilters").replaceChildren(
+    ...keys.map((k) => {
+      const btn = el("button", "filter-tab", `${STATUS[k]} (${counts[k]})`);
       btn.type = "button";
-      btn.setAttribute("aria-pressed", String(state.statusFilter === key));
+      btn.setAttribute("aria-pressed", String(state.filter === k));
       btn.addEventListener("click", () => {
-        state.statusFilter = key;
-        renderStatusFilters(state.data.projects);
+        state.filter = k;
+        renderFilters();
         renderProjects();
       });
       return btn;
@@ -291,208 +111,168 @@ function renderStatusFilters(projects) {
 }
 
 function renderProjects() {
-  const query = state.searchQuery.trim().toLowerCase();
-  const filtered = state.data.projects.filter((p) => {
-    const matchesStatus = state.statusFilter === "all" || p.status === state.statusFilter;
-    if (!matchesStatus) return false;
-    if (!query) return true;
-    const haystack = [p.title, p.summary, p.category, ...(p.tags ?? [])].join(" ").toLowerCase();
-    return haystack.includes(query);
-  });
+  const list = state.data.projects.filter((p) => state.filter === "all" || p.status === state.filter);
 
-  els.emptyState.hidden = filtered.length > 0;
-
-  els.projectsGrid.replaceChildren(
-    ...filtered.map((project, idx) => {
+  $("projectsGrid").replaceChildren(
+    ...list.map((p, idx) => {
       const card = el("article", "project-card");
 
-      const spine = el("div", `card-spine card-spine--${project.status}`);
-      spine.append(
-        el("span", "", `#${String(idx + 1).padStart(2, "0")} · ${STATUS_LABELS[project.status] ?? project.status}`),
-        el("span", "", project.category ?? "")
+      const top = el("div", "card-top");
+      top.append(
+        el("span", "card-index", `${String(idx + 1).padStart(2, "0")} · ${(p.category || "Projekt").toUpperCase()}`),
+        el("span", `status-tag status--${p.status}`, STATUS[p.status] ?? p.status)
       );
 
-      const body = el("div", "card-body");
-      body.append(
-        el("h3", "card-title", project.title),
-        el("p", "card-summary", project.summary),
-        createChunkyProgress(project.progress ?? 0, project.status)
-      );
+      const titleBtn = el("button", "card-title-btn", p.title);
+      titleBtn.type = "button";
+      titleBtn.addEventListener("click", () => openDialog(p, idx + 1));
 
-      const tags = el("ul", "sticker-list");
-      for (const t of project.tags ?? []) {
-        tags.append(el("li", "sticker", t));
+      const summary = el("p", "card-summary", p.summary);
+
+      const stack = el("ul", "stack-list");
+      for (const tag of p.tags ?? []) stack.append(el("li", "stack-chip", tag));
+
+      const progress = makeProgress(p.progress ?? 0, p.status);
+
+      const actions = el("div", "card-actions");
+      const ext = el("div", "card-ext-links");
+      if (p.links?.demo) {
+        const a = el("a", "text-link", "Live-Demo ↗");
+        a.href = p.links.demo; a.target = "_blank"; a.rel = "noopener noreferrer";
+        ext.append(a);
       }
-      body.append(tags);
+      if (p.links?.repo) {
+        const a = el("a", "text-link", "Code ↗");
+        a.href = p.links.repo; a.target = "_blank"; a.rel = "noopener noreferrer";
+        ext.append(a);
+      }
+      if (!ext.children.length) {
+        ext.append(el("span", "mono-meta", `Stand ${fmtDate(p.updatedAt)}`));
+      }
 
-      const milestones = project.milestones ?? [];
-      const doneCount = milestones.filter((m) => m.done).length;
-      const foot = el("div", "card-foot");
-      foot.append(
-        el(
-          "span",
-          "card-stat-mini",
-          milestones.length ? `${doneCount}/${milestones.length} Meilensteine` : formatDate(project.updatedAt)
-        )
-      );
+      const detailBtn = el("button", "detail-link-btn", "Details →");
+      detailBtn.type = "button";
+      detailBtn.addEventListener("click", () => openDialog(p, idx + 1));
 
-      const openBtn = el("button", "craft-btn craft-btn--sm", "Ansehen →");
-      openBtn.type = "button";
-      openBtn.addEventListener("click", () => openProjectDialog(project));
-      foot.append(openBtn);
-
-      body.append(foot);
-      card.append(spine, body);
+      actions.append(ext, detailBtn);
+      card.append(top, titleBtn, summary, stack, progress, actions);
       return card;
     })
   );
 }
 
-function openProjectDialog(project) {
-  els.dialogSpine.className = `dialog-spine dialog-spine--${project.status}`;
-  els.dialogMeta.replaceChildren(
-    el("span", "", STATUS_LABELS[project.status] ?? project.status),
-    el("span", "", `· ${project.category ?? ""}`),
-    el("span", "", `· Update ${formatDate(project.updatedAt)}`)
+function openDialog(p, num) {
+  $("dialogMeta").replaceChildren(
+    el("span", "", `${String(num).padStart(2, "0")} · ${(p.category || "").toUpperCase()}`),
+    el("span", `status-tag status--${p.status}`, STATUS[p.status] ?? p.status),
+    el("span", "", `Update ${fmtDate(p.updatedAt)}`)
   );
+  $("dialogTitle").textContent = p.title;
+  $("dialogDescription").textContent = p.description || p.summary;
+  $("dialogProgressWrap").replaceChildren(makeProgress(p.progress ?? 0, p.status));
 
-  els.dialogTitle.textContent = project.title;
-  els.dialogDescription.textContent = project.description || project.summary;
-  els.dialogProgressWrap.replaceChildren(createChunkyProgress(project.progress ?? 0, project.status));
+  $("dialogTags").replaceChildren(...(p.tags ?? []).map((t) => el("li", "stack-chip", t)));
 
-  els.dialogTags.replaceChildren(...(project.tags ?? []).map((t) => el("li", "sticker", t)));
-
-  const milestones = project.milestones ?? [];
-  els.dialogMilestones.replaceChildren(
-    ...(milestones.length
-      ? milestones.map((m) => {
-          const li = el("li", `milestone-item ${m.done ? "milestone-item--done" : ""}`);
-          li.append(el("span", "milestone-check", m.done ? "✓" : "○"), el("span", "", m.title));
-          return li;
-        })
-      : [el("li", "milestone-item", "Noch keine Meilensteine.")])
-  );
-
-  const updates = project.updates ?? [];
-  els.dialogUpdates.replaceChildren(
-    ...(updates.length
-      ? updates.map((u) => {
-          const li = el("li", "update-item");
-          li.append(el("span", "update-date", formatDate(u.date)), el("span", "", u.text));
-          return li;
-        })
-      : [el("li", "update-item", "Noch keine Notizen.")])
-  );
-
-  const links = [];
-  if (project.links?.demo) {
-    const a = el("a", "craft-btn craft-btn--sm craft-btn--butter", "Live-Demo ↗");
-    a.href = project.links.demo;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    links.push(a);
-  }
-  if (project.links?.repo) {
-    const a = el("a", "craft-btn craft-btn--sm craft-btn--sky", "Repository ↗");
-    a.href = project.links.repo;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    links.push(a);
-  }
-  if (project.links?.docs) {
-    const a = el("a", "craft-btn craft-btn--sm", "Doku ↗");
-    a.href = project.links.docs;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    links.push(a);
-  }
-
-  els.dialogLinks.hidden = links.length === 0;
-  els.dialogLinks.replaceChildren(...links);
-  els.dialog.showModal();
-}
-
-function renderInfos(infos) {
-  els.infosGrid.replaceChildren(
-    ...infos.map((info, idx) => {
-      const card = el("article", `note-card note-card--${idx % 4}`);
-      const top = el("div", "note-top");
-      top.append(el("span", "", info.badge || "Info"), el("span", "", formatDate(info.updatedAt)));
-
-      card.append(top, el("h3", "note-title", info.title), el("p", "note-desc", info.description));
-
-      if (info.url) {
-        const a = el("a", "craft-btn craft-btn--sm note-link", `${info.linkLabel || "Öffnen"} ↗`);
-        a.href = info.url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        card.append(a);
-      }
-
-      return card;
-    })
-  );
-}
-
-function renderAbout(profile) {
-  els.aboutRole.textContent = profile.role;
-  els.aboutBio.textContent = profile.bio;
-  els.focusList.replaceChildren(...(profile.focusAreas ?? []).map((item) => el("li", "sticker", item)));
-
-  els.emailLink.textContent = profile.email;
-  els.emailLink.href = `mailto:${profile.email}`;
-  els.aboutLocation.textContent = profile.location ? `Standort: ${profile.location}` : "";
-
-  els.copyEmailBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      showToast("E-Mail kopiert ✓");
-    } catch {
-      showToast("Kopieren nicht möglich");
-    }
-  });
-
-  els.socialList.replaceChildren(
-    ...(profile.socialLinks ?? []).map((item) => {
-      const li = document.createElement("li");
-      const a = el("a", "craft-btn craft-btn--sm", `${item.label} ↗`);
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      li.append(a);
+  $("dialogMilestones").replaceChildren(
+    ...(p.milestones ?? []).map((m) => {
+      const li = el("li", `ms-item ${m.done ? "ms-done" : ""}`);
+      li.append(el("span", "ms-check", m.done ? "[x]" : "[ ]"), el("span", "", m.title));
       return li;
     })
   );
 
-  els.footerCopy.textContent = `© ${new Date().getFullYear()} ${profile.name}`;
+  $("dialogUpdates").replaceChildren(
+    ...(p.updates ?? []).map((u) => {
+      const li = document.createElement("li");
+      li.append(el("span", "upd-date", fmtDate(u.date)), document.createTextNode(u.text));
+      return li;
+    })
+  );
+
+  const links = [];
+  if (p.links?.demo) {
+    const a = el("a", "action-btn action-btn--primary action-btn--sm", "Live-Demo öffnen ↗");
+    a.href = p.links.demo; a.target = "_blank"; a.rel = "noopener noreferrer";
+    links.push(a);
+  }
+  if (p.links?.repo) {
+    const a = el("a", "action-btn action-btn--sm", "Repository / Code ↗");
+    a.href = p.links.repo; a.target = "_blank"; a.rel = "noopener noreferrer";
+    links.push(a);
+  }
+  if (p.links?.docs) {
+    const a = el("a", "action-btn action-btn--sm", "Dokumentation ↗");
+    a.href = p.links.docs; a.target = "_blank"; a.rel = "noopener noreferrer";
+    links.push(a);
+  }
+
+  $("dialogLinks").hidden = !links.length;
+  $("dialogLinks").replaceChildren(...links);
+  dialog.showModal();
 }
 
-/* ==========================================================================
-   Init
-   ========================================================================== */
 async function init() {
-  try {
-    const response = await fetch("./data/site-data.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    state.data = data;
+  const res = await fetch("./data/site-data.json");
+  const data = await res.json();
+  state.data = data;
 
-    renderHeaderAndIntro(data);
-    renderStatusFilters(data.projects);
-    renderProjects();
-    renderInfos(data.importantInfos ?? []);
-    renderAbout(data.profile);
+  const { profile, site, projects, importantInfos } = data;
+  document.title = `${profile.name} — Projekte & Profil`;
+  $("siteTitle").textContent = profile.name;
+  $("aboutRole").textContent = profile.role;
+  $("heroTitle").textContent = profile.name;
+  $("aboutBio").textContent = profile.bio;
+  $("statusText").textContent = profile.statusText;
+  $("aboutLocation").textContent = profile.location || "Deutschland";
+  $("focusList").textContent = (profile.focusAreas ?? []).join(" · ");
 
-    els.projectSearch.addEventListener("input", (event) => {
-      state.searchQuery = event.target.value;
-      renderProjects();
-    });
-  } catch (error) {
-    console.error("Fehler beim Laden der Projektdaten:", error);
-    els.projectsGrid.replaceChildren(
-      el("p", "empty-state", "Projektdaten konnten nicht geladen werden.")
-    );
+  const active = projects.filter((p) => p.status === "active").length;
+  const completed = projects.filter((p) => p.status === "completed").length;
+  const planned = projects.filter((p) => p.status === "planned").length;
+  $("projectTally").textContent = `${active} aktiv · ${completed} fertig · ${planned} geplant`;
+
+  $("emailLink").textContent = profile.email;
+  $("emailLink").href = `mailto:${profile.email}`;
+  $("copyEmailBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(profile.email); toast("E-Mail kopiert"); } catch {}
+  });
+
+  const socials = (profile.socialLinks ?? []).map((s) => {
+    const a = el("a", "action-btn", `${s.label} ↗`);
+    a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  });
+  if (profile.cvUrl) {
+    const cv = el("a", "action-btn", "Lebenslauf (PDF) ↗");
+    cv.href = profile.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer";
+    socials.unshift(cv);
   }
+  $("socialList").replaceChildren(...socials);
+
+  renderFilters();
+  renderProjects();
+
+  $("infosGrid").replaceChildren(
+    ...(importantInfos ?? []).map((info, idx) => {
+      const card = el("article", "info-card");
+      const top = el("div", "info-top");
+      top.append(
+        el("span", "", `${String(idx + 1).padStart(2, "0")} · ${info.badge || "Info"}`),
+        el("span", "", fmtDate(info.updatedAt))
+      );
+      card.append(top, el("h3", "info-title", info.title), el("p", "info-desc", info.description));
+      if (info.url) {
+        const a = el("a", "text-link", `${info.linkLabel || "Öffnen"} ↗`);
+        a.href = info.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        a.style.fontSize = "0.86rem";
+        card.append(a);
+      }
+      return card;
+    })
+  );
+
+  $("footerCopy").textContent = `© ${new Date().getFullYear()} ${profile.name}`;
+  $("footerUpdated").textContent = site.lastUpdated ? `Stand: ${fmtDate(site.lastUpdated)}` : "";
 }
 
 init();

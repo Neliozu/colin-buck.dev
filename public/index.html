@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projekt-Mappe, Fortschritt und wichtige Infos von Colin.">
+  <meta name="description" content="Projekt-Portfolio und wichtige Infos von Colin — Projekte, Fortschritt, Code und Demos auf einen Blick.">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -13,158 +13,137 @@
       }
     } catch {}
   </script>
-  <title>Colin — Projekt-Mappe</title>
+  <title>Colin — Projekte &amp; Profil</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Direkt zum Inhalt</a>
 
-  <div class="desk-wrap">
-    <!-- Top Utility Bar above the Binder -->
-    <header class="desk-topbar">
-      <div class="desk-brand">
-        <span class="stamp-tag" id="siteStamp">PROJEKT-MAPPE</span>
-        <span class="desk-updated" id="footerUpdated"></span>
-      </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="siteTitle">Colin</a>
 
-      <button type="button" class="craft-btn craft-btn--sm" id="themeToggle" aria-label="Farbschema umschalten">
-        <span class="theme-option theme-option--to-dark">☾ Nachtmodus</span>
-        <span class="theme-option theme-option--to-light">☀ Tageslicht</span>
-      </button>
-    </header>
-
-    <!-- Physical Folder Tabs -->
-    <nav class="folder-tabs" id="folderTabs" aria-label="Mappe durchblättern">
-      <button type="button" class="folder-tab folder-tab--butter" data-tab="all" aria-pressed="true">
-        Alles
-      </button>
-      <button type="button" class="folder-tab folder-tab--sky" data-tab="projekte" aria-pressed="false">
-        Projekte <span class="tab-badge" id="tabProjectsCount">0</span>
-      </button>
-      <button type="button" class="folder-tab folder-tab--peach" data-tab="infos" aria-pressed="false">
-        Infos &amp; Links <span class="tab-badge" id="tabInfosCount">0</span>
-      </button>
-      <button type="button" class="folder-tab folder-tab--mint" data-tab="ueber-mich" aria-pressed="false">
-        Über mich
-      </button>
-    </nav>
-
-    <!-- Main Binder Sheet -->
-    <main class="binder-sheet" id="main">
-      <!-- Intro Spread -->
-      <section class="spread-hero" data-section="intro">
-        <div class="hero-copy">
-          <h1 class="hero-heading" id="heroTitle">Colins Projekte</h1>
-          <p class="hero-lead" id="heroSubtitle">
-            Laufende Projekte, Fortschritte und ein paar gesammelte Links.
-          </p>
-          <div class="hero-counters" id="heroCounters"></div>
-        </div>
-
-        <aside class="sticky-note" aria-label="Aktueller Status">
-          <span class="sticky-pin" aria-hidden="true"></span>
-          <span class="sticky-label">Aktuell auf dem Tisch</span>
-          <p class="sticky-text" id="statusText"></p>
-        </aside>
-      </section>
-
-      <!-- Projects Section -->
-      <section class="binder-section" id="projekte" data-section="projekte" aria-labelledby="projectsHeading">
-        <div class="section-bar">
-          <h2 class="section-heading" id="projectsHeading">Projekte</h2>
-          <input type="search" id="projectSearch" class="craft-input" placeholder="Projekt oder Tag suchen…" aria-label="Projekte suchen">
-        </div>
-
-        <div class="status-switch-bar" id="statusFilters" role="group" aria-label="Nach Status filtern"></div>
-
-        <div class="cards-grid" id="projectsGrid" aria-live="polite"></div>
-
-        <p class="empty-state" id="emptyState" hidden>
-          Kein Projekt passt zu dieser Auswahl.
-        </p>
-      </section>
-
-      <!-- Important Infos & Links Section -->
-      <section class="binder-section" id="infos" data-section="infos" aria-labelledby="infosHeading">
-        <div class="section-bar">
-          <h2 class="section-heading" id="infosHeading">Wichtige Infos &amp; Links</h2>
-        </div>
-
-        <div class="notes-grid" id="infosGrid"></div>
-      </section>
-
-      <!-- About & Contact Section -->
-      <section class="binder-section" id="ueber-mich" data-section="ueber-mich" aria-labelledby="aboutHeading">
-        <div class="section-bar">
-          <h2 class="section-heading" id="aboutHeading">Über mich &amp; Kontakt</h2>
-        </div>
-
-        <div class="about-cards">
-          <div class="craft-box about-box">
-            <span class="mini-stamp" id="aboutRole"></span>
-            <p class="about-bio" id="aboutBio"></p>
-            <div class="stickers-wrap">
-              <span class="micro-head">Schwerpunkte</span>
-              <ul class="sticker-list" id="focusList"></ul>
-            </div>
-          </div>
-
-          <div class="craft-box contact-box">
-            <span class="micro-head">Direkt erreichen</span>
-            <div class="email-strip">
-              <a href="mailto:" class="email-address" id="emailLink">kontakt@beispiel.de</a>
-              <button type="button" class="craft-btn craft-btn--sm craft-btn--butter" id="copyEmailBtn">
-                Kopieren
-              </button>
-            </div>
-            <p class="location-line" id="aboutLocation"></p>
-            <ul class="social-buttons" id="socialList"></ul>
-          </div>
-        </div>
-      </section>
-
-      <footer class="binder-footer">
-        <span id="footerCopy">© 2026 Colin</span>
-        <span class="footer-note">Statisch gehostet · Gepflegt über site-data.json</span>
-      </footer>
-    </main>
-  </div>
-
-  <!-- Project Dossier Dialog -->
-  <dialog id="projectDialog" class="craft-dialog" closedby="any" aria-labelledby="dialogTitle">
-    <div class="dialog-spine" id="dialogSpine">
-      <div class="dialog-meta" id="dialogMeta"></div>
-      <button type="button" class="craft-btn craft-btn--sm" id="dialogCloseBtn">Schließen ✕</button>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#projekte">Projekte</a>
+        <a href="#infos">Infos</a>
+        <a href="#kontakt" id="navContact">Kontakt</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Farbschema umschalten">
+          <span class="theme-option theme-option--to-dark">Dunkel</span>
+          <span class="theme-option theme-option--to-light">Hell</span>
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <div class="dialog-content">
-      <h2 class="dialog-title" id="dialogTitle"></h2>
-      <p class="dialog-desc" id="dialogDescription"></p>
+  <main class="container" id="main">
+    <!-- Top Bento Profile + Quick Facts (Recruiter-ready Above the Fold) -->
+    <section class="hero-bento" id="top" aria-label="Profil und Übersicht">
+      <div class="tile tile--intro">
+        <p class="eyebrow" id="aboutRole">Projekte, Code &amp; Studium</p>
+        <h1 class="hero-name" id="heroTitle">Colin</h1>
+        <p class="hero-bio" id="aboutBio"></p>
 
-      <div class="dialog-progress" id="dialogProgressWrap"></div>
-      <ul class="sticker-list" id="dialogTags"></ul>
-
-      <div class="dialog-two-col">
-        <section class="dialog-subbox" aria-labelledby="milestonesTitle">
-          <h3 class="micro-head" id="milestonesTitle">Meilensteine</h3>
-          <ul class="milestone-list" id="dialogMilestones"></ul>
-        </section>
-
-        <section class="dialog-subbox" aria-labelledby="updatesTitle">
-          <h3 class="micro-head" id="updatesTitle">Notizen &amp; Updates</h3>
-          <ol class="updates-list" id="dialogUpdates"></ol>
-        </section>
+        <div class="quick-links" id="kontakt">
+          <a href="mailto:" class="action-btn action-btn--primary" id="emailLink">kontakt@beispiel.de</a>
+          <button type="button" class="action-btn" id="copyEmailBtn" aria-label="E-Mail-Adresse kopieren">Kopieren</button>
+          <span class="social-inline" id="socialList"></span>
+        </div>
       </div>
 
-      <div class="dialog-actions" id="dialogLinks"></div>
+      <aside class="tile tile--facts" aria-label="Kurzprofil und Status">
+        <div class="fact-block">
+          <span class="mono-label">Aktuell</span>
+          <p class="fact-highlight" id="statusText"></p>
+        </div>
+
+        <dl class="facts-dl">
+          <div class="fact-row">
+            <dt>Standort</dt>
+            <dd id="aboutLocation">Deutschland</dd>
+          </div>
+          <div class="fact-row">
+            <dt>Schwerpunkte</dt>
+            <dd id="focusList"></dd>
+          </div>
+          <div class="fact-row">
+            <dt>Projektstand</dt>
+            <dd class="mono-inline" id="projectTally"></dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- 01 Projects (1-Click Recruiter Overview + Progress Tracking) -->
+    <section class="section" id="projekte" aria-labelledby="projectsHeading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="projectsHeading">Projekte</h2>
+        </div>
+
+        <div class="section-controls">
+          <div class="filter-bar" id="statusFilters" role="group" aria-label="Projekte nach Status filtern"></div>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- 02 Important Infos & Links -->
+    <section class="section" id="infos" aria-labelledby="infosHeading">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="infosHeading">Wichtige Infos &amp; Links</h2>
+        </div>
+        <span class="mono-meta" id="footerUpdated"></span>
+      </div>
+
+      <div class="infos-grid" id="infosGrid"></div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span id="footerCopy">© 2026 Colin</span>
+    <span class="mono-meta">Projekte &amp; Infos — direkt einsehbar</span>
+  </footer>
+
+  <!-- Project Detail Sheet -->
+  <dialog id="projectDialog" class="dossier-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-bar">
+        <div class="dialog-meta" id="dialogMeta"></div>
+        <button type="button" class="action-btn action-btn--sm" id="dialogCloseBtn">Schließen</button>
+      </div>
+
+      <div class="dialog-body">
+        <h2 class="dialog-title" id="dialogTitle"></h2>
+        <p class="dialog-desc" id="dialogDescription"></p>
+
+        <div id="dialogProgressWrap"></div>
+        <ul class="stack-list" id="dialogTags"></ul>
+
+        <div class="dialog-cols">
+          <section class="dialog-panel" aria-labelledby="milestonesTitle">
+            <h3 class="mono-label" id="milestonesTitle">Meilensteine</h3>
+            <ul class="milestone-list" id="dialogMilestones"></ul>
+          </section>
+
+          <section class="dialog-panel" aria-labelledby="updatesTitle">
+            <h3 class="mono-label" id="updatesTitle">Fortschritts-Log</h3>
+            <ol class="updates-list" id="dialogUpdates"></ol>
+          </section>
+        </div>
+
+        <div class="dialog-footer" id="dialogLinks"></div>
+      </div>
     </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
   <script type="module" src="./app.js"></script>
 </body>
 </html>
