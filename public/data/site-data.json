@@ -1,21 +1,21 @@
 {
   "site": {
     "title": "Colin Buck",
-    "subtitle": "Projekte, Fortschritte und technische Infos auf einen Blick.",
+    "subtitle": "Projekte, Ideen und aktuelle Fortschritte auf einen Blick.",
     "lastUpdated": "2026-12-08"
   },
   "profile": {
     "name": "Colin Buck",
     "role": "Informatikstudent (2. Semester, UdS) · Suche Ausbildung in der IT",
     "statusText": "Studiere aktuell Informatik im 2. Semester an der Universität des Saarlandes (UdS) und suche eine praxisnahe Ausbildung in der IT.",
-    "bio": "Ich interessiere mich seit meiner Kindheit für Technik und alles drumherum. Ich lerne unfassbar gerne Neues, setze eigene Projekte um – von Web-Apps über performante 2D-Spiele bis zum Linux-Homeserver – und bin leidenschaftlicher Gamer.",
+    "bio": "Ich interessiere mich seit meiner Kindheit für Technik und alles drumherum. Ich lerne unfassbar gerne Neues, bin leidenschaftlicher Gamer und setze eigene Ideen aktuell vor allem KI-gestützt um – meinen Schwerpunkt bilden dabei Konzeption, Planung, Testing sowie Setup & Hosting. In einer IT-Ausbildung möchte ich die technischen Grundlagen von Grund auf richtig lernen.",
     "location": "Saarland (Raum Saarbrücken)",
     "email": "colin.buck@web.de",
     "focusAreas": [
-      "Web & APIs (React, JS, Cloudflare, SQL)",
-      "Game Dev (Godot 4, GDScript, C#)",
-      "Linux & Self-Hosting",
-      "Git & Prototyping"
+      "Konzeption & Projektplanung",
+      "Hosting & Setup (Cloudflare, Vercel, Supabase)",
+      "KI-gestütztes Prototyping",
+      "Linux & Self-Hosting (Einstieg)"
     ],
     "socialLinks": [
       {
@@ -35,23 +35,23 @@
       "id": "info-ausbildung",
       "badge": "Aktuell",
       "title": "Suche Ausbildung in der IT",
-      "description": "Aktuell studiere ich Informatik im 2. Semester an der UdS, möchte aber noch stärker in die tägliche Praxis einsteigen und suche eine passende IT-Ausbildung. Ich freue mich über jede Nachricht.",
+      "description": "Derzeit studiere ich Informatik im 2. Semester an der UdS, möchte aber deutlich praxisnäher lernen und suche eine IT-Ausbildung. Ich bringe viel Neugier, Eigeninitiative und Lust aufs Lernen mit.",
       "updatedAt": "2026-12-08"
     },
     {
       "id": "info-hackathon",
       "badge": "Erfolg",
       "title": "42-Hackathon Kaiserslautern gewonnen",
-      "description": "Am 28. November 2026 mit dem Mobilitäts-Prototyp „KLappt!“ den Wildcard-Track beim 42-Hackathon in Kaiserslautern gewonnen – inklusive Live-APIs, Edge-Backend und Pitch vor der Jury.",
-      "linkLabel": "KLappt! Live-Demo ansehen",
+      "description": "Ende November 2026 mit der Mobilitäts-Idee „KLappt!“ den Wildcard-Track beim 42-Hackathon in Kaiserslautern gewonnen – von der Konzeption über den Live-Prototyp bis zum Pitch vor der Jury.",
+      "linkLabel": "KLappt! Live-Prototyp ansehen",
       "url": "https://ko-mobilitaet-kl.pages.dev/",
       "updatedAt": "2026-11-28"
     },
     {
-      "id": "info-github",
-      "badge": "Code-Einblicke",
-      "title": "Private Repositories & Live-Demos",
-      "description": "Die meisten meiner laufenden Repositories liegen derzeit privat auf GitHub. Fertige Web-Projekte und Prototypen sind direkt verlinkt – Code-Einblicke zeige ich im Gespräch sehr gerne.",
+      "id": "info-transparenz",
+      "badge": "Arbeitsweise",
+      "title": "Ehrlich zu meinem aktuellen Stand",
+      "description": "Die Programmierung meiner Projekte entsteht aktuell größtenteils KI-gestützt. Mein eigener Teil liegt bei Idee, Planung, Struktur, Testing und Hosting (z. B. Cloudflare, Vercel, Supabase) – die technische Umsetzung möchte ich in der Ausbildung selbst von Grund auf lernen.",
       "updatedAt": "2026-12-08"
     }
   ],
@@ -59,12 +59,12 @@
     {
       "id": "klappt",
       "title": "KLappt! – Ko-Mobilität KL",
-      "summary": "Installierbare Mobilitäts-Web-App (PWA) mit Live-ÖPNV, Sharing-Feeds, Störungsmonitor & Echtzeit-Fahrgemeinschaften – Gewinner des Wildcard-Tracks beim 42-Hackathon KL.",
-      "description": "Entstanden beim 42-Hackathon in Kaiserslautern („Mobility for All“) und seither privat weiterentwickelt. KLappt! bündelt Busse & Bahnen (VRN OpenData & Transitous/MOTIS), Leihräder, E-Scooter, Carsharing (GBFS 2.3/3.0), OSRM-Routing und Echtzeit-Fahrgemeinschaften unter einer barrierearmen Oberfläche (inkl. Große Schrift & Sprachausgabe). Gehostet über Cloudflare Pages Functions mit Supabase PostgreSQL (Realtime, Row-Level-Security & Trigger).",
+      "summary": "Mobilitäts-Konzept & funktionierender Web-Prototyp für Kaiserslautern (ÖPNV, Sharing, Störungen & Fahrgemeinschaften) – Gewinner des Wildcard-Tracks beim 42-Hackathon KL.",
+      "description": "Entstanden beim 42-Hackathon in Kaiserslautern („Mobility for All“) und derzeit weiter in Arbeit. Ziel ist eine einfache Oberfläche, die lokalen ÖPNV, Sharing-Angebote und Alternativen bei Verspätungen zusammenbringt. Mein Anteil: Idee, Konzeption, Planung, Testing sowie Setup & Hosting über Cloudflare Pages und Supabase; die eigentliche Programmierung erfolgt KI-gestützt.",
       "status": "active",
-      "progress": 75,
-      "category": "Web / PWA",
-      "tags": ["React 19", "Tailwind CSS", "Leaflet", "Cloudflare Pages", "Supabase", "REST / GBFS"],
+      "progress": 45,
+      "category": "Hackathon / Web",
+      "tags": ["Konzeption", "Cloudflare Pages", "Supabase", "KI-gestützt"],
       "startedAt": "2026-11-28",
       "updatedAt": "2026-12-08",
       "links": {
@@ -72,14 +72,13 @@
       },
       "milestones": [
         { "title": "Wildcard-Track beim 42-Hackathon in Kaiserslautern gewonnen", "done": true },
-        { "title": "Live-APIs angebunden (VRN, Transitous, GBFS 2.3/3.0, OSRM, OSM)", "done": true },
-        { "title": "Echtzeit-Fahrgemeinschaften mit Supabase Realtime & RLS-Absicherung", "done": true },
-        { "title": "Weiterentwicklung, Barrierearm-Sortierung & Skalierung", "done": false }
+        { "title": "Erster Live-Prototyp auf Cloudflare Pages & Supabase eingerichtet", "done": true },
+        { "title": "Funktionen, Stabilität & Nutzerführung weiter ausbauen", "done": false }
       ],
       "updates": [
         {
           "date": "2026-12-08",
-          "text": "Live-Prototyp auf Cloudflare Pages weiter ausgebaut (Störungsmonitor & intermodale Ketten)."
+          "text": "Prototyp wird schrittweise weiterentwickelt und getestet."
         },
         {
           "date": "2026-11-28",
@@ -90,104 +89,96 @@
     {
       "id": "orcs-defend-something",
       "title": "Orcs DEFEND something ?!",
-      "summary": "Performantes 2D-Massenschlacht-Verteidigungsspiel in Godot 4.7 – simuliert bis zu 10.000 Einheiten gleichzeitig bei 75 FPS über MultiMesh & flache Datenstrukturen.",
-      "description": "Datenorientiertes 2D-Pixel-Art-Verteidigungsspiel in Godot 4.7, in dem Orks ihre Schrott-Basis gegen Alien-Schwärme verteidigen. Statt einzelner Nodes pro Einheit nutzt die Simulation flache PackedArrays, MultiMeshInstance2D (~6 Draw-Calls), eigene GLSL-Shader und datengetriebene .tres-Konfigurationen. Enthält aktuell 8 animierte Einheiten, 4 spielbare Level, Sektor-Overclock-Mechanik und ein mehrstufiges Audio-System.",
+      "summary": "2D-Verteidigungsspiel in Godot 4 – erste Systeme stehen und funktionieren, erste Assets sind vorhanden; komplette Struktur, Progression und Umfang fehlen noch.",
+      "description": "Eigenes 2D-Spieleprojekt, bei dem Orks ihre Basis gegen Alien-Schwärme verteidigen. Erste Spielsysteme laufen bereits und einige Assets sind schon vorhanden, aber die vollständige Spielstruktur, das Fortschrittssystem und ein Großteil des Inhalts sind noch offen. Mein Fokus liegt auf Gamedesign, Ideen, Steuerung und Asset-Planung; die technische Umsetzung entsteht KI-gestützt in Godot 4.",
       "status": "active",
-      "progress": 60,
+      "progress": 30,
       "category": "Game Dev",
-      "tags": ["Godot 4", "GDScript", "GLSL Shader", "Data-Oriented", "Git"],
+      "tags": ["Gamedesign", "Godot 4", "Prototyping (KI-gestützt)"],
       "startedAt": "2026-10-01",
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-12-08",
       "links": {},
       "milestones": [
-        { "title": "Data-Oriented Engine: 10.000 Einheiten @ 75 FPS via MultiMeshInstance2D", "done": true },
-        { "title": "8 animierte Pixel-Art-Einheiten, 4 Level & Sound-Design Phase 1", "done": true },
-        { "title": "Sektor-Overclock & Brecher-Sturmangriff komplett datengetrieben umgesetzt", "done": true },
-        { "title": "Weitere Gebäude-Sprites, Meta-Skilltree & neue Gegnertypen", "done": false }
+        { "title": "Erste Grundsysteme & erste Assets stehen und funktionieren", "done": true },
+        { "title": "Komplette Spielstruktur & Fortschrittssystem aufbauen", "done": false },
+        { "title": "Weiteren Umfang, Einheiten, Gebäude & Balancing ergänzen", "done": false }
       ],
       "updates": [
         {
-          "date": "2026-11-27",
-          "text": "Update 9: Sektor-Overclock eingegrenzt, Brecher-Sturmangriff & 2. Gebäude-Sprite fertiggestellt."
-        },
-        {
-          "date": "2026-11-23",
-          "text": "Konzept für 4 weitere Gebäude, neue Alien-Typen und Meta-Progression festgehalten."
+          "date": "2026-12-08",
+          "text": "Aktueller Stand: erste Systeme laufen, als Nächstes stehen Struktur und Umfang an."
         }
       ]
     },
     {
       "id": "annettes-physiofit",
       "title": "Website für Annettes Physio-Fit",
-      "summary": "Produktive Praxis-Website für die Physiotherapiepraxis meiner Mutter in Nohfelden-Gonnesweiler – klar strukturiert, mobilfreundlich und live im Einsatz.",
-      "description": "Eigenständig umgesetzte Website für die Physiotherapiepraxis Annettes Physio-Fit in Gonnesweiler. Fokus auf übersichtliche Darstellung aller Leistungen, klar lesbare Öffnungszeiten, direkte Kontaktmöglichkeiten und zuverlässige mobile Nutzung für Patientinnen und Patienten.",
+      "summary": "Produktive Praxis-Website für die Physiotherapiepraxis meiner Mutter in Nohfelden-Gonnesweiler – geplant, eingerichtet und live im Einsatz.",
+      "description": "Website für die Physiotherapiepraxis Annettes Physio-Fit in Gonnesweiler mit Leistungen, Öffnungszeiten und Kontaktdaten. Planung, Struktur, Abstimmung der Inhalte und Online-Bereitstellung von mir (technische Umsetzung KI-gestützt).",
       "status": "completed",
       "progress": 100,
       "category": "Web",
-      "tags": ["HTML/CSS", "Webdesign", "Responsive UI", "Live-Projekt"],
+      "tags": ["Konzeption", "Hosting & Setup", "Live-Website"],
       "startedAt": "2026-06-01",
       "updatedAt": "2026-11-01",
       "links": {
         "demo": "https://physiotherapie-buck.de"
       },
       "milestones": [
-        { "title": "Struktur, Design & Inhalte für die Praxis umgesetzt", "done": true },
-        { "title": "Mobilfreundliche Optimierung & rechtliche Pflichtangaben", "done": true },
-        { "title": "Produktiv unter physiotherapie-buck.de veröffentlicht", "done": true }
+        { "title": "Struktur & Inhalte gemeinsam mit der Praxis abgestimmt", "done": true },
+        { "title": "Website eingerichtet und unter physiotherapie-buck.de veröffentlicht", "done": true }
       ],
       "updates": [
         {
           "date": "2026-11-01",
-          "text": "Abgeschlossen und im produktiven Einsatz unter physiotherapie-buck.de."
+          "text": "Abgeschlossen und produktiv unter physiotherapie-buck.de erreichbar."
         }
       ]
     },
     {
       "id": "linux-homeserver",
       "title": "Linux Homeserver (Jellyfin)",
-      "summary": "Aufbau eines eigenen Linux-Homeservers – gestartet als lokaler Mediaserver auf Basis von Jellyfin zum praktischen Lernen von Systemadministration & Self-Hosting.",
-      "description": "Praxisnahes Infrastruktur-Projekt rund um Linux, Netzwerkkonfiguration und Self-Hosting. In der ersten Ausbaustufe entsteht ein zuverlässiger lokaler Mediaserver mit Jellyfin, der später schrittweise um weitere selbst gehostete Dienste erweitert werden soll.",
+      "summary": "Eigener Linux-Homeserver auf einem Lenovo ThinkCentre – zum Start als Mediaserver mit Jellyfin geplant. Hardware ist heute angekommen, Einrichtung startet in Kürze.",
+      "description": "Mein eigenes Hands-on-Projekt zum Lernen von Linux, Netzwerken und Self-Hosting auf eigener Hardware. Das Lenovo ThinkCentre ist gerade erst angekommen – im ersten Schritt will ich Linux installieren und einen lokalen Jellyfin-Mediaserver aufsetzen.",
       "status": "planned",
-      "progress": 15,
+      "progress": 0,
       "category": "Linux / IT",
-      "tags": ["Linux", "Jellyfin", "Self-Hosting", "Netzwerk"],
+      "tags": ["Linux", "Jellyfin", "ThinkCentre", "Self-Hosting"],
       "startedAt": "2026-12-08",
       "updatedAt": "2026-12-08",
       "links": {},
       "milestones": [
-        { "title": "Zielsetzung & Start-Setup (Mediaserver mit Jellyfin) festgelegt", "done": true },
-        { "title": "Linux-Basisinstallation & sichere Netzwerkkonfiguration", "done": false },
-        { "title": "Jellyfin-Mediaserver & Medienbibliothek einrichten", "done": false }
+        { "title": "Lenovo ThinkCentre beschafft (angekommen)", "done": true },
+        { "title": "Linux installieren & Grundsetup einrichten", "done": false },
+        { "title": "Jellyfin als lokalen Mediaserver einrichten", "done": false }
       ],
       "updates": [
         {
           "date": "2026-12-08",
-          "text": "Projekt gestartet – Fokus zunächst auf Linux-Basis und Jellyfin-Setup."
+          "text": "ThinkCentre ist heute angekommen – Start der Einrichtung steht direkt bevor."
         }
       ]
     },
     {
       "id": "krieg-der-tierwelten",
       "title": "Krieg der Tierwelten (Arbeitstitel)",
-      "summary": "2D-Pixel-Art-Tug-of-War-Strategiespiel mit Tier-Fraktionen, steuerbarem Helden, Dual-Grid-Autotiling (Unity/C# & Python) und adaptivem Audio-Konzept – aktuell pausiert.",
-      "description": "Konzept- und Tooling-Projekt für ein entspanntes 2D-Tug-of-War-Strategiespiel, das sowohl aktiv als auch nebenbei spielbar ist. Umfasst ausgearbeitete Fraktions- und Art-Richtlinien, eine 32×32-Pixel-Art-Pipeline in Aseprite, ein Dual-Grid-Lane-Tileset (16 Übergangs-Tiles) inkl. Python-Generator und Unity-C#-Skript sowie ein 3-Layer-Audio-Konzept. Derzeit pausiert zugunsten laufender Projekte.",
+      "summary": "Reine Konzeptionsphase eines 2D-Strategiespiels mit Tier-Fraktionen – bisher bestehen Ideen und erste Konzeptbilder, noch kein Prototyp (aktuell pausiert).",
+      "description": "Frühe Ideensammlung für ein entspanntes 2D-Strategiespiel mit verschiedenen Tier-Fraktionen. Bisher gibt es schriftliche Konzepte und erste Konzeptbilder, aber noch keinen spielbaren Prototyp. Derzeit pausiert zugunsten der aktiven Projekte.",
       "status": "paused",
-      "progress": 30,
-      "category": "Game Dev",
-      "tags": ["Unity", "C#", "Python", "Aseprite", "Dual-Grid Autotiling"],
+      "progress": 10,
+      "category": "Konzept / Game",
+      "tags": ["Konzeption", "Gamedesign", "Ideensammlung"],
       "startedAt": "2026-07-01",
       "updatedAt": "2026-11-21",
       "links": {},
       "milestones": [
-        { "title": "Spielkonzept, Fraktionen & 32×32-Asset-Pipeline (Aseprite) erstellt", "done": true },
-        { "title": "Dual-Grid-Tileset inkl. Python-Generator & Unity-C#-Skript gebaut", "done": true },
-        { "title": "Adaptives 3-Layer-Audio-Konzept entworfen", "done": true },
-        { "title": "Erster spielbarer Prototyp in Unity (derzeit pausiert)", "done": false }
+        { "title": "Spielideen, Fraktionen & erste Konzeptbilder gesammelt", "done": true },
+        { "title": "Ersten Prototyp starten (aktuell pausiert)", "done": false }
       ],
       "updates": [
         {
           "date": "2026-11-21",
-          "text": "Art-Briefing, Asset-Pipeline und Dual-Grid-Tileset v1 dokumentiert; Projekt vorerst pausiert."
+          "text": "Konzeptnotizen und erste Bilder gesammelt; vorerst pausiert."
         }
       ]
     }
