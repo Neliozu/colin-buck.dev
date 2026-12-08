@@ -1,9 +1,16 @@
 const STATUS = {
   all: "Alle",
   active: "Aktiv",
-  completed: "Fertig",
   planned: "Geplant",
   paused: "Pausiert",
+  completed: "Fertig",
+};
+
+const STATUS_ORDER = {
+  active: 0,
+  planned: 1,
+  paused: 2,
+  completed: 3,
 };
 
 const state = { data: null, filter: "all" };
@@ -91,7 +98,7 @@ function renderFilters() {
   const projects = state.data.projects;
   const counts = { all: projects.length, active: 0, completed: 0, planned: 0, paused: 0 };
   for (const p of projects) if (counts[p.status] !== undefined) counts[p.status]++;
-  const keys = ["all", "active", "completed", "planned", "paused"].filter(
+  const keys = ["all", "active", "planned", "paused", "completed"].filter(
     (k) => k === "all" || counts[k] > 0
   );
 
@@ -111,7 +118,9 @@ function renderFilters() {
 }
 
 function renderProjects() {
-  const list = state.data.projects.filter((p) => state.filter === "all" || p.status === state.filter);
+  const list = state.data.projects
+    .filter((p) => state.filter === "all" || p.status === state.filter)
+    .sort((a, b) => (STATUS_ORDER[a.status] ?? 99) - (STATUS_ORDER[b.status] ?? 99));
 
   $("projectsGrid").replaceChildren(
     ...list.map((p, idx) => {
