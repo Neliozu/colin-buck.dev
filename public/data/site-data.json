@@ -139,17 +139,15 @@
     {
       "id": "riftdle",
       "title": "Riftdle – Guess the Pro",
-      "summary": "Wordle-artiges Browser-Ratespiel für League-of-Legends-Profis mit Daily-Rätsel und Freeplay-Modus – umgesetzt als ~35-Stunden-Spaßprojekt unter eigener Domain.",
-      "description": "Ratespiel im Wordle-Stil, bei dem man in bis zu 8 Versuchen einen gesuchten League-of-Legends-Profispieler errät. Nach jedem Tipp werden 6 Merkmale des Spielers verglichen (u. a. Team, Nationalität und Alter) und farblich zurückgemeldet, sodass sich der Kreis immer weiter eingrenzen lässt. Neben dem täglichen Daily-Rätsel (für alle Spieler gleich, inkl. persönlicher Statistik über Supabase) gibt es einen Freeplay-Modus mit zufälligen Spielern. Entstanden in ca. 30–40 Stunden als Experiment, um auszuprobieren, was in kurzer Zeit möglich ist (technische Umsetzung KI-gestützt; Spielerdaten werden seit kurz nach Release nicht mehr aktiv gepflegt).",
+      "summary": "Wordle-artiges Browser-Ratespiel für League-of-Legends-Profis mit Daily-Rätsel und Freeplay-Modus – umgesetzt als ~35-Stunden-Spaßprojekt (inzwischen archiviert).",
+      "description": "Ratespiel im Wordle-Stil, bei dem man in bis zu 8 Versuchen einen gesuchten League-of-Legends-Profispieler errät. Nach jedem Tipp werden 6 Merkmale des Spielers verglichen (u. a. Team, Nationalität und Alter) und farblich zurückgemeldet, sodass sich der Kreis immer weiter eingrenzen lässt. Neben dem täglichen Daily-Rätsel (für alle Spieler gleich, inkl. persönlicher Statistik über Supabase) gibt es einen Freeplay-Modus mit zufälligen Spielern. Entstanden in ca. 30–40 Stunden als Experiment unter riftdle.net (technische Umsetzung KI-gestützt; inzwischen nicht mehr aktiv gepflegt, sodass das Supabase-Backend derzeit pausiert ist).",
       "status": "completed",
       "progress": 100,
       "category": "Web / Spiel",
       "tags": ["Konzeption", "Supabase", "Hosting & Domain", "KI-gestützt"],
       "startedAt": "2025-09-01",
       "updatedAt": "2025-10-15",
-      "links": {
-        "demo": "https://riftdle.net"
-      },
+      "links": {},
       "milestones": [
         { "title": "Daily-Rätsel (8 Versuche, 6 Vergleichsmerkmale) & Freeplay-Modus umgesetzt", "done": true },
         { "title": "Statistiken über Supabase angebunden & unter riftdle.net veröffentlicht", "done": true }
@@ -157,7 +155,7 @@
       "updates": [
         {
           "date": "2025-10-15",
-          "text": "Als fertiges Spaßprojekt abgeschlossen (Datenbestand seit kurz nach Release eingefroren)."
+          "text": "Als fertiges Spaßprojekt abgeschlossen (Datenbestand nicht weiter gepflegt, Supabase-Backend aktuell pausiert)."
         }
       ]
     },
@@ -166,8 +164,8 @@
       "title": "Overwatch Scrimfinder (Telacy)",
       "summary": "„Schwarzes Brett“ im Browser, über das E-Sport-Teams faire Trainingsspiele gegen ähnlich starke Gegner finden und vereinbaren können – inkl. Discord-Login.",
       "description": "Kostenlose Web-App für Overwatch-Teams zur Organisation von Trainingsspielen („Scrims“). Teams inserieren freie Termine (z. B. Donnerstag, 19 Uhr), ähnlich starke Teams können anfragen, und die Kontaktdaten werden erst nach fester Zusage sichtbar. Die Anmeldung erfolgt bequem per Discord. Mein Schwerpunkt lag auf Spielregeln, Nutzerfluss, Struktur und Supabase-Setup (Code-Umsetzung KI-gestützt).",
-      "status": "paused",
-      "progress": 50,
+      "status": "completed",
+      "progress": 100,
       "category": "Web / App",
       "tags": ["Konzeption", "Supabase", "Discord-Login", "KI-gestützt"],
       "startedAt": "2026-04-01",
@@ -176,12 +174,12 @@
       "milestones": [
         { "title": "Matching-Konzept (Skill-Filter, Anfragen & Kontaktfreigabe) ausgearbeitet", "done": true },
         { "title": "Supabase-Backend & Discord-Login eingerichtet", "done": true },
-        { "title": "Frontend fertigstellen & live schalten", "done": false }
+        { "title": "Weboberfläche umgesetzt & Projekt abgeschlossen", "done": true }
       ],
       "updates": [
         {
           "date": "2026-09-15",
-          "text": "Backend steht; Weiterarbeit am Frontend vorerst zugunsten anderer Projekte pausiert."
+          "text": "Projekt abgeschlossen."
         }
       ]
     },
