@@ -223,6 +223,12 @@ async function init() {
   $("heroTitle").textContent = profile.name;
   $("aboutBio").textContent = profile.bio;
   $("statusText").textContent = profile.statusText;
+  if (profile.mainFocus) {
+    $("mainFocus").textContent = profile.mainFocus;
+    $("mainFocusRow").hidden = false;
+  } else {
+    $("mainFocusRow").hidden = true;
+  }
   $("aboutLocation").textContent = profile.location || "Deutschland";
   $("focusList").textContent = (profile.focusAreas ?? []).join(" · ");
 
