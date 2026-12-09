@@ -2,7 +2,7 @@
   "site": {
     "title": "Colin Buck",
     "subtitle": "Projekte, Ideen und aktuelle Fortschritte auf einen Blick.",
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   "profile": {
     "name": "Colin Buck",
@@ -139,23 +139,29 @@
     {
       "id": "riftdle",
       "title": "Riftdle – Guess the Pro",
-      "summary": "Wordle-artiges Browser-Ratespiel für League-of-Legends-Profis mit Daily-Rätsel und Freeplay-Modus – umgesetzt als ~35-Stunden-Spaßprojekt (inzwischen archiviert).",
-      "description": "Ratespiel im Wordle-Stil, bei dem man in bis zu 8 Versuchen einen gesuchten League-of-Legends-Profispieler errät. Nach jedem Tipp werden 6 Merkmale des Spielers verglichen (u. a. Team, Nationalität und Alter) und farblich zurückgemeldet, sodass sich der Kreis immer weiter eingrenzen lässt. Neben dem täglichen Daily-Rätsel (für alle Spieler gleich, inkl. persönlicher Statistik über Supabase) gibt es einen Freeplay-Modus mit zufälligen Spielern. Entstanden in ca. 30–40 Stunden als Experiment unter riftdle.net (technische Umsetzung KI-gestützt; inzwischen nicht mehr aktiv gepflegt, sodass das Supabase-Backend derzeit pausiert ist).",
+      "summary": "Wordle-artiges Browser-Ratespiel für League-of-Legends-Profis mit Daily-Rätsel, Freeplay-Modus & Statistik – live auf Vercel & Neon Postgres für den Winter Split.",
+      "description": "Ratespiel im Wordle-Stil, bei dem man in bis zu 8 Versuchen einen gesuchten League-of-Legends-Profispieler errät. Nach jedem Tipp werden 6 Merkmale des Spielers verglichen (Team, Liga, Rolle, Nationalität, Geburtsjahr und Major-Titel) und farblich zurückgemeldet, sodass sich der Kreis immer weiter eingrenzen lässt. Neben dem täglichen Daily-Rätsel (für alle Spieler gleich, inkl. persönlicher Statistik & Streak über Neon Postgres) gibt es einen Freeplay-Modus mit Ligen-Filter (LCK, LPL, LEC, LCS). Entstanden als ~35-Stunden-Projekt unter eigener Domain riftdle.net und jetzt mit 2027-Winter-Split-Rostern auf Vercel & Neon neu belebt (technische Umsetzung KI-gestützt).",
       "status": "completed",
       "progress": 100,
       "category": "Web / Spiel",
-      "tags": ["Konzeption", "Supabase", "Hosting & Domain", "KI-gestützt"],
+      "tags": ["Konzeption", "Vercel", "Neon Postgres", "KI-gestützt"],
       "startedAt": "2025-09-01",
-      "updatedAt": "2025-10-15",
-      "links": {},
+      "updatedAt": "2026-12-09",
+      "links": {
+        "demo": "https://riftdle.net"
+      },
       "milestones": [
         { "title": "Daily-Rätsel (8 Versuche, 6 Vergleichsmerkmale) & Freeplay-Modus umgesetzt", "done": true },
-        { "title": "Statistiken über Supabase angebunden & unter riftdle.net veröffentlicht", "done": true }
+        { "title": "Von Supabase auf Vercel Serverless API + Neon Postgres migriert (2027-Roster)", "done": true }
       ],
       "updates": [
         {
+          "date": "2026-12-09",
+          "text": "Auf Neon Postgres + Vercel API umgezogen und mit 2027-Winter-Split-Rostern wieder live geschaltet."
+        },
+        {
           "date": "2025-10-15",
-          "text": "Als fertiges Spaßprojekt abgeschlossen (Datenbestand nicht weiter gepflegt, Supabase-Backend aktuell pausiert)."
+          "text": "Erste Version unter riftdle.net veröffentlicht."
         }
       ]
     },
