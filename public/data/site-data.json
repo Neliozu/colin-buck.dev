@@ -139,10 +139,10 @@
     {
       "id": "riftdle",
       "title": "Riftdle – Guess the Pro",
-      "summary": "Wordle-artiges Browser-Ratespiel für League-of-Legends-Profis mit Daily-Rätsel, Freeplay-Modus & Statistik – live auf Vercel & Neon Postgres für den Winter Split.",
-      "description": "Ratespiel im Wordle-Stil, bei dem man in bis zu 8 Versuchen einen gesuchten League-of-Legends-Profispieler errät. Nach jedem Tipp werden 6 Merkmale des Spielers verglichen (Team, Liga, Rolle, Nationalität, Geburtsjahr und Major-Titel) und farblich zurückgemeldet, sodass sich der Kreis immer weiter eingrenzen lässt. Neben dem täglichen Daily-Rätsel (für alle Spieler gleich, inkl. persönlicher Statistik & Streak über Neon Postgres) gibt es einen Freeplay-Modus mit Ligen-Filter (LCK, LPL, LEC, LCS). Entstanden als ~35-Stunden-Projekt unter eigener Domain riftdle.net und jetzt mit 2027-Winter-Split-Rostern auf Vercel & Neon neu belebt (technische Umsetzung KI-gestützt).",
-      "status": "completed",
-      "progress": 100,
+      "summary": "Wordle-artiges Browser-Ratespiel für League-of-Legends-Profis mit Daily-Rätsel, Freeplay-Modus & Statistik – live auf Vercel & Neon Postgres und laufend gepflegt.",
+      "description": "Ratespiel im Wordle-Stil, bei dem man in bis zu 8 Versuchen einen gesuchten League-of-Legends-Profispieler errät. Nach jedem Tipp werden 6 Merkmale des Spielers verglichen (Team, Liga, Rolle, Nationalität, Geburtsjahr und Major-Titel) und farblich zurückgemeldet, sodass sich der Kreis immer weiter eingrenzen lässt. Neben dem täglichen Daily-Rätsel (für alle Spieler gleich, inkl. persönlicher Statistik & Streak über Neon Postgres) gibt es einen Freeplay-Modus mit Ligen-Filter (LCK, LPL, LEC, LCS). Entstanden als ~35-Stunden-Projekt unter riftdle.net, läuft jetzt dauerhaft auf Vercel & Neon und wird rund um Splits & neue Ideen laufend gewartet (technische Umsetzung KI-gestützt).",
+      "status": "active",
+      "progress": null,
       "category": "Web / Spiel",
       "tags": ["Konzeption", "Vercel", "Neon Postgres", "KI-gestützt"],
       "startedAt": "2025-09-01",
@@ -152,7 +152,8 @@
       },
       "milestones": [
         { "title": "Daily-Rätsel (8 Versuche, 6 Vergleichsmerkmale) & Freeplay-Modus umgesetzt", "done": true },
-        { "title": "Von Supabase auf Vercel Serverless API + Neon Postgres migriert (2027-Roster)", "done": true }
+        { "title": "Von Supabase auf Vercel Serverless API + Neon Postgres migriert (2027-Roster)", "done": true },
+        { "title": "Laufende Pflege der Roster (u. a. LPL Winter Split) & gelegentliche Erweiterungen", "done": false }
       ],
       "updates": [
         {

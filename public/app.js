@@ -1,9 +1,92 @@
-const STATUS = {
-  all: "Alle",
-  active: "Aktiv",
-  planned: "Geplant",
-  paused: "Pausiert",
-  completed: "Fertig",
+const UI = {
+  de: {
+    locale: "de-DE",
+    pageTitleSuffix: "Projekte & Profil",
+    skipLink: "Direkt zum Inhalt",
+    navProjects: "Projekte",
+    navInfos: "Infos",
+    navContact: "Kontakt",
+    themeToDark: "Dunkel",
+    themeToLight: "Hell",
+    langBtn: "EN",
+    langAria: "Switch to English",
+    themeAria: "Farbschema umschalten",
+    currentlyLabel: "Aktuell",
+    mainFocusLabel: "Hauptfokus",
+    locationLabel: "Standort",
+    focusLabel: "Schwerpunkte",
+    projectsHeading: "Projekte",
+    infosHeading: "Wichtige Infos & Links",
+    footerTagline: "Projekte & Infos — direkt einsehbar",
+    emailTitle: "Klicken zum Kopieren",
+    emailAriaPrefix: "E-Mail-Adresse kopieren:",
+    copiedToast: "E-Mail kopiert",
+    copyFailedToast: "Kopieren nicht möglich",
+    liveDemo: "Live-Demo ↗",
+    openLiveDemo: "Live-Demo öffnen ↗",
+    code: "Code ↗",
+    repo: "Repository / Code ↗",
+    docs: "Dokumentation ↗",
+    cv: "Lebenslauf (PDF) ↗",
+    details: "Details →",
+    close: "Schließen",
+    milestones: "Meilensteine",
+    updates: "Fortschritts-Log",
+    standPrefix: "Stand",
+    updatePrefix: "Update",
+    openDefault: "Öffnen",
+    status: {
+      all: "Alle",
+      active: "Aktiv",
+      planned: "Geplant",
+      paused: "Pausiert",
+      completed: "Fertig",
+    },
+  },
+  en: {
+    locale: "en-US",
+    pageTitleSuffix: "Projects & Profile",
+    skipLink: "Skip to content",
+    navProjects: "Projects",
+    navInfos: "Info",
+    navContact: "Contact",
+    themeToDark: "Dark",
+    themeToLight: "Light",
+    langBtn: "DE",
+    langAria: "Auf Deutsch wechseln",
+    themeAria: "Toggle color scheme",
+    currentlyLabel: "Current",
+    mainFocusLabel: "Main Focus",
+    locationLabel: "Location",
+    focusLabel: "Focus Areas",
+    projectsHeading: "Projects",
+    infosHeading: "Key Info & Links",
+    footerTagline: "Projects & info — directly accessible",
+    emailTitle: "Click to copy",
+    emailAriaPrefix: "Copy email address:",
+    copiedToast: "Email copied",
+    copyFailedToast: "Could not copy",
+    liveDemo: "Live Demo ↗",
+    openLiveDemo: "Open Live Demo ↗",
+    code: "Code ↗",
+    repo: "Repository / Code ↗",
+    docs: "Documentation ↗",
+    cv: "Resume (PDF) ↗",
+    details: "Details →",
+    close: "Close",
+    milestones: "Milestones",
+    updates: "Progress Log",
+    standPrefix: "Updated",
+    updatePrefix: "Updated",
+    openDefault: "Open",
+    status: {
+      all: "All",
+      active: "Active",
+      planned: "Planned",
+      paused: "Paused",
+      completed: "Completed",
+    },
+  },
 };
 
 const STATUS_ORDER = {
@@ -13,13 +96,29 @@ const STATUS_ORDER = {
   completed: 3,
 };
 
-const state = { data: null, filter: "all" };
+const getSavedLang = () => {
+  try {
+    const v = localStorage.getItem("site-lang");
+    return v === "en" || v === "de" ? v : "de";
+  } catch {
+    return "de";
+  }
+};
+
+const state = {
+  lang: getSavedLang(),
+  cache: {},
+  data: null,
+  filter: "all",
+};
+
 const $ = (id) => document.getElementById(id);
+const t = () => UI[state.lang];
 
 /* Theme toggle (Modern Web Guidance dark-mode-toggle) */
 const schemeMeta = document.querySelector('meta[name="color-scheme"]');
 const darkMQ = window.matchMedia("(prefers-color-scheme: dark)");
-const getStored = () => {
+const getStoredScheme = () => {
   try {
     const v = localStorage.getItem("color-scheme");
     return v === "light" || v === "dark" ? v : null;
@@ -30,7 +129,7 @@ const getStored = () => {
 
 $("themeToggle").addEventListener("click", () => {
   const sys = darkMQ.matches ? "dark" : "light";
-  const target = (getStored() ?? sys) === "dark" ? "light" : "dark";
+  const target = (getStoredScheme() ?? sys) === "dark" ? "light" : "dark";
   if (target === sys) {
     try { localStorage.removeItem("color-scheme"); } catch {}
     schemeMeta.content = "light dark";
@@ -40,7 +139,11 @@ $("themeToggle").addEventListener("click", () => {
   }
 });
 window.addEventListener("storage", (e) => {
-  if (e.key === "color-scheme") schemeMeta.content = getStored() ?? "light dark";
+  if (e.key === "color-scheme") schemeMeta.content = getStoredScheme() ?? "light dark";
+  if (e.key === "site-lang") {
+    const next = getSavedLang();
+    if (next !== state.lang) switchLanguage(next);
+  }
 });
 
 /* Dialog light-dismiss fallback */
@@ -68,16 +171,16 @@ const fmtDate = (iso) => {
   const d = new Date(`${iso}T00:00:00`);
   return Number.isNaN(d.getTime())
     ? iso
-    : new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "short", year: "numeric" }).format(d);
+    : new Intl.DateTimeFormat(t().locale, { day: "2-digit", month: "short", year: "numeric" }).format(d);
 };
 
 let toastTimer;
 function toast(msg) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.hidden = false;
+  const node = $("toast");
+  node.textContent = msg;
+  node.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, 2000);
+  toastTimer = setTimeout(() => { node.hidden = true; }, 2000);
 }
 
 function makeProgress(pct, status) {
@@ -94,9 +197,34 @@ function makeProgress(pct, status) {
   return row;
 }
 
+function applyStaticLabels() {
+  const ui = t();
+  document.documentElement.lang = state.lang;
+  $("skipLink").textContent = ui.skipLink;
+  $("navProjects").textContent = ui.navProjects;
+  $("navInfos").textContent = ui.navInfos;
+  $("navContact").textContent = ui.navContact;
+  $("themeToDark").textContent = ui.themeToDark;
+  $("themeToLight").textContent = ui.themeToLight;
+  $("themeToggle").setAttribute("aria-label", ui.themeAria);
+  $("langToggle").textContent = ui.langBtn;
+  $("langToggle").setAttribute("aria-label", ui.langAria);
+  $("currentlyLabel").textContent = ui.currentlyLabel;
+  $("mainFocusLabel").textContent = ui.mainFocusLabel;
+  $("locationLabel").textContent = ui.locationLabel;
+  $("focusLabel").textContent = ui.focusLabel;
+  $("projectsHeading").textContent = ui.projectsHeading;
+  $("infosHeading").textContent = ui.infosHeading;
+  $("footerTagline").textContent = ui.footerTagline;
+  $("dialogCloseBtn").textContent = ui.close;
+  $("milestonesTitle").textContent = ui.milestones;
+  $("updatesTitle").textContent = ui.updates;
+}
+
 function renderFilters() {
+  const ui = t();
   const projects = state.data.projects;
-  const counts = { all: projects.length, active: 0, completed: 0, planned: 0, paused: 0 };
+  const counts = { all: projects.length, active: 0, planned: 0, paused: 0, completed: 0 };
   for (const p of projects) if (counts[p.status] !== undefined) counts[p.status]++;
   const keys = ["all", "active", "planned", "paused", "completed"].filter(
     (k) => k === "all" || counts[k] > 0
@@ -104,7 +232,7 @@ function renderFilters() {
 
   $("statusFilters").replaceChildren(
     ...keys.map((k) => {
-      const btn = el("button", "filter-tab", `${STATUS[k]} (${counts[k]})`);
+      const btn = el("button", "filter-tab", `${ui.status[k]} (${counts[k]})`);
       btn.type = "button";
       btn.setAttribute("aria-pressed", String(state.filter === k));
       btn.addEventListener("click", () => {
@@ -118,6 +246,7 @@ function renderFilters() {
 }
 
 function renderProjects() {
+  const ui = t();
   const list = state.data.projects
     .filter((p) => state.filter === "all" || p.status === state.filter)
     .sort((a, b) => (STATUS_ORDER[a.status] ?? 99) - (STATUS_ORDER[b.status] ?? 99));
@@ -128,8 +257,8 @@ function renderProjects() {
 
       const top = el("div", "card-top");
       top.append(
-        el("span", "card-index", `${String(idx + 1).padStart(2, "0")} · ${(p.category || "Projekt").toUpperCase()}`),
-        el("span", `status-tag status--${p.status}`, STATUS[p.status] ?? p.status)
+        el("span", "card-index", `${String(idx + 1).padStart(2, "0")} · ${(p.category || ui.projectsHeading).toUpperCase()}`),
+        el("span", `status-tag status--${p.status}`, ui.status[p.status] ?? p.status)
       );
 
       const titleBtn = el("button", "card-title-btn", p.title);
@@ -141,46 +270,58 @@ function renderProjects() {
       const stack = el("ul", "stack-list");
       for (const tag of p.tags ?? []) stack.append(el("li", "stack-chip", tag));
 
-      const progress = makeProgress(p.progress ?? 0, p.status);
-
       const actions = el("div", "card-actions");
       const ext = el("div", "card-ext-links");
       if (p.links?.demo) {
-        const a = el("a", "text-link", "Live-Demo ↗");
+        const a = el("a", "text-link", ui.liveDemo);
         a.href = p.links.demo; a.target = "_blank"; a.rel = "noopener noreferrer";
         ext.append(a);
       }
       if (p.links?.repo) {
-        const a = el("a", "text-link", "Code ↗");
+        const a = el("a", "text-link", ui.code);
         a.href = p.links.repo; a.target = "_blank"; a.rel = "noopener noreferrer";
         ext.append(a);
       }
       if (!ext.children.length) {
-        ext.append(el("span", "mono-meta", `Stand ${fmtDate(p.updatedAt)}`));
+        ext.append(el("span", "mono-meta", `${ui.standPrefix} ${fmtDate(p.updatedAt)}`));
       }
 
-      const detailBtn = el("button", "detail-link-btn", "Details →");
+      const detailBtn = el("button", "detail-link-btn", ui.details);
       detailBtn.type = "button";
       detailBtn.addEventListener("click", () => openDialog(p, idx + 1));
 
       actions.append(ext, detailBtn);
-      card.append(top, titleBtn, summary, stack, progress, actions);
+
+      if (typeof p.progress === "number") {
+        card.append(top, titleBtn, summary, stack, makeProgress(p.progress, p.status), actions);
+      } else {
+        card.append(top, titleBtn, summary, stack, actions);
+      }
       return card;
     })
   );
 }
 
 function openDialog(p, num) {
+  const ui = t();
   $("dialogMeta").replaceChildren(
     el("span", "", `${String(num).padStart(2, "0")} · ${(p.category || "").toUpperCase()}`),
-    el("span", `status-tag status--${p.status}`, STATUS[p.status] ?? p.status),
-    el("span", "", `Update ${fmtDate(p.updatedAt)}`)
+    el("span", `status-tag status--${p.status}`, ui.status[p.status] ?? p.status),
+    el("span", "", `${ui.updatePrefix} ${fmtDate(p.updatedAt)}`)
   );
   $("dialogTitle").textContent = p.title;
   $("dialogDescription").textContent = p.description || p.summary;
-  $("dialogProgressWrap").replaceChildren(makeProgress(p.progress ?? 0, p.status));
 
-  $("dialogTags").replaceChildren(...(p.tags ?? []).map((t) => el("li", "stack-chip", t)));
+  const progWrap = $("dialogProgressWrap");
+  if (typeof p.progress === "number") {
+    progWrap.hidden = false;
+    progWrap.replaceChildren(makeProgress(p.progress, p.status));
+  } else {
+    progWrap.hidden = true;
+    progWrap.replaceChildren();
+  }
+
+  $("dialogTags").replaceChildren(...(p.tags ?? []).map((tag) => el("li", "stack-chip", tag)));
 
   $("dialogMilestones").replaceChildren(
     ...(p.milestones ?? []).map((m) => {
@@ -200,17 +341,17 @@ function openDialog(p, num) {
 
   const links = [];
   if (p.links?.demo) {
-    const a = el("a", "action-btn action-btn--primary action-btn--sm", "Live-Demo öffnen ↗");
+    const a = el("a", "action-btn action-btn--primary action-btn--sm", ui.openLiveDemo);
     a.href = p.links.demo; a.target = "_blank"; a.rel = "noopener noreferrer";
     links.push(a);
   }
   if (p.links?.repo) {
-    const a = el("a", "action-btn action-btn--sm", "Repository / Code ↗");
+    const a = el("a", "action-btn action-btn--sm", ui.repo);
     a.href = p.links.repo; a.target = "_blank"; a.rel = "noopener noreferrer";
     links.push(a);
   }
   if (p.links?.docs) {
-    const a = el("a", "action-btn action-btn--sm", "Dokumentation ↗");
+    const a = el("a", "action-btn action-btn--sm", ui.docs);
     a.href = p.links.docs; a.target = "_blank"; a.rel = "noopener noreferrer";
     links.push(a);
   }
@@ -220,13 +361,13 @@ function openDialog(p, num) {
   dialog.showModal();
 }
 
-async function init() {
-  const res = await fetch("./data/site-data.json");
-  const data = await res.json();
-  state.data = data;
+function renderAll() {
+  const ui = t();
+  const { profile, site, importantInfos } = state.data;
 
-  const { profile, site, projects, importantInfos } = data;
-  document.title = `${profile.name} — Projekte & Profil`;
+  applyStaticLabels();
+
+  document.title = `${profile.name} — ${ui.pageTitleSuffix}`;
   $("siteTitle").textContent = profile.name;
   $("aboutRole").textContent = profile.role;
   $("heroTitle").textContent = profile.name;
@@ -238,24 +379,13 @@ async function init() {
   } else {
     $("mainFocusRow").hidden = true;
   }
-  $("aboutLocation").textContent = profile.location || "Deutschland";
+  $("aboutLocation").textContent = profile.location || "";
   $("focusList").textContent = (profile.focusAreas ?? []).join(" · ");
 
   const emailBtn = $("emailBtn");
   $("emailText").textContent = profile.email;
-  emailBtn.setAttribute("aria-label", `E-Mail-Adresse kopieren: ${profile.email}`);
-  let copiedTimer;
-  emailBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      emailBtn.dataset.copied = "true";
-      clearTimeout(copiedTimer);
-      copiedTimer = setTimeout(() => { delete emailBtn.dataset.copied; }, 1800);
-      toast("E-Mail kopiert");
-    } catch {
-      toast("Kopieren nicht möglich");
-    }
-  });
+  emailBtn.title = ui.emailTitle;
+  emailBtn.setAttribute("aria-label", `${ui.emailAriaPrefix} ${profile.email}`);
 
   const socials = (profile.socialLinks ?? []).map((s) => {
     const a = el("a", "action-btn", `${s.label} ↗`);
@@ -263,7 +393,7 @@ async function init() {
     return a;
   });
   if (profile.cvUrl) {
-    const cv = el("a", "action-btn", "Lebenslauf (PDF) ↗");
+    const cv = el("a", "action-btn", ui.cv);
     cv.href = profile.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer";
     socials.unshift(cv);
   }
@@ -282,7 +412,7 @@ async function init() {
       );
       card.append(top, el("h3", "info-title", info.title), el("p", "info-desc", info.description));
       if (info.url) {
-        const a = el("a", "text-link", `${info.linkLabel || "Öffnen"} ↗`);
+        const a = el("a", "text-link", `${info.linkLabel || ui.openDefault} ↗`);
         a.href = info.url; a.target = "_blank"; a.rel = "noopener noreferrer";
         a.style.fontSize = "0.86rem";
         card.append(a);
@@ -292,7 +422,51 @@ async function init() {
   );
 
   $("footerCopy").textContent = `© ${new Date().getFullYear()} ${profile.name}`;
-  $("footerUpdated").textContent = site.lastUpdated ? `Stand: ${fmtDate(site.lastUpdated)}` : "";
+  $("footerUpdated").textContent = site.lastUpdated ? `${ui.standPrefix}: ${fmtDate(site.lastUpdated)}` : "";
 }
 
-init();
+async function loadLangData(lang) {
+  if (state.cache[lang]) return state.cache[lang];
+  const file = lang === "en" ? "./data/site-data.en.json" : "./data/site-data.json";
+  const res = await fetch(file);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  state.cache[lang] = data;
+  return data;
+}
+
+async function switchLanguage(lang) {
+  try {
+    const data = await loadLangData(lang);
+    state.lang = lang;
+    state.data = data;
+    try { localStorage.setItem("site-lang", lang); } catch {}
+    if (dialog.open) dialog.close();
+    renderAll();
+  } catch (err) {
+    console.error("Language switch error:", err);
+  }
+}
+
+/* Bind one-time listeners */
+let copiedTimer;
+$("emailBtn").addEventListener("click", async () => {
+  const email = state.data?.profile?.email;
+  if (!email) return;
+  try {
+    await navigator.clipboard.writeText(email);
+    $("emailBtn").dataset.copied = "true";
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => { delete $("emailBtn").dataset.copied; }, 1800);
+    toast(t().copiedToast);
+  } catch {
+    toast(t().copyFailedToast);
+  }
+});
+
+$("langToggle").addEventListener("click", () => {
+  switchLanguage(state.lang === "de" ? "en" : "de");
+});
+
+/* Init */
+switchLanguage(state.lang);

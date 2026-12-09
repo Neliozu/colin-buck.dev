@@ -1,0 +1,264 @@
+{
+  "site": {
+    "title": "Colin Buck",
+    "subtitle": "Projects, ideas, and current progress at a glance.",
+    "lastUpdated": "2026-12-09"
+  },
+  "profile": {
+    "name": "Colin Buck",
+    "role": "Computer Science Student (2nd Semester, UdS) · Seeking an IT Apprenticeship",
+    "statusText": "Currently studying Computer Science in my 2nd semester at Saarland University (UdS) and looking for a hands-on IT apprenticeship.",
+    "mainFocus": "Orcs DEFEND something?! and Homeserver",
+    "bio": "I've been fascinated by technology and everything around it since childhood. I love learning new things, I'm a passionate gamer, and I currently bring my own ideas to life mostly with AI-assisted workflows – focusing on concept design, planning, testing, setup, and hosting. That said, I also really want to learn the technical fundamentals properly myself!",
+    "location": "Saarbrücken, Germany",
+    "email": "colin.buck@web.de",
+    "focusAreas": [
+      "Concept Design & Project Planning",
+      "Hosting & Setup (Cloudflare, Vercel, Supabase)",
+      "AI-Assisted Game & Web Development",
+      "Linux & Self-Hosting (Getting Started)"
+    ],
+    "socialLinks": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/Neliozu",
+        "handle": "@Neliozu"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/colin-buck-a56332223/",
+        "handle": "Colin Buck"
+      }
+    ]
+  },
+  "importantInfos": [
+    {
+      "id": "info-ausbildung",
+      "badge": "Current",
+      "title": "Looking for an IT Apprenticeship",
+      "description": "I'm currently in my 2nd semester of Computer Science at Saarland University (UdS), but I want to learn in a much more hands-on environment and am looking for an IT apprenticeship. I bring curiosity, initiative, and a strong drive to learn.",
+      "updatedAt": "2026-12-08"
+    },
+    {
+      "id": "info-hackathon",
+      "badge": "Award",
+      "title": "Won 42-Hackathon Kaiserslautern",
+      "description": "Won the Wildcard Track at the 42-Hackathon in Kaiserslautern in late November 2026 with the mobility concept \"KLappt!\" – from concept and live prototype to pitching in front of the jury.",
+      "linkLabel": "View KLappt! live prototype",
+      "url": "https://ko-mobilitaet-kl.pages.dev/",
+      "updatedAt": "2026-11-28"
+    },
+    {
+      "id": "info-transparenz",
+      "badge": "Approach",
+      "title": "Honest About Where I Stand",
+      "description": "The code behind my projects is currently built largely with AI assistance. My own contribution is the idea, concept, planning, structure, testing, and hosting setup (e.g., Cloudflare, Vercel, Supabase) – I want to learn the technical fundamentals myself from the ground up during an apprenticeship.",
+      "updatedAt": "2026-12-08"
+    }
+  ],
+  "projects": [
+    {
+      "id": "klappt",
+      "title": "KLappt! – Co-Mobility KL",
+      "summary": "Mobility concept & working web prototype for Kaiserslautern (public transit, sharing, live disruptions & shared rides) – Wildcard Track winner at 42-Hackathon KL.",
+      "description": "Created at the 42-Hackathon in Kaiserslautern (\"Mobility for All\") and currently being developed further. The goal is a simple interface bringing together local public transit, sharing services, and alternatives during delays. My role: idea, concept, planning, testing, and setup/hosting on Cloudflare Pages and Supabase; the code itself is AI-assisted.",
+      "status": "active",
+      "progress": 45,
+      "category": "Hackathon / Web",
+      "tags": ["Concept", "Cloudflare Pages", "Supabase", "AI-Assisted"],
+      "startedAt": "2026-11-28",
+      "updatedAt": "2026-12-08",
+      "links": {
+        "demo": "https://ko-mobilitaet-kl.pages.dev/"
+      },
+      "milestones": [
+        { "title": "Won the Wildcard Track at 42-Hackathon Kaiserslautern", "done": true },
+        { "title": "Set up first live prototype on Cloudflare Pages & Supabase", "done": true },
+        { "title": "Expand features, reliability, and user experience", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-08",
+          "text": "Continuing to iterate on and test the live prototype."
+        },
+        {
+          "date": "2026-11-28",
+          "text": "Won the Wildcard Track at 42-Hackathon Kaiserslautern."
+        }
+      ]
+    },
+    {
+      "id": "orcs-defend-something",
+      "title": "Orcs DEFEND something ?!",
+      "summary": "2D defense game in Godot 4 – initial core systems and first assets are up and running, while full game structure, progression, and bulk content are still ahead.",
+      "description": "Personal 2D game project where orcs defend their base against alien swarms. Early gameplay systems work and several assets are already in place, though the full game structure, progression loop, and most content still need to be built. I focus on game design, ideas, direction, and asset planning; technical implementation is AI-assisted in Godot 4.",
+      "status": "active",
+      "progress": 30,
+      "category": "Game Dev",
+      "tags": ["Game Design", "Godot 4", "Prototyping (AI-Assisted)"],
+      "startedAt": "2026-10-01",
+      "updatedAt": "2026-12-08",
+      "links": {},
+      "milestones": [
+        { "title": "First core systems & initial assets working", "done": true },
+        { "title": "Build full game structure & progression system", "done": false },
+        { "title": "Add more content, units, buildings, and balancing", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-08",
+          "text": "Current state: initial systems work; next up are overall structure and content."
+        }
+      ]
+    },
+    {
+      "id": "riftdle",
+      "title": "Riftdle – Guess the Pro",
+      "summary": "Wordle-style browser guessing game for League of Legends pros with Daily Puzzle, Free Play & stats – live on Vercel & Neon Postgres and actively maintained.",
+      "description": "A Wordle-inspired guessing game where you have 8 attempts to guess a League of Legends pro player. Each guess compares 6 attributes (team, league, role, nationality, birth year, and major titles) with color-coded feedback to narrow down the answer. Includes a shared Daily Puzzle (with personal stats & streaks via Neon Postgres) and a Free Play mode with league filters (LCK, LPL, LEC, LCS). Built in ~35 hours under riftdle.net, now running on Vercel & Neon with ongoing roster maintenance and occasional updates (AI-assisted implementation).",
+      "status": "active",
+      "progress": null,
+      "category": "Web / Game",
+      "tags": ["Concept", "Vercel", "Neon Postgres", "AI-Assisted"],
+      "startedAt": "2025-09-01",
+      "updatedAt": "2026-12-09",
+      "links": {
+        "demo": "https://riftdle.net"
+      },
+      "milestones": [
+        { "title": "Built Daily Puzzle (8 guesses, 6 attributes) & Free Play mode", "done": true },
+        { "title": "Migrated from Supabase to Vercel Serverless API + Neon Postgres (2027 rosters)", "done": true },
+        { "title": "Ongoing roster maintenance (incl. LPL Winter Split) & occasional features", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-09",
+          "text": "Migrated to Neon Postgres + Vercel API and relaunched with 2027 Winter Split rosters."
+        },
+        {
+          "date": "2025-10-15",
+          "text": "Initial release on riftdle.net."
+        }
+      ]
+    },
+    {
+      "id": "annettes-physiofit",
+      "title": "Website for Annettes Physio-Fit",
+      "summary": "Production website for my mother's physiotherapy practice in Nohfelden-Gonnesweiler – planned, set up, and live in daily use.",
+      "description": "Website for the physiotherapy practice Annettes Physio-Fit in Gonnesweiler featuring services, opening hours, and contact info. Planning, structure, content coordination, and deployment handled by me (AI-assisted implementation).",
+      "status": "completed",
+      "progress": 100,
+      "category": "Web",
+      "tags": ["Concept", "Hosting & Setup", "Live Website"],
+      "startedAt": "2026-06-01",
+      "updatedAt": "2026-11-01",
+      "links": {
+        "demo": "https://physiotherapie-buck.de"
+      },
+      "milestones": [
+        { "title": "Planned structure & content together with the practice", "done": true },
+        { "title": "Deployed and launched live at physiotherapie-buck.de", "done": true }
+      ],
+      "updates": [
+        {
+          "date": "2026-11-01",
+          "text": "Completed and live in production at physiotherapie-buck.de."
+        }
+      ]
+    },
+    {
+      "id": "overwatch-scrimfinder",
+      "title": "Overwatch Scrimfinder (Telacy)",
+      "summary": "Browser-based notice board helping esports teams (Overwatch) schedule fair practice matches against similarly skilled opponents – with Discord login.",
+      "description": "Free web app for Overwatch teams to organize practice matches (\"scrims\"). Teams post open slots (e.g., Thursday 7 PM), similarly skilled teams can send requests, and contact details are only shared once a match is accepted. Sign-in works via Discord. My focus was on matching rules, user flow, structure, and Supabase setup (AI-assisted implementation).",
+      "status": "completed",
+      "progress": 100,
+      "category": "Web / App",
+      "tags": ["Concept", "Supabase", "Discord Login", "AI-Assisted"],
+      "startedAt": "2026-04-01",
+      "updatedAt": "2026-09-15",
+      "links": {},
+      "milestones": [
+        { "title": "Designed matching rules (skill filter, requests & contact reveal)", "done": true },
+        { "title": "Set up Supabase backend & Discord OAuth login", "done": true },
+        { "title": "Completed web interface & wrapped up project", "done": true }
+      ],
+      "updates": [
+        {
+          "date": "2026-09-15",
+          "text": "Project completed."
+        }
+      ]
+    },
+    {
+      "id": "linux-homeserver",
+      "title": "Linux Homeserver (Jellyfin)",
+      "summary": "Building my own Linux homeserver on a Lenovo ThinkCentre – starting as a Jellyfin media server. Hardware just arrived, setup starts shortly.",
+      "description": "Hands-on infrastructure project to learn Linux, networking, and self-hosting on my own hardware. The Lenovo ThinkCentre just arrived – first steps are installing Linux and setting up a local Jellyfin media server.",
+      "status": "planned",
+      "progress": 0,
+      "category": "Linux / IT",
+      "tags": ["Linux", "Jellyfin", "ThinkCentre", "Self-Hosting"],
+      "startedAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "links": {},
+      "milestones": [
+        { "title": "Acquired Lenovo ThinkCentre hardware (arrived)", "done": true },
+        { "title": "Install Linux & configure base system", "done": false },
+        { "title": "Set up Jellyfin as a local media server", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-08",
+          "text": "ThinkCentre arrived – ready to start the setup."
+        }
+      ]
+    },
+    {
+      "id": "roguelike-muenzwurf",
+      "title": "Coin-Flip Roguelike",
+      "summary": "Early planning and brainstorming phase for a roguelike game built around a coin-flip mechanic – no detailed specs yet.",
+      "description": "Still at the very beginning in the brainstorming and planning phase. The core idea revolves around a roguelike centered on a coin-flip mechanic. More details to follow once the design takes shape.",
+      "status": "planned",
+      "progress": 0,
+      "category": "Concept / Game",
+      "tags": ["Brainstorming", "Game Design", "Roguelike"],
+      "startedAt": "2026-12-08",
+      "updatedAt": "2026-12-08",
+      "links": {},
+      "milestones": [
+        { "title": "Captured initial core idea (coin-flip mechanic)", "done": true },
+        { "title": "Flesh out rules & game concept", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-12-08",
+          "text": "Added as an early project idea."
+        }
+      ]
+    },
+    {
+      "id": "krieg-der-tierwelten",
+      "title": "War of the Animal Realms (Working Title)",
+      "summary": "Early concept phase for a 2D strategy game with animal factions – so far just ideas and initial concept art, no playable prototype yet (currently paused).",
+      "description": "Early collection of ideas for a relaxed 2D strategy game featuring animal factions. Currently consists of written concepts and a few initial concept images, with no playable prototype yet. Paused for now to focus on active projects.",
+      "status": "paused",
+      "progress": 10,
+      "category": "Concept / Game",
+      "tags": ["Concept", "Game Design", "Ideation"],
+      "startedAt": "2026-07-01",
+      "updatedAt": "2026-11-21",
+      "links": {},
+      "milestones": [
+        { "title": "Collected game ideas, faction concepts & initial concept art", "done": true },
+        { "title": "Start first playable prototype (currently paused)", "done": false }
+      ],
+      "updates": [
+        {
+          "date": "2026-11-21",
+          "text": "Collected concept notes and early art; paused for now."
+        }
+      ]
+    }
+  ]
+}

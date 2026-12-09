@@ -20,19 +20,20 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Direkt zum Inhalt</a>
+  <a class="skip-link" href="#main" id="skipLink">Direkt zum Inhalt</a>
 
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" id="siteTitle">Colin</a>
 
       <nav class="nav" aria-label="Hauptnavigation">
-        <a href="#projekte">Projekte</a>
-        <a href="#infos">Infos</a>
+        <a href="#projekte" id="navProjects">Projekte</a>
+        <a href="#infos" id="navInfos">Infos</a>
         <a href="#kontakt" id="navContact">Kontakt</a>
+        <button type="button" class="theme-btn" id="langToggle" aria-label="Sprache umschalten">EN</button>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Farbschema umschalten">
-          <span class="theme-option theme-option--to-dark">Dunkel</span>
-          <span class="theme-option theme-option--to-light">Hell</span>
+          <span class="theme-option theme-option--to-dark" id="themeToDark">Dunkel</span>
+          <span class="theme-option theme-option--to-light" id="themeToLight">Hell</span>
         </button>
       </nav>
     </div>
@@ -63,21 +64,21 @@
 
       <aside class="tile tile--facts" aria-label="Kurzprofil und Status">
         <div class="fact-block">
-          <span class="mono-label">Aktuell</span>
+          <span class="mono-label" id="currentlyLabel">Aktuell</span>
           <p class="fact-highlight" id="statusText"></p>
         </div>
 
         <dl class="facts-dl">
           <div class="fact-row" id="mainFocusRow">
-            <dt>Hauptfokus</dt>
+            <dt id="mainFocusLabel">Hauptfokus</dt>
             <dd id="mainFocus"></dd>
           </div>
           <div class="fact-row">
-            <dt>Standort</dt>
+            <dt id="locationLabel">Standort</dt>
             <dd id="aboutLocation">Deutschland</dd>
           </div>
           <div class="fact-row">
-            <dt>Schwerpunkte</dt>
+            <dt id="focusLabel">Schwerpunkte</dt>
             <dd id="focusList"></dd>
           </div>
         </dl>
@@ -116,7 +117,7 @@
 
   <footer class="container site-footer">
     <span id="footerCopy">© 2026 Colin</span>
-    <span class="mono-meta">Projekte &amp; Infos — direkt einsehbar</span>
+    <span class="mono-meta" id="footerTagline">Projekte &amp; Infos — direkt einsehbar</span>
   </footer>
 
   <!-- Project Detail Sheet -->
