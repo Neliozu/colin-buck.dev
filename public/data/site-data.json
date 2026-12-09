@@ -230,14 +230,20 @@
     {
       "id": "linux-homeserver",
       "title": "Linux Homeserver (Jellyfin)",
-      "summary": "Eigener Linux-Homeserver auf einem Lenovo ThinkCentre – zum Start als Mediaserver mit Jellyfin geplant. Hardware ist heute angekommen, Einrichtung startet in Kürze.",
-      "description": "Mein eigenes Hands-on-Projekt zum Lernen von Linux, Netzwerken und Self-Hosting auf eigener Hardware. Das Lenovo ThinkCentre ist gerade erst angekommen – im ersten Schritt will ich Linux installieren und einen lokalen Jellyfin-Mediaserver aufsetzen.",
-      "status": "planned",
-      "progress": 0,
+      "summary": "Eigener Linux-Homeserver auf einem Lenovo ThinkCentre – startet als lokaler Mediaserver mit Jellyfin zum praktischen Lernen von Linux, Netzwerk & Self-Hosting.",
+      "description": "Mein eigenes Hands-on-Projekt zum praktischen Lernen von Linux, Systemadministration, Netzwerk und Self-Hosting auf eigener Hardware (Lenovo ThinkCentre).\n\nDie Einrichtung läuft gerade an: In der ersten Ausbaustufe entsteht ein sauber aufgesetzter, lokaler Jellyfin-Mediaserver – später soll der Server Schritt für Schritt um weitere selbst gehostete Dienste erweitert werden.",
+      "highlights": [
+        "Eigene Hardware: Lenovo ThinkCentre als kompakter, stromsparender Homeserver",
+        "Erstes Ziel: Linux-Basisinstallation, saubere Netzwerkkonfiguration & Jellyfin-Mediaserver",
+        "Praxisnahes Lernen von Linux-Grundlagen, Terminal, Berechtigungen & Diensten",
+        "Langfristig erweiterbar für weitere Self-Hosting-Dienste (z. B. Backups oder eigene Apps)"
+      ],
+      "status": "active",
+      "progress": 5,
       "category": "Linux / IT",
       "tags": ["Linux", "Jellyfin", "ThinkCentre", "Self-Hosting"],
       "startedAt": "2026-12-08",
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-09",
       "links": {},
       "milestones": [
         { "title": "Lenovo ThinkCentre beschafft (angekommen)", "done": true },
@@ -246,8 +252,12 @@
       ],
       "updates": [
         {
+          "date": "2026-12-09",
+          "text": "Auf Aktiv umgestellt – Einrichtung des ThinkCentre startet."
+        },
+        {
           "date": "2026-12-08",
-          "text": "ThinkCentre ist heute angekommen – Start der Einrichtung steht direkt bevor."
+          "text": "ThinkCentre ist angekommen."
         }
       ]
     },

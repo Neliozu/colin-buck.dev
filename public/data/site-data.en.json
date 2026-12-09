@@ -230,14 +230,20 @@
     {
       "id": "linux-homeserver",
       "title": "Linux Homeserver (Jellyfin)",
-      "summary": "Building my own Linux homeserver on a Lenovo ThinkCentre – starting as a Jellyfin media server. Hardware just arrived, setup starts shortly.",
-      "description": "Hands-on infrastructure project to learn Linux, networking, and self-hosting on my own hardware. The Lenovo ThinkCentre just arrived – first steps are installing Linux and setting up a local Jellyfin media server.",
-      "status": "planned",
-      "progress": 0,
+      "summary": "Building my own Linux homeserver on a Lenovo ThinkCentre – starting as a local Jellyfin media server to learn Linux, networking, and self-hosting hands-on.",
+      "description": "My hands-on infrastructure project for learning Linux, system administration, networking, and self-hosting on dedicated hardware (Lenovo ThinkCentre).\n\nSetup is now underway: the first milestone is a clean Linux installation and local Jellyfin media server, with plans to expand into additional self-hosted services over time.",
+      "highlights": [
+        "Dedicated hardware: compact, power-efficient Lenovo ThinkCentre",
+        "First milestone: Linux base installation, clean network setup & Jellyfin media server",
+        "Hands-on learning of Linux fundamentals, CLI workflows, permissions & services",
+        "Expandable foundation for future self-hosted tools (e.g. backups or personal apps)"
+      ],
+      "status": "active",
+      "progress": 5,
       "category": "Linux / IT",
       "tags": ["Linux", "Jellyfin", "ThinkCentre", "Self-Hosting"],
       "startedAt": "2026-12-08",
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-09",
       "links": {},
       "milestones": [
         { "title": "Acquired Lenovo ThinkCentre hardware (arrived)", "done": true },
@@ -246,8 +252,12 @@
       ],
       "updates": [
         {
+          "date": "2026-12-09",
+          "text": "Switched to Active — starting setup on the ThinkCentre."
+        },
+        {
           "date": "2026-12-08",
-          "text": "ThinkCentre arrived – ready to start the setup."
+          "text": "ThinkCentre hardware arrived."
         }
       ]
     },
