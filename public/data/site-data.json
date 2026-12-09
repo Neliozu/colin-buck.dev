@@ -71,13 +71,18 @@
       "images": [
         {
           "src": "./images/klappt-main.png",
-          "alt": "KLappt! Hauptansicht mit interaktiver Karte und Routenplaner für Kaiserslautern",
-          "caption": "Hauptansicht: Routenplaner & Live-Karte mit Sharing-Standorten in Kaiserslautern"
+          "alt": "KLappt! Verbindungen-Tab mit berechneter Route vom Hauptbahnhof zur Universität Kaiserslautern auf der Karte",
+          "caption": "Verbindungen: Berechnete Route (Hbf → Uni KL) inkl. Kosten, Dauer & Kartenverlauf"
         },
         {
           "src": "./images/klappt-disruptions.png",
-          "alt": "KLappt! Live-Störungsmonitor im Tab Ausgefallen?",
-          "caption": "Tab „Ausgefallen?“: Live-Störungsmonitor mit Alternativen & Fahrgemeinschaften"
+          "alt": "KLappt! Ausgefallen?-Tab mit echter Zugverspätung, Alternativen-Vergleich und Live-Fahrgemeinschaften",
+          "caption": "Ausgefallen?: Live-Störungsmeldung mit Alternativen-Vergleich & Fahrgemeinschaften"
+        },
+        {
+          "src": "./images/klappt-departures.png",
+          "alt": "KLappt! Abfahrten-Tab mit Live-Abfahrtsmonitor für Kaiserslautern Hbf",
+          "caption": "Abfahrten: Live-Abfahrtsmonitor für Kaiserslautern Hbf mit Echtzeit-Status"
         }
       ],
       "status": "active",
@@ -174,8 +179,13 @@
       "images": [
         {
           "src": "./images/riftdle-gameplay.png",
-          "alt": "Riftdle Spielbrett mit Beispiel-Tipps im Free-Play-Modus",
-          "caption": "Riftdle im Browser: Vergleich von Team, Liga, Rolle, Nation, Geburtsjahr & Major-Titeln"
+          "alt": "Riftdle Spielbrett mit 4 Tipps aus LCK, LEC, LCS und LPL im Free-Play-Modus",
+          "caption": "Free Play: 4 Beispiel-Tipps (LCK, LEC, LCS, LPL) mit Farbsignalen für alle 6 Merkmale"
+        },
+        {
+          "src": "./images/riftdle-stats.png",
+          "alt": "Riftdle Statistik-Modal mit gespielten Runden, Winrate, Streak und Verteilung",
+          "caption": "Statistik-Modal: Gespielte Runden, Winrate, Streak, Verteilung & Teilen-Funktion"
         }
       ],
       "status": "active",

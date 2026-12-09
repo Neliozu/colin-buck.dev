@@ -71,13 +71,18 @@
       "images": [
         {
           "src": "./images/klappt-main.png",
-          "alt": "KLappt! main view with interactive map and route planner for Kaiserslautern",
-          "caption": "Main view: route planner & live map with transit and sharing vehicles in Kaiserslautern"
+          "alt": "KLappt! Routes tab with calculated route from Kaiserslautern main station to the university on the map",
+          "caption": "Routes: calculated trip (Main Station → RPTU) with cost, duration & map polyline"
         },
         {
           "src": "./images/klappt-disruptions.png",
-          "alt": "KLappt! live disruption monitor tab",
-          "caption": "Disruptions tab: live delay monitor with alternatives & shared rides"
+          "alt": "KLappt! Disruptions tab with live train delay, alternative comparison, and shared rides",
+          "caption": "Disruptions: live delay alert with direct alternative comparison & shared rides"
+        },
+        {
+          "src": "./images/klappt-departures.png",
+          "alt": "KLappt! Departures tab showing live departures for Kaiserslautern main station",
+          "caption": "Departures: real-time departure board for Kaiserslautern Hbf"
         }
       ],
       "status": "active",
@@ -149,8 +154,13 @@
       "images": [
         {
           "src": "./images/riftdle-gameplay.png",
-          "alt": "Riftdle gameplay board with sample guesses in Free Play mode",
-          "caption": "Riftdle in the browser: comparing team, league, role, nation, birth year & major titles"
+          "alt": "Riftdle board with 4 guesses across LCK, LEC, LCS, and LPL in Free Play mode",
+          "caption": "Free Play: 4 sample guesses (LCK, LEC, LCS, LPL) with color-coded feedback across 6 attributes"
+        },
+        {
+          "src": "./images/riftdle-stats.png",
+          "alt": "Riftdle statistics modal showing games played, win rate, streak, and guess distribution",
+          "caption": "Statistics modal: games played, win rate, streak, guess distribution & share button"
         }
       ],
       "status": "active",

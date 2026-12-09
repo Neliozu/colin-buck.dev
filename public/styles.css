@@ -788,9 +788,9 @@ button { font: inherit; color: inherit; }
 .gallery-main-img {
   display: block;
   width: 100%;
-  max-height: 360px;
-  object-fit: cover;
-  object-position: top center;
+  max-height: 440px;
+  object-fit: contain;
+  background: var(--bg);
 }
 
 .gallery-caption {
