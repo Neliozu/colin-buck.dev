@@ -30,6 +30,7 @@ const UI = {
     cv: "Lebenslauf (PDF) ↗",
     details: "Details →",
     close: "Schließen",
+    highlightsTitle: "Details & Highlights",
     milestones: "Meilensteine",
     updates: "Fortschritts-Log",
     standPrefix: "Stand",
@@ -74,6 +75,7 @@ const UI = {
     cv: "Resume (PDF) ↗",
     details: "Details →",
     close: "Close",
+    highlightsTitle: "Details & Highlights",
     milestones: "Milestones",
     updates: "Progress Log",
     standPrefix: "Updated",
@@ -217,6 +219,7 @@ function applyStaticLabels() {
   $("infosHeading").textContent = ui.infosHeading;
   $("footerTagline").textContent = ui.footerTagline;
   $("dialogCloseBtn").textContent = ui.close;
+  $("highlightsTitle").textContent = ui.highlightsTitle;
   $("milestonesTitle").textContent = ui.milestones;
   $("updatesTitle").textContent = ui.updates;
 }
@@ -265,6 +268,19 @@ function renderProjects() {
       titleBtn.type = "button";
       titleBtn.addEventListener("click", () => openDialog(p, idx + 1));
 
+      let thumbBtn = null;
+      if (p.images?.length) {
+        thumbBtn = el("button", "card-thumb-btn");
+        thumbBtn.type = "button";
+        thumbBtn.setAttribute("aria-label", `${p.title} – ${ui.details}`);
+        const img = el("img", "card-thumb");
+        img.src = p.images[0].src;
+        img.alt = p.images[0].alt || p.title;
+        img.loading = "lazy";
+        thumbBtn.append(img);
+        thumbBtn.addEventListener("click", () => openDialog(p, idx + 1));
+      }
+
       const summary = el("p", "card-summary", p.summary);
 
       const stack = el("ul", "stack-list");
@@ -292,11 +308,12 @@ function renderProjects() {
 
       actions.append(ext, detailBtn);
 
-      if (typeof p.progress === "number") {
-        card.append(top, titleBtn, summary, stack, makeProgress(p.progress, p.status), actions);
-      } else {
-        card.append(top, titleBtn, summary, stack, actions);
-      }
+      const nodes = [top];
+      if (thumbBtn) nodes.push(thumbBtn);
+      nodes.push(titleBtn, summary, stack);
+      if (typeof p.progress === "number") nodes.push(makeProgress(p.progress, p.status));
+      nodes.push(actions);
+      card.append(...nodes);
       return card;
     })
   );
@@ -311,6 +328,64 @@ function openDialog(p, num) {
   );
   $("dialogTitle").textContent = p.title;
   $("dialogDescription").textContent = p.description || p.summary;
+
+  const gallery = $("dialogGallery");
+  if (p.images?.length) {
+    gallery.hidden = false;
+    let activeIdx = 0;
+
+    const stage = el("div", "gallery-stage");
+    const mainImg = el("img", "gallery-main-img");
+    const caption = el("p", "gallery-caption");
+    stage.append(mainImg, caption);
+
+    const thumbs = el("div", "gallery-thumbs");
+
+    const updateGallery = () => {
+      const current = p.images[activeIdx];
+      mainImg.src = current.src;
+      mainImg.alt = current.alt || p.title;
+      caption.textContent = current.caption || "";
+      caption.hidden = !current.caption;
+      thumbs.querySelectorAll(".gallery-thumb-btn").forEach((b, i) => {
+        b.setAttribute("aria-pressed", String(i === activeIdx));
+      });
+    };
+
+    if (p.images.length > 1) {
+      p.images.forEach((im, i) => {
+        const b = el("button", "gallery-thumb-btn");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(i === 0));
+        b.setAttribute("aria-label", im.caption || `Screenshot ${i + 1}`);
+        const ti = el("img", "gallery-thumb-img");
+        ti.src = im.src;
+        ti.alt = im.alt || p.title;
+        b.append(ti);
+        b.addEventListener("click", () => {
+          activeIdx = i;
+          updateGallery();
+        });
+        thumbs.append(b);
+      });
+      gallery.replaceChildren(stage, thumbs);
+    } else {
+      gallery.replaceChildren(stage);
+    }
+    updateGallery();
+  } else {
+    gallery.hidden = true;
+    gallery.replaceChildren();
+  }
+
+  const hlWrap = $("dialogHighlightsWrap");
+  if (p.highlights?.length) {
+    hlWrap.hidden = false;
+    $("dialogHighlights").replaceChildren(...p.highlights.map((h) => el("li", "", h)));
+  } else {
+    hlWrap.hidden = true;
+    $("dialogHighlights").replaceChildren();
+  }
 
   const progWrap = $("dialogProgressWrap");
   if (typeof p.progress === "number") {

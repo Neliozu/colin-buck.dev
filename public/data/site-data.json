@@ -61,7 +61,25 @@
       "id": "klappt",
       "title": "KLappt! – Ko-Mobilität KL",
       "summary": "Mobilitäts-Konzept & funktionierender Web-Prototyp für Kaiserslautern (ÖPNV, Sharing, Störungen & Fahrgemeinschaften) – Gewinner des Wildcard-Tracks beim 42-Hackathon KL.",
-      "description": "Entstanden beim 42-Hackathon in Kaiserslautern („Mobility for All“) und derzeit weiter in Arbeit. Ziel ist eine einfache Oberfläche, die lokalen ÖPNV, Sharing-Angebote und Alternativen bei Verspätungen zusammenbringt. Mein Anteil: Idee, Konzeption, Planung, Testing sowie Setup & Hosting über Cloudflare Pages und Supabase; die eigentliche Programmierung erfolgt KI-gestützt.",
+      "description": "KLappt! ist beim 42-Hackathon in Kaiserslautern unter dem Motto „Mobility for All“ entstanden und hat dort den Wildcard-Track gewonnen. Ausgangspunkt war ein Alltagsproblem: Wenn Bus oder Bahn ausfallen, muss man zwischen zig Apps wechseln – und gerade ältere Menschen verlieren schnell das Vertrauen in den ÖPNV.\n\nDie Web-App bündelt Busse, Regionalzüge, Leihräder, E-Scooter, Carsharing und Fahrgemeinschaften auf einer einfachen, barrierearmen Oberfläche (inkl. Großer Schrift und Vorlese-Funktion). Mein eigener Schwerpunkt liegt in Idee, Konzeption, Nutzerführung, Testing sowie Setup & Hosting über Cloudflare Pages und Supabase; die Programmierung erfolgt KI-gestützt.",
+      "highlights": [
+        "Tür-zu-Tür-Routenplanung mit einstellbarer „Laufbar bis“-Grenze und automatischen Sharing-Ketten",
+        "Echter Live-Störungsmonitor („Ausgefallen?“) mit direktem Alternativen-Vergleich gegen das Warten",
+        "Echtzeit-Fahrgemeinschaften („Fahrt teilen“) über Supabase zum Teilen von Taxi- oder Uber-Kosten",
+        "Barrierearmer Modus mit vergrößerter Schrift und Sprachausgabe"
+      ],
+      "images": [
+        {
+          "src": "./images/klappt-main.png",
+          "alt": "KLappt! Hauptansicht mit interaktiver Karte und Routenplaner für Kaiserslautern",
+          "caption": "Hauptansicht: Routenplaner & Live-Karte mit Sharing-Standorten in Kaiserslautern"
+        },
+        {
+          "src": "./images/klappt-disruptions.png",
+          "alt": "KLappt! Live-Störungsmonitor im Tab Ausgefallen?",
+          "caption": "Tab „Ausgefallen?“: Live-Störungsmonitor mit Alternativen & Fahrgemeinschaften"
+        }
+      ],
       "status": "active",
       "progress": 45,
       "category": "Hackathon / Web",
@@ -91,7 +109,13 @@
       "id": "orcs-defend-something",
       "title": "Orcs DEFEND something ?!",
       "summary": "2D-Verteidigungsspiel in Godot 4 – erste Systeme stehen und funktionieren, erste Assets sind vorhanden; komplette Struktur, Progression und Umfang fehlen noch.",
-      "description": "Eigenes 2D-Spieleprojekt, bei dem Orks ihre Basis gegen Alien-Schwärme verteidigen. Erste Spielsysteme laufen bereits und einige Assets sind schon vorhanden, aber die vollständige Spielstruktur, das Fortschrittssystem und ein Großteil des Inhalts sind noch offen. Mein Fokus liegt auf Gamedesign, Ideen, Steuerung und Asset-Planung; die technische Umsetzung entsteht KI-gestützt in Godot 4.",
+      "description": "Eigenes 2D-Pixel-Art-Verteidigungsspiel, bei dem Orks ihre Schrott-Basis gegen anrückende Alien-Schwärme halten müssen. Aktuell stehen erste funktionierende Grundsysteme (Kampfsimulation, Sektor-Overclock, Sound-Grundgerüst) sowie erste eigene Einheiten- und Gebäude-Sprites.\n\nDas Spiel ist bewusst noch in einer frühen Phase (ca. 30 %): Die komplette Spielstruktur, ein ausgereiftes Fortschritts- und Freischaltsystem (Meta-Progression), weitere Gebäude/Gegnertypen und das Balancing stehen noch aus. Mein Anteil liegt in Gamedesign, Spielideen, Steuerung der Feature-Planung und Asset-Auswahl; die technische Umsetzung entsteht KI-gestützt in Godot 4.",
+      "highlights": [
+        "Massenschlacht-Verteidigung in 2D-Pixel-Art: Orks vs. Alien-Schwärme",
+        "Erste Grundsysteme (Sektor-Overclock, Spezialfähigkeiten, Sound-Design Phase 1) laufen bereits",
+        "8 erste Einheiten-Sprites und erste Gebäude-Grafiken vorhanden",
+        "Nächste große Baustellen: vollständige Spielstruktur, Meta-Progression und deutlich mehr Umfang"
+      ],
       "status": "active",
       "progress": 30,
       "category": "Game Dev",
@@ -140,7 +164,20 @@
       "id": "riftdle",
       "title": "Riftdle – Guess the Pro",
       "summary": "Wordle-artiges Browser-Ratespiel für League-of-Legends-Profis mit Daily-Rätsel, Freeplay-Modus & Statistik – live auf Vercel & Neon Postgres und laufend gepflegt.",
-      "description": "Ratespiel im Wordle-Stil, bei dem man in bis zu 8 Versuchen einen gesuchten League-of-Legends-Profispieler errät. Nach jedem Tipp werden 6 Merkmale des Spielers verglichen (Team, Liga, Rolle, Nationalität, Geburtsjahr und Major-Titel) und farblich zurückgemeldet, sodass sich der Kreis immer weiter eingrenzen lässt. Neben dem täglichen Daily-Rätsel (für alle Spieler gleich, inkl. persönlicher Statistik & Streak über Neon Postgres) gibt es einen Freeplay-Modus mit Ligen-Filter (LCK, LPL, LEC, LCS). Entstanden als ~35-Stunden-Projekt unter riftdle.net, läuft jetzt dauerhaft auf Vercel & Neon und wird rund um Splits & neue Ideen laufend gewartet (technische Umsetzung KI-gestützt).",
+      "description": "Riftdle ist ein Wordle-inspiriertes Browser-Ratespiel für League-of-Legends-Fans: In bis zu 8 Versuchen gilt es, einen gesuchten Profispieler aus den Top-Ligen (LCK, LPL, LEC, LCS) zu erraten. Nach jedem Tipp vergleicht das Spiel 6 Merkmale – Team, Liga, Rolle, Nationalität, Geburtsjahr (±3 Jahre als Hinweis) und Major-Titel – und zeigt über Farbsignale sofort, wie nah man dran ist.\n\nUrsprünglich als ~35-Stunden-Spaßprojekt unter eigener Domain (riftdle.net) gestartet, habe ich es im Dezember 2026 von Supabase auf Vercel Serverless API + Neon Postgres umgezogen und mit aktuellen 2027-Winter-Split-Rostern wiederbelebt. Es hat bewusst keinen Prozent-Fortschritt, da es live läuft und rund um Splits & neue Ideen laufend gepflegt wird (technische Umsetzung KI-gestützt).",
+      "highlights": [
+        "Geteiltes Daily-Rätsel: Jeden Tag derselbe Profi für alle Spieler weltweit (mit 30-Tage-Wiederholungsschutz)",
+        "Free-Play-Modus mit wählbaren Ligen-Filtern (LCK, LPL, LEC, LCS)",
+        "Persönliche Statistiken (Spiele, Winrate, Streak & Versuchs-Verteilung) gespeichert über Neon Postgres",
+        "Laufende Pflege der Spielerdaten für den 2027 Winter Split direkt über die Datenbank"
+      ],
+      "images": [
+        {
+          "src": "./images/riftdle-gameplay.png",
+          "alt": "Riftdle Spielbrett mit Beispiel-Tipps im Free-Play-Modus",
+          "caption": "Riftdle im Browser: Vergleich von Team, Liga, Rolle, Nation, Geburtsjahr & Major-Titeln"
+        }
+      ],
       "status": "active",
       "progress": null,
       "category": "Web / Spiel",

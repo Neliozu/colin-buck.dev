@@ -61,7 +61,25 @@
       "id": "klappt",
       "title": "KLappt! – Co-Mobility KL",
       "summary": "Mobility concept & working web prototype for Kaiserslautern (public transit, sharing, live disruptions & shared rides) – Wildcard Track winner at 42-Hackathon KL.",
-      "description": "Created at the 42-Hackathon in Kaiserslautern (\"Mobility for All\") and currently being developed further. The goal is a simple interface bringing together local public transit, sharing services, and alternatives during delays. My role: idea, concept, planning, testing, and setup/hosting on Cloudflare Pages and Supabase; the code itself is AI-assisted.",
+      "description": "KLappt! was born at the 42-Hackathon in Kaiserslautern (\"Mobility for All\"), where it won the Wildcard Track. It tackles an everyday frustration: when buses or trains are delayed, people have to juggle half a dozen apps — and older generations quickly lose trust in public transit.\n\nThe web app brings together buses, regional trains, bike-sharing, e-scooters, car-sharing, and shared rides in a single accessible interface (including a Large Text mode and text-to-speech). My role covers the idea, concept, UX planning, testing, and deployment/hosting on Cloudflare Pages & Supabase; the code itself is AI-assisted.",
+      "highlights": [
+        "Door-to-door route planning with adjustable walking threshold and automatic bike/scooter chains",
+        "Live disruption monitor comparing real-time alternatives directly against waiting",
+        "Real-time shared rides powered by Supabase to split taxi/Uber fares during delays",
+        "Accessibility mode with enlarged typography and built-in voice readout"
+      ],
+      "images": [
+        {
+          "src": "./images/klappt-main.png",
+          "alt": "KLappt! main view with interactive map and route planner for Kaiserslautern",
+          "caption": "Main view: route planner & live map with transit and sharing vehicles in Kaiserslautern"
+        },
+        {
+          "src": "./images/klappt-disruptions.png",
+          "alt": "KLappt! live disruption monitor tab",
+          "caption": "Disruptions tab: live delay monitor with alternatives & shared rides"
+        }
+      ],
       "status": "active",
       "progress": 45,
       "category": "Hackathon / Web",
@@ -91,7 +109,13 @@
       "id": "orcs-defend-something",
       "title": "Orcs DEFEND something ?!",
       "summary": "2D defense game in Godot 4 – initial core systems and first assets are up and running, while full game structure, progression, and bulk content are still ahead.",
-      "description": "Personal 2D game project where orcs defend their base against alien swarms. Early gameplay systems work and several assets are already in place, though the full game structure, progression loop, and most content still need to be built. I focus on game design, ideas, direction, and asset planning; technical implementation is AI-assisted in Godot 4.",
+      "description": "A personal 2D pixel-art defense game where orcs hold their scrap base against incoming alien swarms. First core systems (combat loop, sector overclock, initial audio setup) and several unit and building sprites are already up and running.\n\nThe game is still early in development (~30%): the full game loop, progression and unlock tree, additional buildings/enemies, and balancing are still ahead. I handle game design, ideas, feature direction, and asset curation; technical implementation is AI-assisted in Godot 4.",
+      "highlights": [
+        "2D pixel-art mass-battle defense: orcs vs. alien swarms",
+        "Initial core systems (sector overclock, special abilities, audio phase 1) already playable",
+        "First 8 unit sprites and initial building artwork in place",
+        "Next big steps: complete game structure, meta-progression, and much more content"
+      ],
       "status": "active",
       "progress": 30,
       "category": "Game Dev",
@@ -115,7 +139,20 @@
       "id": "riftdle",
       "title": "Riftdle – Guess the Pro",
       "summary": "Wordle-style browser guessing game for League of Legends pros with Daily Puzzle, Free Play & stats – live on Vercel & Neon Postgres and actively maintained.",
-      "description": "A Wordle-inspired guessing game where you have 8 attempts to guess a League of Legends pro player. Each guess compares 6 attributes (team, league, role, nationality, birth year, and major titles) with color-coded feedback to narrow down the answer. Includes a shared Daily Puzzle (with personal stats & streaks via Neon Postgres) and a Free Play mode with league filters (LCK, LPL, LEC, LCS). Built in ~35 hours under riftdle.net, now running on Vercel & Neon with ongoing roster maintenance and occasional updates (AI-assisted implementation).",
+      "description": "Riftdle is a Wordle-inspired guessing game for League of Legends esports fans: you have 8 guesses to identify a pro player from the top leagues (LCK, LPL, LEC, LCS). Each guess compares 6 attributes — team, league, role, nationality, birth year (±3 years hint), and major titles — with color-coded feedback to narrow down the answer.\n\nOriginally built as a ~35-hour fun project under riftdle.net, I migrated it in December 2026 from Supabase to a Vercel Serverless API + Neon Postgres and revived it with 2027 Winter Split rosters. There is intentionally no percentage progress bar since it's live and continuously maintained around new splits and ideas (AI-assisted implementation).",
+      "highlights": [
+        "Shared Daily Puzzle: the exact same pro for everyone worldwide each day (with 30-day repeat protection)",
+        "Free Play mode with customizable league filters (LCK, LPL, LEC, LCS)",
+        "Personal statistics (games played, win rate, streaks & guess distribution) stored via Neon Postgres",
+        "Ongoing roster maintenance for the 2027 Winter Split directly in the database"
+      ],
+      "images": [
+        {
+          "src": "./images/riftdle-gameplay.png",
+          "alt": "Riftdle gameplay board with sample guesses in Free Play mode",
+          "caption": "Riftdle in the browser: comparing team, league, role, nation, birth year & major titles"
+        }
+      ],
       "status": "active",
       "progress": null,
       "category": "Web / Game",

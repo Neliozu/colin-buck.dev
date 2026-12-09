@@ -503,6 +503,30 @@ button { font: inherit; color: inherit; }
 
 .card-title-btn:hover { color: var(--accent); }
 
+.card-thumb-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.14s ease;
+}
+
+.card-thumb-btn:hover {
+  border-color: var(--line-strong);
+}
+
+.card-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+}
+
 .card-summary {
   margin: 0;
   font-size: 0.92rem;
@@ -660,8 +684,8 @@ button { font: inherit; color: inherit; }
    Project Dossier Dialog
    ========================================================================== */
 .dossier-dialog {
-  width: min(100% - 28px, 660px);
-  max-height: min(88dvh, 760px);
+  width: min(100% - 28px, 740px);
+  max-height: min(90dvh, 840px);
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 12px;
@@ -740,6 +764,95 @@ button { font: inherit; color: inherit; }
 .dialog-desc {
   margin: 0;
   color: var(--ink-muted);
+  white-space: pre-line;
+}
+
+.dialog-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dialog-gallery[hidden],
+.dialog-highlights[hidden] {
+  display: none;
+}
+
+.gallery-stage {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.gallery-main-img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.gallery-caption {
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-warm);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gallery-thumb-btn {
+  width: 88px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.12s ease, border-color 0.12s ease;
+}
+
+.gallery-thumb-btn:hover {
+  opacity: 1;
+}
+
+.gallery-thumb-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+.gallery-thumb-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dialog-highlights {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.highlights-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--ink);
 }
 
 .dialog-cols {
