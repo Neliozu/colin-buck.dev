@@ -240,13 +240,20 @@
     {
       "id": "linux-homeserver",
       "title": "Linux Homeserver (Jellyfin)",
-      "summary": "Building my own Linux homeserver on a Lenovo ThinkCentre – starting as a local Jellyfin media server to learn Linux, networking, and self-hosting hands-on.",
-      "description": "My hands-on infrastructure project for learning Linux, system administration, networking, and self-hosting on dedicated hardware (Lenovo ThinkCentre).\n\nSetup is now underway: the first milestone is a clean Linux installation and local Jellyfin media server, with plans to expand into additional self-hosted services over time.",
+      "summary": "Building my own Linux homeserver on a Lenovo ThinkCentre M720q (i3 9th Gen, 16 GB RAM, 512 GB NVMe) – starting as a local Jellyfin media server to learn Linux & self-hosting hands-on.",
+      "description": "My hands-on infrastructure project for learning Linux, system administration, networking, and self-hosting on dedicated hardware: a compact Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD).\n\nSetup is now underway: the first milestone is a clean Linux installation and local Jellyfin media server, with plans to expand into additional self-hosted services over time.",
       "highlights": [
-        "Dedicated hardware: compact, power-efficient Lenovo ThinkCentre",
+        "Dedicated hardware: Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD)",
         "First milestone: Linux base installation, clean network setup & Jellyfin media server",
         "Hands-on learning of Linux fundamentals, CLI workflows, permissions & services",
         "Expandable foundation for future self-hosted tools (e.g. backups or personal apps)"
+      ],
+      "images": [
+        {
+          "src": "./images/thinkcentre-m720q.jpg",
+          "alt": "Lenovo ThinkCentre M720q Tiny homeserver hardware",
+          "caption": "Hardware base: Lenovo ThinkCentre M720q Tiny (i3 9th Gen · 16 GB RAM · 512 GB NVMe)"
+        }
       ],
       "status": "active",
       "progress": 5,

@@ -240,13 +240,20 @@
     {
       "id": "linux-homeserver",
       "title": "Linux Homeserver (Jellyfin)",
-      "summary": "Eigener Linux-Homeserver auf einem Lenovo ThinkCentre – startet als lokaler Mediaserver mit Jellyfin zum praktischen Lernen von Linux, Netzwerk & Self-Hosting.",
-      "description": "Mein eigenes Hands-on-Projekt zum praktischen Lernen von Linux, Systemadministration, Netzwerk und Self-Hosting auf eigener Hardware (Lenovo ThinkCentre).\n\nDie Einrichtung läuft gerade an: In der ersten Ausbaustufe entsteht ein sauber aufgesetzter, lokaler Jellyfin-Mediaserver – später soll der Server Schritt für Schritt um weitere selbst gehostete Dienste erweitert werden.",
+      "summary": "Eigener Linux-Homeserver auf einem Lenovo ThinkCentre M720q (i3 9th Gen, 16 GB RAM, 512 GB NVMe) – startet als lokaler Jellyfin-Mediaserver zum praktischen Lernen von Linux & Self-Hosting.",
+      "description": "Mein eigenes Hands-on-Projekt zum praktischen Lernen von Linux, Systemadministration, Netzwerk und Self-Hosting auf eigener Hardware: einem kompakten Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD).\n\nDie Einrichtung läuft gerade an: In der ersten Ausbaustufe entsteht ein sauber aufgesetzter, lokaler Jellyfin-Mediaserver – später soll der Server Schritt für Schritt um weitere selbst gehostete Dienste erweitert werden.",
       "highlights": [
-        "Eigene Hardware: Lenovo ThinkCentre als kompakter, stromsparender Homeserver",
+        "Eigene Hardware: Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD)",
         "Erstes Ziel: Linux-Basisinstallation, saubere Netzwerkkonfiguration & Jellyfin-Mediaserver",
         "Praxisnahes Lernen von Linux-Grundlagen, Terminal, Berechtigungen & Diensten",
         "Langfristig erweiterbar für weitere Self-Hosting-Dienste (z. B. Backups oder eigene Apps)"
+      ],
+      "images": [
+        {
+          "src": "./images/thinkcentre-m720q.jpg",
+          "alt": "Lenovo ThinkCentre M720q Tiny Homeserver-Hardware",
+          "caption": "Hardware-Basis: Lenovo ThinkCentre M720q Tiny (i3 9th Gen · 16 GB RAM · 512 GB NVMe)"
+        }
       ],
       "status": "active",
       "progress": 5,
