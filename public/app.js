@@ -36,6 +36,26 @@ const UI = {
     standPrefix: "Stand",
     updatePrefix: "Update",
     openDefault: "Öffnen",
+    privacyBtn: "Datenschutz",
+    privacyTitle: "Datenschutzerklärung",
+    privacySections: [
+      {
+        heading: "1. Verantwortlicher",
+        text: "Colin Buck, Saarbrücken · E-Mail: colin.buck@web.de",
+      },
+      {
+        heading: "2. Hosting & Server-Logs",
+        text: "Diese Website wird über Cloudflare Workers bereitgestellt. Beim Aufruf werden technisch erforderliche Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene URL) kurzzeitig zur Auslieferung und Absicherung durch Cloudflare verarbeitet.",
+      },
+      {
+        heading: "3. Lokale Schriften, Cookies & Tracking",
+        text: "Alle Schriftarten werden lokal vom eigenen Server geladen — es findet keine Verbindung zu Google Fonts statt. Diese Website setzt keine Cookies, kein Analytics und kein Tracking ein. Lediglich das gewählte Farbschema (Hell/Dunkel) und die Sprache (DE/EN) werden lokal im Browser (localStorage) gespeichert.",
+      },
+      {
+        heading: "4. Externe Links",
+        text: "Bei Klick auf externe Links (z. B. GitHub, LinkedIn oder verlinkte Live-Demos) gelten die Datenschutzbestimmungen der jeweiligen Zielseiten.",
+      },
+    ],
     status: {
       all: "Alle",
       active: "Aktiv",
@@ -81,6 +101,26 @@ const UI = {
     standPrefix: "Updated",
     updatePrefix: "Updated",
     openDefault: "Open",
+    privacyBtn: "Privacy",
+    privacyTitle: "Privacy Policy",
+    privacySections: [
+      {
+        heading: "1. Controller",
+        text: "Colin Buck, Saarbrücken, Germany · Email: colin.buck@web.de",
+      },
+      {
+        heading: "2. Hosting & Server Logs",
+        text: "This website is served via Cloudflare Workers. When visiting the site, technically necessary connection data (such as IP address, timestamp, and requested URL) is briefly processed by Cloudflare to deliver and secure the service.",
+      },
+      {
+        heading: "3. Local Fonts, Cookies & Tracking",
+        text: "All fonts are self-hosted directly on this server — no requests are made to Google Fonts. This site uses no cookies, no analytics, and no tracking. Only your chosen color scheme (Light/Dark) and language (DE/EN) are saved locally in your browser (localStorage).",
+      },
+      {
+        heading: "4. External Links",
+        text: "When clicking external links (such as GitHub, LinkedIn, or linked live demos), the privacy policies of those respective websites apply.",
+      },
+    ],
     status: {
       all: "All",
       active: "Active",
@@ -149,17 +189,23 @@ window.addEventListener("storage", (e) => {
 });
 
 /* Dialog light-dismiss fallback */
-const dialog = $("projectDialog");
-$("dialogCloseBtn").addEventListener("click", () => dialog.close());
-if (!("closedBy" in HTMLDialogElement.prototype)) {
-  dialog.addEventListener("click", (e) => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) {
-      dialog.close();
-    }
-  });
+function bindDialogClose(dlg, closeBtn) {
+  closeBtn.addEventListener("click", () => dlg.close());
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    dlg.addEventListener("click", (e) => {
+      if (e.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) {
+        dlg.close();
+      }
+    });
+  }
 }
+
+const dialog = $("projectDialog");
+const privacyDialog = $("privacyDialog");
+bindDialogClose(dialog, $("dialogCloseBtn"));
+bindDialogClose(privacyDialog, $("privacyCloseBtn"));
 
 const el = (tag, cls, txt) => {
   const n = document.createElement(tag);
@@ -218,6 +264,10 @@ function applyStaticLabels() {
   $("projectsHeading").textContent = ui.projectsHeading;
   $("infosHeading").textContent = ui.infosHeading;
   $("footerTagline").textContent = ui.footerTagline;
+  $("privacyBtn").textContent = ui.privacyBtn;
+  $("privacyEyebrow").textContent = ui.privacyBtn;
+  $("privacyTitle").textContent = ui.privacyTitle;
+  $("privacyCloseBtn").textContent = ui.close;
   $("dialogCloseBtn").textContent = ui.close;
   $("highlightsTitle").textContent = ui.highlightsTitle;
   $("milestonesTitle").textContent = ui.milestones;
@@ -310,9 +360,7 @@ function renderProjects() {
 
       const nodes = [top];
       if (thumbBtn) nodes.push(thumbBtn);
-      nodes.push(titleBtn, summary, stack);
-      if (typeof p.progress === "number") nodes.push(makeProgress(p.progress, p.status));
-      nodes.push(actions);
+      nodes.push(titleBtn, summary, stack, actions);
       card.append(...nodes);
       return card;
     })
@@ -385,15 +433,6 @@ function openDialog(p, num) {
   } else {
     hlWrap.hidden = true;
     $("dialogHighlights").replaceChildren();
-  }
-
-  const progWrap = $("dialogProgressWrap");
-  if (typeof p.progress === "number") {
-    progWrap.hidden = false;
-    progWrap.replaceChildren(makeProgress(p.progress, p.status));
-  } else {
-    progWrap.hidden = true;
-    progWrap.replaceChildren();
   }
 
   $("dialogTags").replaceChildren(...(p.tags ?? []).map((tag) => el("li", "stack-chip", tag)));
@@ -541,6 +580,18 @@ $("emailBtn").addEventListener("click", async () => {
 
 $("langToggle").addEventListener("click", () => {
   switchLanguage(state.lang === "de" ? "en" : "de");
+});
+
+$("privacyBtn").addEventListener("click", () => {
+  const ui = t();
+  $("privacyContent").replaceChildren(
+    ...ui.privacySections.map((sec) => {
+      const box = el("section", "privacy-section");
+      box.append(el("h3", "", sec.heading), el("p", "", sec.text));
+      return box;
+    })
+  );
+  privacyDialog.showModal();
 });
 
 /* Init */

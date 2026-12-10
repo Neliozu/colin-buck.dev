@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projekt-Portfolio und wichtige Infos von Colin — Projekte, Fortschritt, Code und Demos auf einen Blick.">
+  <meta name="description" content="Projekte, Infrastruktur & Web-Apps von Colin Buck — u. a. Linux Homeserver, KLappt! (42-Hackathon-Gewinner) und Riftdle.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Colin Buck — Projekte &amp; Profil">
+  <meta property="og:description" content="Projekte, Infrastruktur &amp; Web-Apps von Colin Buck — u. a. Linux Homeserver, KLappt! (42-Hackathon-Gewinner) und Riftdle.">
+  <meta name="twitter:card" content="summary">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -13,10 +18,8 @@
       }
     } catch {}
   </script>
-  <title>Colin — Projekte &amp; Profil</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <title>Colin Buck — Projekte &amp; Profil</title>
+  <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -116,8 +119,11 @@
   </main>
 
   <footer class="container site-footer">
-    <span id="footerCopy">© 2026 Colin</span>
-    <span class="mono-meta" id="footerTagline">Projekte &amp; Infos — direkt einsehbar</span>
+    <span id="footerCopy">© 2026 Colin Buck</span>
+    <div class="footer-right">
+      <button type="button" class="footer-link" id="privacyBtn">Datenschutz</button>
+      <span class="mono-meta" id="footerTagline">Projekte &amp; Infos — direkt einsehbar</span>
+    </div>
   </footer>
 
   <!-- Project Detail Sheet -->
@@ -138,7 +144,6 @@
           <ul class="highlights-list" id="dialogHighlights"></ul>
         </section>
 
-        <div id="dialogProgressWrap"></div>
         <ul class="stack-list" id="dialogTags"></ul>
 
         <div class="dialog-cols">
@@ -154,6 +159,20 @@
         </div>
 
         <div class="dialog-footer" id="dialogLinks"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Privacy Policy Dialog -->
+  <dialog id="privacyDialog" class="dossier-dialog" closedby="any" aria-labelledby="privacyTitle">
+    <div class="dialog-shell">
+      <div class="dialog-bar">
+        <span class="mono-meta" id="privacyEyebrow">Datenschutz</span>
+        <button type="button" class="action-btn action-btn--sm" id="privacyCloseBtn">Schließen</button>
+      </div>
+      <div class="dialog-body privacy-body" id="privacyBody">
+        <h2 class="dialog-title" id="privacyTitle">Datenschutzerklärung</h2>
+        <div id="privacyContent"></div>
       </div>
     </div>
   </dialog>

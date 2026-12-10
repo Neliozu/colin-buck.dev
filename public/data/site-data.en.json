@@ -6,17 +6,17 @@
   },
   "profile": {
     "name": "Colin Buck",
-    "role": "Computer Science Student (2nd Semester, UdS) · Seeking an IT Apprenticeship",
-    "statusText": "Currently studying Computer Science in my 2nd semester at Saarland University (UdS) and looking for a hands-on IT apprenticeship.",
-    "mainFocus": "Orcs DEFEND something?! and Homeserver",
-    "bio": "I've been fascinated by technology and everything around it since childhood. I love learning new things, I'm a passionate gamer, and I currently bring my own ideas to life mostly with AI-assisted workflows – focusing on concept design, planning, testing, setup, and hosting. That said, I also really want to learn the technical fundamentals properly myself!",
+    "role": "Computer Science Student (2nd Semester, UdS)",
+    "statusText": "Studying Computer Science in my 2nd semester at Saarland University (UdS) while building web apps, games, and my own Linux homeserver.",
+    "mainFocus": "Linux Homeserver & active web projects",
+    "bio": "I'm fascinated by how technology fits together behind the scenes — from running my own Linux server, databases, and DNS to shipping web apps. I build projects pragmatically with AI support, handling concept design, testing, setup, and operations myself while steadily diving deeper into the technical fundamentals.",
     "location": "Saarbrücken, Germany",
     "email": "colin.buck@web.de",
     "focusAreas": [
       "Concept Design & Project Planning",
-      "Hosting & Setup (Cloudflare, Vercel, Supabase)",
-      "AI-Assisted Game & Web Development",
-      "Linux & Self-Hosting (Getting Started)"
+      "Hosting & Infrastructure (Cloudflare, Vercel, Neon, Supabase)",
+      "Linux & Self-Hosting",
+      "Game & Web Development"
     ],
     "socialLinks": [
       {
@@ -33,11 +33,11 @@
   },
   "importantInfos": [
     {
-      "id": "info-ausbildung",
+      "id": "info-studium",
       "badge": "Current",
-      "title": "Looking for an IT Apprenticeship",
-      "description": "I'm currently in my 2nd semester of Computer Science at Saarland University (UdS), but I want to learn in a much more hands-on environment and am looking for an IT apprenticeship. I bring curiosity, initiative, and a strong drive to learn.",
-      "updatedAt": "2026-12-08"
+      "title": "Studies & Hands-On Projects",
+      "description": "Alongside my Computer Science studies at UdS, I learn best by building real things — right now mainly configuring my Linux homeserver (Docker, UFW, Tailscale, SSH) and running live web apps.",
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "info-hackathon",
@@ -49,11 +49,11 @@
       "updatedAt": "2026-11-28"
     },
     {
-      "id": "info-transparenz",
+      "id": "info-arbeitsweise",
       "badge": "Approach",
-      "title": "Honest About Where I Stand",
-      "description": "The code behind my projects is currently built largely with AI assistance. My own contribution is the idea, concept, planning, structure, testing, and hosting setup (e.g., Cloudflare, Vercel, Supabase) – I want to learn the technical fundamentals myself from the ground up during an apprenticeship.",
-      "updatedAt": "2026-12-08"
+      "title": "How My Projects Are Built",
+      "description": "Right now I write most application code with AI support. Idea, structure, testing, database migrations (e.g. Supabase → Neon), firewall hardening, and hosting are all handled by me — with the goal of coding more and more myself over time.",
+      "updatedAt": "2026-12-10"
     }
   ],
   "projects": [
@@ -61,7 +61,7 @@
       "id": "klappt",
       "title": "KLappt! – Co-Mobility KL",
       "summary": "Mobility concept & working web prototype for Kaiserslautern (public transit, sharing, live disruptions & shared rides) – Wildcard Track winner at 42-Hackathon KL.",
-      "description": "KLappt! was born at the 42-Hackathon in Kaiserslautern (\"Mobility for All\"), where it won the Wildcard Track. It tackles an everyday frustration: when buses or trains are delayed, people have to juggle half a dozen apps — and older generations quickly lose trust in public transit.\n\nThe web app brings together buses, regional trains, bike-sharing, e-scooters, car-sharing, and shared rides in a single accessible interface (including a Large Text mode and text-to-speech). My role covers the idea, concept, UX planning, testing, and deployment/hosting on Cloudflare Pages & Supabase; the code itself is AI-assisted.",
+      "description": "KLappt! was born at the 42-Hackathon in Kaiserslautern (\"Mobility for All\"), where it won the Wildcard Track. It tackles an everyday frustration: when buses or trains are delayed, people have to juggle half a dozen apps — and older generations quickly lose trust in public transit.\n\nThe web app brings together buses, regional trains, bike-sharing, e-scooters, car-sharing, and shared rides in a single accessible interface (including a Large Text mode and text-to-speech). My role covers the idea, concept, UX planning, testing, and deployment/hosting on Cloudflare Pages & Supabase.",
       "highlights": [
         "Door-to-door route planning with adjustable walking threshold and automatic bike/scooter chains",
         "Live disruption monitor comparing real-time alternatives directly against waiting",
@@ -88,7 +88,7 @@
       "status": "active",
       "progress": 45,
       "category": "Hackathon / Web",
-      "tags": ["Concept", "Cloudflare Pages", "Supabase", "AI-Assisted"],
+      "tags": ["Concept", "Cloudflare Pages", "Supabase", "PWA"],
       "startedAt": "2026-11-28",
       "updatedAt": "2026-12-08",
       "links": {
@@ -114,7 +114,7 @@
       "id": "orcs-defend-something",
       "title": "Orcs DEFEND something ?!",
       "summary": "2D defense game in Godot 4 – initial core systems and first assets are up and running, while full game structure, progression, and bulk content are still ahead.",
-      "description": "A personal 2D pixel-art defense game where orcs hold their scrap base against incoming alien swarms. First core systems (combat loop, sector overclock, initial audio setup) and several unit and building sprites are already up and running.\n\nThe game is still early in development (~30%): the full game loop, progression and unlock tree, additional buildings/enemies, and balancing are still ahead. I handle game design, ideas, feature direction, and asset curation; technical implementation is AI-assisted in Godot 4.",
+      "description": "A personal 2D pixel-art defense game where orcs hold their scrap base against incoming alien swarms. First core systems (combat loop, sector overclock, initial audio setup) and several unit and building sprites are already up and running.\n\nThe game is still in early development: the full game loop, progression and unlock tree, additional buildings/enemies, and balancing are still ahead. I handle game design, ideas, feature direction, and asset curation.",
       "highlights": [
         "2D pixel-art mass-battle defense: orcs vs. alien swarms",
         "Initial core systems (sector overclock, special abilities, audio phase 1) already playable",
@@ -124,7 +124,7 @@
       "status": "active",
       "progress": 30,
       "category": "Game Dev",
-      "tags": ["Game Design", "Godot 4", "Prototyping (AI-Assisted)"],
+      "tags": ["Game Design", "Godot 4", "2D Pixel Art"],
       "startedAt": "2026-10-01",
       "updatedAt": "2026-12-08",
       "links": {},
@@ -166,7 +166,7 @@
       "status": "active",
       "progress": null,
       "category": "Web / Game",
-      "tags": ["Concept", "Vercel", "Neon Postgres", "AI-Assisted"],
+      "tags": ["Concept", "Vercel", "Neon Postgres", "Browser Game"],
       "startedAt": "2025-09-01",
       "updatedAt": "2026-12-09",
       "links": {
@@ -217,11 +217,11 @@
       "id": "overwatch-scrimfinder",
       "title": "Overwatch Scrimfinder (Telacy)",
       "summary": "Browser-based notice board helping esports teams (Overwatch) schedule fair practice matches against similarly skilled opponents – with Discord login.",
-      "description": "Free web app for Overwatch teams to organize practice matches (\"scrims\"). Teams post open slots (e.g., Thursday 7 PM), similarly skilled teams can send requests, and contact details are only shared once a match is accepted. Sign-in works via Discord. My focus was on matching rules, user flow, structure, and Supabase setup.",
+      "description": "Born from playing Overwatch competitively: finding a fair practice match (\"scrim\") against a similarly skilled team is surprisingly tedious. This free web app works like a notice board — teams post open slots (e.g., Thursday 7 PM), matching opponents can send requests, and contact details are only revealed once accepted. Sign-in runs via Discord.",
       "status": "completed",
       "progress": 100,
       "category": "Web / App",
-      "tags": ["Concept", "Supabase", "Discord Login", "AI-Assisted"],
+      "tags": ["Concept", "Supabase", "Discord OAuth", "Web App"],
       "startedAt": "2026-04-01",
       "updatedAt": "2026-09-15",
       "links": {},

@@ -6,17 +6,17 @@
   },
   "profile": {
     "name": "Colin Buck",
-    "role": "Informatikstudent (2. Semester, UdS) · Suche Ausbildung in der IT",
-    "statusText": "Studiere aktuell Informatik im 2. Semester an der Universität des Saarlandes (UdS) und suche eine praxisnahe Ausbildung in der IT.",
-    "mainFocus": "Orcs DEFEND something?! und Homeserver",
-    "bio": "Ich interessiere mich seit meiner Kindheit für Technik und alles drumherum. Ich lerne unfassbar gerne Neues, bin leidenschaftlicher Gamer und setze eigene Ideen aktuell vor allem KI-gestützt um – meinen Schwerpunkt bilden dabei Konzeption, Planung, Testing sowie Setup & Hosting. Ich möchte aber auch unbedingt selber die technischen Grundlagen richtig lernen!",
+    "role": "Informatikstudent (2. Semester, UdS)",
+    "statusText": "Studiere Informatik im 2. Semester an der Universität des Saarlandes (UdS) und baue nebenbei eigene Web-Apps, Spiele und meinen Linux-Homeserver.",
+    "mainFocus": "Linux Homeserver & laufende Web-Projekte",
+    "bio": "Mich fasziniert, wie Technik im Hintergrund zusammenspielt – vom eigenen Linux-Server über Datenbanken und DNS bis zu fertigen Web-Apps. Eigene Projekte setze ich pragmatisch mit KI-Unterstützung um und übernehme dabei Konzeption, Testing, Setup und Betrieb; gleichzeitig arbeite ich mich Schritt für Schritt tiefer in die technischen Grundlagen ein.",
     "location": "Saarbrücken",
     "email": "colin.buck@web.de",
     "focusAreas": [
       "Konzeption & Projektplanung",
-      "Hosting & Setup (Cloudflare, Vercel, Supabase)",
-      "KI-gestützte Game- und Webentwicklung",
-      "Linux & Self-Hosting (Einstieg)"
+      "Hosting & Infrastruktur (Cloudflare, Vercel, Neon, Supabase)",
+      "Linux & Self-Hosting",
+      "Game- & Webentwicklung"
     ],
     "socialLinks": [
       {
@@ -33,11 +33,11 @@
   },
   "importantInfos": [
     {
-      "id": "info-ausbildung",
+      "id": "info-studium",
       "badge": "Aktuell",
-      "title": "Suche Ausbildung in der IT",
-      "description": "Derzeit studiere ich Informatik im 2. Semester an der UdS, möchte aber deutlich praxisnäher lernen und suche eine IT-Ausbildung. Ich bringe viel Neugier, Eigeninitiative und Lust aufs Lernen mit.",
-      "updatedAt": "2026-12-08"
+      "title": "Studium & Praxisprojekte",
+      "description": "Neben dem Informatikstudium an der UdS lerne ich am liebsten an echten Projekten — aktuell vor allem beim Aufbau meines Linux-Homeservers (Docker, UFW, Tailscale, SSH) und dem Betrieb eigener Web-Apps.",
+      "updatedAt": "2026-12-10"
     },
     {
       "id": "info-hackathon",
@@ -49,11 +49,11 @@
       "updatedAt": "2026-11-28"
     },
     {
-      "id": "info-transparenz",
+      "id": "info-arbeitsweise",
       "badge": "Arbeitsweise",
-      "title": "Ehrlich zu meinem aktuellen Stand",
-      "description": "Die Programmierung meiner Projekte entsteht aktuell größtenteils KI-gestützt. Mein eigener Teil liegt bei Idee, Planung, Struktur, Testing und Hosting (z. B. Cloudflare, Vercel, Supabase) – die technische Umsetzung möchte ich in der Ausbildung selbst von Grund auf lernen.",
-      "updatedAt": "2026-12-08"
+      "title": "Wie meine Projekte entstehen",
+      "description": "Den Code schreibe ich aktuell größtenteils mit KI-Unterstützung. Idee, Struktur, Testing, Datenbank-Umzüge (z. B. Supabase → Neon), Firewall-Härtung und Hosting liegen komplett bei mir – mit dem Ziel, immer mehr auch selbst zu coden.",
+      "updatedAt": "2026-12-10"
     }
   ],
   "projects": [
@@ -61,7 +61,7 @@
       "id": "klappt",
       "title": "KLappt! – Ko-Mobilität KL",
       "summary": "Mobilitäts-Konzept & funktionierender Web-Prototyp für Kaiserslautern (ÖPNV, Sharing, Störungen & Fahrgemeinschaften) – Gewinner des Wildcard-Tracks beim 42-Hackathon KL.",
-      "description": "KLappt! ist beim 42-Hackathon in Kaiserslautern unter dem Motto „Mobility for All“ entstanden und hat dort den Wildcard-Track gewonnen. Ausgangspunkt war ein Alltagsproblem: Wenn Bus oder Bahn ausfallen, muss man zwischen zig Apps wechseln – und gerade ältere Menschen verlieren schnell das Vertrauen in den ÖPNV.\n\nDie Web-App bündelt Busse, Regionalzüge, Leihräder, E-Scooter, Carsharing und Fahrgemeinschaften auf einer einfachen, barrierearmen Oberfläche (inkl. Großer Schrift und Vorlese-Funktion). Mein eigener Schwerpunkt liegt in Idee, Konzeption, Nutzerführung, Testing sowie Setup & Hosting über Cloudflare Pages und Supabase; die Programmierung erfolgt KI-gestützt.",
+      "description": "KLappt! ist beim 42-Hackathon in Kaiserslautern unter dem Motto „Mobility for All“ entstanden und hat dort den Wildcard-Track gewonnen. Ausgangspunkt war ein Alltagsproblem: Wenn Bus oder Bahn ausfallen, muss man zwischen zig Apps wechseln – und gerade ältere Menschen verlieren schnell das Vertrauen in den ÖPNV.\n\nDie Web-App bündelt Busse, Regionalzüge, Leihräder, E-Scooter, Carsharing und Fahrgemeinschaften auf einer einfachen, barrierearmen Oberfläche (inkl. Großer Schrift und Vorlese-Funktion). Mein Schwerpunkt liegt in Idee, Konzeption, Nutzerführung, Testing sowie Setup & Hosting über Cloudflare Pages und Supabase.",
       "highlights": [
         "Tür-zu-Tür-Routenplanung mit einstellbarer „Laufbar bis“-Grenze und automatischen Sharing-Ketten",
         "Echter Live-Störungsmonitor („Ausgefallen?“) mit direktem Alternativen-Vergleich gegen das Warten",
@@ -88,7 +88,7 @@
       "status": "active",
       "progress": 45,
       "category": "Hackathon / Web",
-      "tags": ["Konzeption", "Cloudflare Pages", "Supabase", "KI-gestützt"],
+      "tags": ["Konzeption", "Cloudflare Pages", "Supabase", "PWA"],
       "startedAt": "2026-11-28",
       "updatedAt": "2026-12-08",
       "links": {
@@ -114,7 +114,7 @@
       "id": "orcs-defend-something",
       "title": "Orcs DEFEND something ?!",
       "summary": "2D-Verteidigungsspiel in Godot 4 – erste Systeme stehen und funktionieren, erste Assets sind vorhanden; komplette Struktur, Progression und Umfang fehlen noch.",
-      "description": "Eigenes 2D-Pixel-Art-Verteidigungsspiel, bei dem Orks ihre Schrott-Basis gegen anrückende Alien-Schwärme halten müssen. Aktuell stehen erste funktionierende Grundsysteme (Kampfsimulation, Sektor-Overclock, Sound-Grundgerüst) sowie erste eigene Einheiten- und Gebäude-Sprites.\n\nDas Spiel ist bewusst noch in einer frühen Phase (ca. 30 %): Die komplette Spielstruktur, ein ausgereiftes Fortschritts- und Freischaltsystem (Meta-Progression), weitere Gebäude/Gegnertypen und das Balancing stehen noch aus. Mein Anteil liegt in Gamedesign, Spielideen, Steuerung der Feature-Planung und Asset-Auswahl; die technische Umsetzung entsteht KI-gestützt in Godot 4.",
+      "description": "Eigenes 2D-Pixel-Art-Verteidigungsspiel, bei dem Orks ihre Schrott-Basis gegen anrückende Alien-Schwärme halten müssen. Aktuell stehen erste funktionierende Grundsysteme (Kampfsimulation, Sektor-Overclock, Sound-Grundgerüst) sowie erste eigene Einheiten- und Gebäude-Sprites.\n\nDas Spiel befindet sich noch in einer frühen Entwicklungsphase: Die komplette Spielstruktur, ein ausgereiftes Fortschritts- und Freischaltsystem (Meta-Progression), weitere Gebäude/Gegnertypen und das Balancing stehen noch aus. Mein Anteil liegt in Gamedesign, Spielideen, Feature-Planung und Asset-Auswahl.",
       "highlights": [
         "Massenschlacht-Verteidigung in 2D-Pixel-Art: Orks vs. Alien-Schwärme",
         "Erste Grundsysteme (Sektor-Overclock, Spezialfähigkeiten, Sound-Design Phase 1) laufen bereits",
@@ -124,7 +124,7 @@
       "status": "active",
       "progress": 30,
       "category": "Game Dev",
-      "tags": ["Gamedesign", "Godot 4", "Prototyping (KI-gestützt)"],
+      "tags": ["Gamedesign", "Godot 4", "2D Pixel Art"],
       "startedAt": "2026-10-01",
       "updatedAt": "2026-12-08",
       "links": {},
@@ -191,7 +191,7 @@
       "status": "active",
       "progress": null,
       "category": "Web / Spiel",
-      "tags": ["Konzeption", "Vercel", "Neon Postgres", "KI-gestützt"],
+      "tags": ["Konzeption", "Vercel", "Neon Postgres", "Browser-Game"],
       "startedAt": "2025-09-01",
       "updatedAt": "2026-12-09",
       "links": {
@@ -217,11 +217,11 @@
       "id": "overwatch-scrimfinder",
       "title": "Overwatch Scrimfinder (Telacy)",
       "summary": "„Schwarzes Brett“ im Browser, über das E-Sport-Teams faire Trainingsspiele gegen ähnlich starke Gegner finden und vereinbaren können – inkl. Discord-Login.",
-      "description": "Kostenlose Web-App für Overwatch-Teams zur Organisation von Trainingsspielen („Scrims“). Teams inserieren freie Termine (z. B. Donnerstag, 19 Uhr), ähnlich starke Teams können anfragen, und die Kontaktdaten werden erst nach fester Zusage sichtbar. Die Anmeldung erfolgt bequem per Discord. Mein Schwerpunkt lag auf Spielregeln, Nutzerfluss, Struktur und Supabase-Setup.",
+      "description": "Entstanden aus eigener Erfahrung im kompetitiven Overwatch: Ein passendes Trainingsspiel („Scrim“) gegen ein ähnlich starkes Team zu finden, ist oft mühsam. Diese kostenlose Web-App funktioniert wie ein Schwarzes Brett – Teams inserieren freie Termine (z. B. Donnerstag, 19 Uhr), passende Gegner können anfragen, und die Kontaktdaten werden erst nach fester Zusage sichtbar. Die Anmeldung läuft direkt über Discord.",
       "status": "completed",
       "progress": 100,
       "category": "Web / App",
-      "tags": ["Konzeption", "Supabase", "Discord-Login", "KI-gestützt"],
+      "tags": ["Konzeption", "Supabase", "Discord OAuth", "Web-App"],
       "startedAt": "2026-04-01",
       "updatedAt": "2026-09-15",
       "links": {},
