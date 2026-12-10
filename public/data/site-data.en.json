@@ -241,12 +241,12 @@
       "id": "linux-homeserver",
       "title": "Linux Homeserver (Jellyfin)",
       "summary": "Building my own Linux homeserver on a Lenovo ThinkCentre M720q (i3 9th Gen, 16 GB RAM, 512 GB NVMe) – starting as a local Jellyfin media server to learn Linux & self-hosting hands-on.",
-      "description": "My hands-on infrastructure project for learning Linux, system administration, networking, and self-hosting on dedicated hardware: a compact Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD).\n\nSetup is now underway: the first milestone is a clean Linux installation and local Jellyfin media server, with plans to expand into additional self-hosted services over time.",
+      "description": "My hands-on infrastructure project for learning Linux, system administration, networking, and self-hosting on dedicated hardware: a compact Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD).\n\nThe Ubuntu base system, Samba media share, hardened remote access (Tailscale, UFW, Ed25519 SSH), and Jellyfin in Docker with Intel QSV hardware transcoding are already up and running. Next up are automated backups and additional self-hosted services.",
       "highlights": [
-        "Dedicated hardware: Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD)",
-        "First milestone: Linux base installation, clean network setup & Jellyfin media server",
-        "Hands-on learning of Linux fundamentals, CLI workflows, permissions & services",
-        "Expandable foundation for future self-hosted tools (e.g. backups or personal apps)"
+        "Hardware: Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD)",
+        "Media server: Jellyfin in Docker with Intel QSV hardware transcoding & TheTVDB metadata",
+        "Security & network: UFW firewall (LAN & Tailscale), Ed25519 SSH keys via Bitwarden, no root/password login",
+        "Next steps: automated backups & gradually adding more self-hosted services"
       ],
       "images": [
         {

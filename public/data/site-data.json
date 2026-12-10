@@ -241,12 +241,12 @@
       "id": "linux-homeserver",
       "title": "Linux Homeserver (Jellyfin)",
       "summary": "Eigener Linux-Homeserver auf einem Lenovo ThinkCentre M720q (i3 9th Gen, 16 GB RAM, 512 GB NVMe) – startet als lokaler Jellyfin-Mediaserver zum praktischen Lernen von Linux & Self-Hosting.",
-      "description": "Mein eigenes Hands-on-Projekt zum praktischen Lernen von Linux, Systemadministration, Netzwerk und Self-Hosting auf eigener Hardware: einem kompakten Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD).\n\nDie Einrichtung läuft gerade an: In der ersten Ausbaustufe entsteht ein sauber aufgesetzter, lokaler Jellyfin-Mediaserver – später soll der Server Schritt für Schritt um weitere selbst gehostete Dienste erweitert werden.",
+      "description": "Mein eigenes Hands-on-Projekt zum praktischen Lernen von Linux, Systemadministration, Netzwerk und Self-Hosting auf eigener Hardware: einem kompakten Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD).\n\nDas Ubuntu-Grundsystem, die Samba-Medienfreigabe, der gehärtete Fernzugriff (Tailscale, UFW, Ed25519-SSH) sowie Jellyfin im Docker-Container mit Intel-QSV-Hardware-Transkodierung laufen bereits. Als Nächstes stehen automatisierte Backups und weitere Self-Hosting-Dienste an.",
       "highlights": [
-        "Eigene Hardware: Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD)",
-        "Erstes Ziel: Linux-Basisinstallation, saubere Netzwerkkonfiguration & Jellyfin-Mediaserver",
-        "Praxisnahes Lernen von Linux-Grundlagen, Terminal, Berechtigungen & Diensten",
-        "Langfristig erweiterbar für weitere Self-Hosting-Dienste (z. B. Backups oder eigene Apps)"
+        "Hardware: Lenovo ThinkCentre M720q Tiny (Intel Core i3 9th Gen, 16 GB RAM, 512 GB NVMe SSD)",
+        "Medienserver: Jellyfin im Docker-Container mit Intel-QSV-Hardware-Transkodierung & TheTVDB-Metadaten",
+        "Sicherheit & Netz: UFW-Firewall (LAN & Tailscale), Ed25519-SSH-Keys via Bitwarden, kein Root-/Passwort-Login",
+        "Nächste Schritte: Automatisierte Backups & schrittweiser Ausbau um weitere Self-Hosting-Dienste"
       ],
       "images": [
         {
