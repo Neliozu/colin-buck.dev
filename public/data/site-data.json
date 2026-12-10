@@ -266,7 +266,7 @@
         { "title": "Lenovo ThinkCentre M720q beschafft (angekommen)", "done": true },
         { "title": "Linux-Grundsystem, Tailscale, UFW-Firewall & Ed25519-SSH-Härtung eingerichtet", "done": true },
         { "title": "Jellyfin im Docker-Container inkl. Intel-QSV-Hardware-Transkodierung eingerichtet", "done": true },
-        { "title": "Samba-Freigaben, Backups & weitere Self-Hosting-Dienste ausbauen", "done": false }
+        { "title": "Automatisierte Backups & weitere Self-Hosting-Dienste einrichten", "done": false }
       ],
       "updates": [
         {
@@ -279,7 +279,7 @@
         },
         {
           "date": "2026-12-09",
-          "text": "Auf Aktiv umgestellt – Einrichtung des ThinkCentre startet."
+          "text": "Ubuntu-Medienfreigabe (Samba) eingerichtet und Jellyfin-Bibliothek inklusive TheTVDB-Plugin, Bereinigung veralteter .nfo-Metadaten sowie korrekter Special-Einordnung konfiguriert."
         },
         {
           "date": "2026-12-08",
