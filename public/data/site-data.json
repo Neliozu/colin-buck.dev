@@ -256,18 +256,23 @@
         }
       ],
       "status": "active",
-      "progress": 45,
+      "progress": 65,
       "category": "Linux / IT",
-      "tags": ["Linux", "Jellyfin", "Tailscale", "UFW / SSH", "Self-Hosting"],
+      "tags": ["Linux", "Docker", "Jellyfin", "Tailscale", "UFW / SSH"],
       "startedAt": "2026-12-08",
       "updatedAt": "2026-12-10",
       "links": {},
       "milestones": [
         { "title": "Lenovo ThinkCentre M720q beschafft (angekommen)", "done": true },
         { "title": "Linux-Grundsystem, Tailscale, UFW-Firewall & Ed25519-SSH-Härtung eingerichtet", "done": true },
-        { "title": "Jellyfin-Mediaserver & Samba-Freigaben testen und weiter ausbauen", "done": false }
+        { "title": "Jellyfin im Docker-Container inkl. Intel-QSV-Hardware-Transkodierung eingerichtet", "done": true },
+        { "title": "Samba-Freigaben, Backups & weitere Self-Hosting-Dienste ausbauen", "done": false }
       ],
       "updates": [
+        {
+          "date": "2026-12-10",
+          "text": "Jellyfin-Hardware-Transkodierung (Intel QSV / iHD) via group_add für /dev/dri/renderD128 in docker-compose.yml gefixt (~640 fps bei h264_qsv) sowie Custom-CSS-Overlay auf #videoOsdPage/.backgroundContainer behoben (Player-Bild wieder sichtbar statt schwarzem Overlay)."
+        },
         {
           "date": "2026-12-10",
           "text": "Firewall-Härtung (UFW: Zugriff für SSH, Jellyfin & Samba auf lokales LAN und Tailscale beschränkt), Ed25519-SSH-Keys über den Bitwarden-SSH-Agent eingerichtet, Root-/Passwort-Login per sshd deaktiviert und Firmware/Secure-Boot-Status (fwupdmgr, mokutil) geprüft."
