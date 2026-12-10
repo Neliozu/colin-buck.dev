@@ -2,7 +2,7 @@
   "site": {
     "title": "Colin Buck",
     "subtitle": "Projects, ideas, and current progress at a glance.",
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-10"
   },
   "profile": {
     "name": "Colin Buck",
@@ -256,18 +256,22 @@
         }
       ],
       "status": "active",
-      "progress": 5,
+      "progress": 45,
       "category": "Linux / IT",
-      "tags": ["Linux", "Jellyfin", "ThinkCentre", "Self-Hosting"],
+      "tags": ["Linux", "Jellyfin", "Tailscale", "UFW / SSH", "Self-Hosting"],
       "startedAt": "2026-12-08",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-10",
       "links": {},
       "milestones": [
-        { "title": "Acquired Lenovo ThinkCentre hardware (arrived)", "done": true },
-        { "title": "Install Linux & configure base system", "done": false },
-        { "title": "Set up Jellyfin as a local media server", "done": false }
+        { "title": "Acquired Lenovo ThinkCentre M720q hardware", "done": true },
+        { "title": "Set up Linux base system, Tailscale, UFW firewall & Ed25519 SSH hardening", "done": true },
+        { "title": "Test & expand Jellyfin media server and Samba shares", "done": false }
       ],
       "updates": [
+        {
+          "date": "2026-12-10",
+          "text": "Hardened UFW firewall (restricted SSH, Jellyfin & Samba to local LAN and Tailscale), set up Ed25519 SSH keys via Bitwarden's SSH agent, disabled root & password SSH login, and verified firmware/Secure Boot state (fwupdmgr, mokutil)."
+        },
         {
           "date": "2026-12-09",
           "text": "Switched to Active — starting setup on the ThinkCentre."

@@ -2,7 +2,7 @@
   "site": {
     "title": "Colin Buck",
     "subtitle": "Projekte, Ideen und aktuelle Fortschritte auf einen Blick.",
-    "lastUpdated": "2026-12-09"
+    "lastUpdated": "2026-12-10"
   },
   "profile": {
     "name": "Colin Buck",
@@ -256,18 +256,22 @@
         }
       ],
       "status": "active",
-      "progress": 5,
+      "progress": 45,
       "category": "Linux / IT",
-      "tags": ["Linux", "Jellyfin", "ThinkCentre", "Self-Hosting"],
+      "tags": ["Linux", "Jellyfin", "Tailscale", "UFW / SSH", "Self-Hosting"],
       "startedAt": "2026-12-08",
-      "updatedAt": "2026-12-09",
+      "updatedAt": "2026-12-10",
       "links": {},
       "milestones": [
-        { "title": "Lenovo ThinkCentre beschafft (angekommen)", "done": true },
-        { "title": "Linux installieren & Grundsetup einrichten", "done": false },
-        { "title": "Jellyfin als lokalen Mediaserver einrichten", "done": false }
+        { "title": "Lenovo ThinkCentre M720q beschafft (angekommen)", "done": true },
+        { "title": "Linux-Grundsystem, Tailscale, UFW-Firewall & Ed25519-SSH-Härtung eingerichtet", "done": true },
+        { "title": "Jellyfin-Mediaserver & Samba-Freigaben testen und weiter ausbauen", "done": false }
       ],
       "updates": [
+        {
+          "date": "2026-12-10",
+          "text": "Firewall-Härtung (UFW: Zugriff für SSH, Jellyfin & Samba auf lokales LAN und Tailscale beschränkt), Ed25519-SSH-Keys über den Bitwarden-SSH-Agent eingerichtet, Root-/Passwort-Login per sshd deaktiviert und Firmware/Secure-Boot-Status (fwupdmgr, mokutil) geprüft."
+        },
         {
           "date": "2026-12-09",
           "text": "Auf Aktiv umgestellt – Einrichtung des ThinkCentre startet."
