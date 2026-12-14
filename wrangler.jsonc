@@ -2,6 +2,12 @@
   "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
   "name": "projekt-hub",
   "compatibility_date": "2026-12-07",
+  "routes": [
+    {
+      "pattern": "colin-buck.dev",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public"
   },
