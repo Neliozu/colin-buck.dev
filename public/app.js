@@ -24,6 +24,8 @@ const UI = {
     copyFailedToast: "Kopieren nicht möglich",
     liveDemo: "Live-Demo ↗",
     openLiveDemo: "Live-Demo öffnen ↗",
+    liveSite: "Website ↗",
+    openLiveSite: "Website öffnen ↗",
     code: "Code ↗",
     repo: "Repository / Code ↗",
     docs: "Dokumentation ↗",
@@ -89,6 +91,8 @@ const UI = {
     copyFailedToast: "Could not copy",
     liveDemo: "Live Demo ↗",
     openLiveDemo: "Open Live Demo ↗",
+    liveSite: "Website ↗",
+    openLiveSite: "Open Website ↗",
     code: "Code ↗",
     repo: "Repository / Code ↗",
     docs: "Documentation ↗",
@@ -338,7 +342,11 @@ function renderProjects() {
 
       const actions = el("div", "card-actions");
       const ext = el("div", "card-ext-links");
-      if (p.links?.demo) {
+      if (p.links?.live) {
+        const a = el("a", "text-link", ui.liveSite);
+        a.href = p.links.live; a.target = "_blank"; a.rel = "noopener noreferrer";
+        ext.append(a);
+      } else if (p.links?.demo) {
         const a = el("a", "text-link", ui.liveDemo);
         a.href = p.links.demo; a.target = "_blank"; a.rel = "noopener noreferrer";
         ext.append(a);
@@ -454,7 +462,11 @@ function openDialog(p, num) {
   );
 
   const links = [];
-  if (p.links?.demo) {
+  if (p.links?.live) {
+    const a = el("a", "action-btn action-btn--primary action-btn--sm", ui.openLiveSite);
+    a.href = p.links.live; a.target = "_blank"; a.rel = "noopener noreferrer";
+    links.push(a);
+  } else if (p.links?.demo) {
     const a = el("a", "action-btn action-btn--primary action-btn--sm", ui.openLiveDemo);
     a.href = p.links.demo; a.target = "_blank"; a.rel = "noopener noreferrer";
     links.push(a);

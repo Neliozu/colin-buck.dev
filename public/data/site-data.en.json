@@ -88,16 +88,30 @@
       "status": "active",
       "progress": 45,
       "category": "Hackathon / Web",
-      "tags": ["Concept", "Cloudflare Pages", "Supabase", "PWA"],
+      "tags": [
+        "Concept",
+        "Cloudflare Pages",
+        "Supabase",
+        "PWA"
+      ],
       "startedAt": "2026-11-28",
       "updatedAt": "2026-12-08",
       "links": {
         "demo": "https://ko-mobilitaet-kl.pages.dev/"
       },
       "milestones": [
-        { "title": "Won the Wildcard Track at 42-Hackathon Kaiserslautern", "done": true },
-        { "title": "Set up first live prototype on Cloudflare Pages & Supabase", "done": true },
-        { "title": "Expand features, reliability, and user experience", "done": false }
+        {
+          "title": "Won the Wildcard Track at 42-Hackathon Kaiserslautern",
+          "done": true
+        },
+        {
+          "title": "Set up first live prototype on Cloudflare Pages & Supabase",
+          "done": true
+        },
+        {
+          "title": "Expand features, reliability, and user experience",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -124,14 +138,27 @@
       "status": "active",
       "progress": 30,
       "category": "Game Dev",
-      "tags": ["Game Design", "Godot 4", "2D Pixel Art"],
+      "tags": [
+        "Game Design",
+        "Godot 4",
+        "2D Pixel Art"
+      ],
       "startedAt": "2026-10-01",
       "updatedAt": "2026-12-08",
       "links": {},
       "milestones": [
-        { "title": "First core systems & initial assets working", "done": true },
-        { "title": "Build full game structure & progression system", "done": false },
-        { "title": "Add more content, units, buildings, and balancing", "done": false }
+        {
+          "title": "First core systems & initial assets working",
+          "done": true
+        },
+        {
+          "title": "Build full game structure & progression system",
+          "done": false
+        },
+        {
+          "title": "Add more content, units, buildings, and balancing",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -166,16 +193,30 @@
       "status": "active",
       "progress": null,
       "category": "Web / Game",
-      "tags": ["Concept", "Vercel", "Neon Postgres", "Browser Game"],
+      "tags": [
+        "Concept",
+        "Vercel",
+        "Neon Postgres",
+        "Browser Game"
+      ],
       "startedAt": "2025-09-01",
       "updatedAt": "2026-12-09",
       "links": {
-        "demo": "https://riftdle.net"
+        "live": "https://riftdle.net"
       },
       "milestones": [
-        { "title": "Built Daily Puzzle (8 guesses, 6 attributes) & Free Play mode", "done": true },
-        { "title": "Migrated from Supabase to Vercel Serverless API + Neon Postgres (2027 rosters)", "done": true },
-        { "title": "Ongoing roster maintenance (incl. LPL Winter Split) & occasional features", "done": false }
+        {
+          "title": "Built Daily Puzzle (8 guesses, 6 attributes) & Free Play mode",
+          "done": true
+        },
+        {
+          "title": "Migrated from Supabase to Vercel Serverless API + Neon Postgres (2027 rosters)",
+          "done": true
+        },
+        {
+          "title": "Ongoing roster maintenance (incl. LPL Winter Split) & occasional features",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -196,15 +237,25 @@
       "status": "completed",
       "progress": 100,
       "category": "Web",
-      "tags": ["Concept", "Hosting & Setup", "Live Website"],
+      "tags": [
+        "Concept",
+        "Hosting & Setup",
+        "Live Website"
+      ],
       "startedAt": "2026-06-01",
       "updatedAt": "2026-11-01",
       "links": {
-        "demo": "https://physiotherapie-buck.de"
+        "live": "https://physiotherapie-buck.de"
       },
       "milestones": [
-        { "title": "Planned structure & content together with the practice", "done": true },
-        { "title": "Deployed and launched live at physiotherapie-buck.de", "done": true }
+        {
+          "title": "Planned structure & content together with the practice",
+          "done": true
+        },
+        {
+          "title": "Deployed and launched live at physiotherapie-buck.de",
+          "done": true
+        }
       ],
       "updates": [
         {
@@ -221,14 +272,28 @@
       "status": "completed",
       "progress": 100,
       "category": "Web / App",
-      "tags": ["Concept", "Supabase", "Discord OAuth", "Web App"],
+      "tags": [
+        "Concept",
+        "Supabase",
+        "Discord OAuth",
+        "Web App"
+      ],
       "startedAt": "2026-04-01",
       "updatedAt": "2026-09-15",
       "links": {},
       "milestones": [
-        { "title": "Designed matching rules (skill filter, requests & contact reveal)", "done": true },
-        { "title": "Set up Supabase backend & Discord OAuth login", "done": true },
-        { "title": "Completed web interface & wrapped up project", "done": true }
+        {
+          "title": "Designed matching rules (skill filter, requests & contact reveal)",
+          "done": true
+        },
+        {
+          "title": "Set up Supabase backend & Discord OAuth login",
+          "done": true
+        },
+        {
+          "title": "Completed web interface & wrapped up project",
+          "done": true
+        }
       ],
       "updates": [
         {
@@ -268,15 +333,33 @@
       "status": "active",
       "progress": 65,
       "category": "Linux / IT",
-      "tags": ["Linux", "Docker", "Jellyfin", "Tailscale", "UFW / SSH"],
+      "tags": [
+        "Linux",
+        "Docker",
+        "Jellyfin",
+        "Tailscale",
+        "UFW / SSH"
+      ],
       "startedAt": "2026-12-08",
       "updatedAt": "2026-12-10",
       "links": {},
       "milestones": [
-        { "title": "Acquired Lenovo ThinkCentre M720q hardware", "done": true },
-        { "title": "Set up Linux base system, Tailscale, UFW firewall & Ed25519 SSH hardening", "done": true },
-        { "title": "Set up Jellyfin in Docker with Intel QSV hardware transcoding", "done": true },
-        { "title": "Set up automated backups & additional self-hosted services", "done": false }
+        {
+          "title": "Acquired Lenovo ThinkCentre M720q hardware",
+          "done": true
+        },
+        {
+          "title": "Set up Linux base system, Tailscale, UFW firewall & Ed25519 SSH hardening",
+          "done": true
+        },
+        {
+          "title": "Set up Jellyfin in Docker with Intel QSV hardware transcoding",
+          "done": true
+        },
+        {
+          "title": "Set up automated backups & additional self-hosted services",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -305,13 +388,23 @@
       "status": "planned",
       "progress": 0,
       "category": "Concept / Game",
-      "tags": ["Brainstorming", "Game Design", "Roguelike"],
+      "tags": [
+        "Brainstorming",
+        "Game Design",
+        "Roguelike"
+      ],
       "startedAt": "2026-12-08",
       "updatedAt": "2026-12-08",
       "links": {},
       "milestones": [
-        { "title": "Captured initial core idea (coin-flip mechanic)", "done": true },
-        { "title": "Flesh out rules & game concept", "done": false }
+        {
+          "title": "Captured initial core idea (coin-flip mechanic)",
+          "done": true
+        },
+        {
+          "title": "Flesh out rules & game concept",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -328,13 +421,23 @@
       "status": "paused",
       "progress": 10,
       "category": "Concept / Game",
-      "tags": ["Concept", "Game Design", "Ideation"],
+      "tags": [
+        "Concept",
+        "Game Design",
+        "Ideation"
+      ],
       "startedAt": "2026-07-01",
       "updatedAt": "2026-11-21",
       "links": {},
       "milestones": [
-        { "title": "Collected game ideas, faction concepts & initial concept art", "done": true },
-        { "title": "Start first playable prototype (currently paused)", "done": false }
+        {
+          "title": "Collected game ideas, faction concepts & initial concept art",
+          "done": true
+        },
+        {
+          "title": "Start first playable prototype (currently paused)",
+          "done": false
+        }
       ],
       "updates": [
         {

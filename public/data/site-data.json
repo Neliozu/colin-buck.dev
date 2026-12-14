@@ -88,16 +88,30 @@
       "status": "active",
       "progress": 45,
       "category": "Hackathon / Web",
-      "tags": ["Konzeption", "Cloudflare Pages", "Supabase", "PWA"],
+      "tags": [
+        "Konzeption",
+        "Cloudflare Pages",
+        "Supabase",
+        "PWA"
+      ],
       "startedAt": "2026-11-28",
       "updatedAt": "2026-12-08",
       "links": {
         "demo": "https://ko-mobilitaet-kl.pages.dev/"
       },
       "milestones": [
-        { "title": "Wildcard-Track beim 42-Hackathon in Kaiserslautern gewonnen", "done": true },
-        { "title": "Erster Live-Prototyp auf Cloudflare Pages & Supabase eingerichtet", "done": true },
-        { "title": "Funktionen, Stabilität & Nutzerführung weiter ausbauen", "done": false }
+        {
+          "title": "Wildcard-Track beim 42-Hackathon in Kaiserslautern gewonnen",
+          "done": true
+        },
+        {
+          "title": "Erster Live-Prototyp auf Cloudflare Pages & Supabase eingerichtet",
+          "done": true
+        },
+        {
+          "title": "Funktionen, Stabilität & Nutzerführung weiter ausbauen",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -124,14 +138,27 @@
       "status": "active",
       "progress": 30,
       "category": "Game Dev",
-      "tags": ["Gamedesign", "Godot 4", "2D Pixel Art"],
+      "tags": [
+        "Gamedesign",
+        "Godot 4",
+        "2D Pixel Art"
+      ],
       "startedAt": "2026-10-01",
       "updatedAt": "2026-12-08",
       "links": {},
       "milestones": [
-        { "title": "Erste Grundsysteme & erste Assets stehen und funktionieren", "done": true },
-        { "title": "Komplette Spielstruktur & Fortschrittssystem aufbauen", "done": false },
-        { "title": "Weiteren Umfang, Einheiten, Gebäude & Balancing ergänzen", "done": false }
+        {
+          "title": "Erste Grundsysteme & erste Assets stehen und funktionieren",
+          "done": true
+        },
+        {
+          "title": "Komplette Spielstruktur & Fortschrittssystem aufbauen",
+          "done": false
+        },
+        {
+          "title": "Weiteren Umfang, Einheiten, Gebäude & Balancing ergänzen",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -148,15 +175,25 @@
       "status": "completed",
       "progress": 100,
       "category": "Web",
-      "tags": ["Konzeption", "Hosting & Setup", "Live-Website"],
+      "tags": [
+        "Konzeption",
+        "Hosting & Setup",
+        "Live-Website"
+      ],
       "startedAt": "2026-06-01",
       "updatedAt": "2026-11-01",
       "links": {
-        "demo": "https://physiotherapie-buck.de"
+        "live": "https://physiotherapie-buck.de"
       },
       "milestones": [
-        { "title": "Struktur & Inhalte gemeinsam mit der Praxis abgestimmt", "done": true },
-        { "title": "Website eingerichtet und unter physiotherapie-buck.de veröffentlicht", "done": true }
+        {
+          "title": "Struktur & Inhalte gemeinsam mit der Praxis abgestimmt",
+          "done": true
+        },
+        {
+          "title": "Website eingerichtet und unter physiotherapie-buck.de veröffentlicht",
+          "done": true
+        }
       ],
       "updates": [
         {
@@ -191,16 +228,30 @@
       "status": "active",
       "progress": null,
       "category": "Web / Spiel",
-      "tags": ["Konzeption", "Vercel", "Neon Postgres", "Browser-Game"],
+      "tags": [
+        "Konzeption",
+        "Vercel",
+        "Neon Postgres",
+        "Browser-Game"
+      ],
       "startedAt": "2025-09-01",
       "updatedAt": "2026-12-09",
       "links": {
-        "demo": "https://riftdle.net"
+        "live": "https://riftdle.net"
       },
       "milestones": [
-        { "title": "Daily-Rätsel (8 Versuche, 6 Vergleichsmerkmale) & Freeplay-Modus umgesetzt", "done": true },
-        { "title": "Von Supabase auf Vercel Serverless API + Neon Postgres migriert (2027-Roster)", "done": true },
-        { "title": "Laufende Pflege der Roster (u. a. LPL Winter Split) & gelegentliche Erweiterungen", "done": false }
+        {
+          "title": "Daily-Rätsel (8 Versuche, 6 Vergleichsmerkmale) & Freeplay-Modus umgesetzt",
+          "done": true
+        },
+        {
+          "title": "Von Supabase auf Vercel Serverless API + Neon Postgres migriert (2027-Roster)",
+          "done": true
+        },
+        {
+          "title": "Laufende Pflege der Roster (u. a. LPL Winter Split) & gelegentliche Erweiterungen",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -221,14 +272,28 @@
       "status": "completed",
       "progress": 100,
       "category": "Web / App",
-      "tags": ["Konzeption", "Supabase", "Discord OAuth", "Web-App"],
+      "tags": [
+        "Konzeption",
+        "Supabase",
+        "Discord OAuth",
+        "Web-App"
+      ],
       "startedAt": "2026-04-01",
       "updatedAt": "2026-09-15",
       "links": {},
       "milestones": [
-        { "title": "Matching-Konzept (Skill-Filter, Anfragen & Kontaktfreigabe) ausgearbeitet", "done": true },
-        { "title": "Supabase-Backend & Discord-Login eingerichtet", "done": true },
-        { "title": "Weboberfläche umgesetzt & Projekt abgeschlossen", "done": true }
+        {
+          "title": "Matching-Konzept (Skill-Filter, Anfragen & Kontaktfreigabe) ausgearbeitet",
+          "done": true
+        },
+        {
+          "title": "Supabase-Backend & Discord-Login eingerichtet",
+          "done": true
+        },
+        {
+          "title": "Weboberfläche umgesetzt & Projekt abgeschlossen",
+          "done": true
+        }
       ],
       "updates": [
         {
@@ -268,15 +333,33 @@
       "status": "active",
       "progress": 65,
       "category": "Linux / IT",
-      "tags": ["Linux", "Docker", "Jellyfin", "Tailscale", "UFW / SSH"],
+      "tags": [
+        "Linux",
+        "Docker",
+        "Jellyfin",
+        "Tailscale",
+        "UFW / SSH"
+      ],
       "startedAt": "2026-12-08",
       "updatedAt": "2026-12-10",
       "links": {},
       "milestones": [
-        { "title": "Lenovo ThinkCentre M720q beschafft (angekommen)", "done": true },
-        { "title": "Linux-Grundsystem, Tailscale, UFW-Firewall & Ed25519-SSH-Härtung eingerichtet", "done": true },
-        { "title": "Jellyfin im Docker-Container inkl. Intel-QSV-Hardware-Transkodierung eingerichtet", "done": true },
-        { "title": "Automatisierte Backups & weitere Self-Hosting-Dienste einrichten", "done": false }
+        {
+          "title": "Lenovo ThinkCentre M720q beschafft (angekommen)",
+          "done": true
+        },
+        {
+          "title": "Linux-Grundsystem, Tailscale, UFW-Firewall & Ed25519-SSH-Härtung eingerichtet",
+          "done": true
+        },
+        {
+          "title": "Jellyfin im Docker-Container inkl. Intel-QSV-Hardware-Transkodierung eingerichtet",
+          "done": true
+        },
+        {
+          "title": "Automatisierte Backups & weitere Self-Hosting-Dienste einrichten",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -305,13 +388,23 @@
       "status": "planned",
       "progress": 0,
       "category": "Konzept / Game",
-      "tags": ["Ideenfindung", "Gamedesign", "Roguelike"],
+      "tags": [
+        "Ideenfindung",
+        "Gamedesign",
+        "Roguelike"
+      ],
       "startedAt": "2026-12-08",
       "updatedAt": "2026-12-08",
       "links": {},
       "milestones": [
-        { "title": "Erste Kernidee (Münzwurfmechanik) festgehalten", "done": true },
-        { "title": "Spielregeln & Konzept ausarbeiten", "done": false }
+        {
+          "title": "Erste Kernidee (Münzwurfmechanik) festgehalten",
+          "done": true
+        },
+        {
+          "title": "Spielregeln & Konzept ausarbeiten",
+          "done": false
+        }
       ],
       "updates": [
         {
@@ -328,13 +421,23 @@
       "status": "paused",
       "progress": 10,
       "category": "Konzept / Game",
-      "tags": ["Konzeption", "Gamedesign", "Ideensammlung"],
+      "tags": [
+        "Konzeption",
+        "Gamedesign",
+        "Ideensammlung"
+      ],
       "startedAt": "2026-07-01",
       "updatedAt": "2026-11-21",
       "links": {},
       "milestones": [
-        { "title": "Spielideen, Fraktionen & erste Konzeptbilder gesammelt", "done": true },
-        { "title": "Ersten Prototyp starten (aktuell pausiert)", "done": false }
+        {
+          "title": "Spielideen, Fraktionen & erste Konzeptbilder gesammelt",
+          "done": true
+        },
+        {
+          "title": "Ersten Prototyp starten (aktuell pausiert)",
+          "done": false
+        }
       ],
       "updates": [
         {
