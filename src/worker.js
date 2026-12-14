@@ -159,7 +159,48 @@ async function serveSiteData(lang, request, env) {
   });
 }
 
-async function handleApi(request, url, env) {
+async function sendSecurityAlertEmail(env, clientIp, userAgent) {
+  if (!env.EMAIL) {
+    console.warn(JSON.stringify({ event: "alert_email_skipped_no_binding" }));
+    return;
+  }
+  const timestamp = new Date().toISOString();
+  const text = [
+    "Sicherheitswarnung für colin-buck.dev/admin",
+    "",
+    `Es gab ${LOGIN_MAX_ATTEMPTS} fehlgeschlagene Admin-Login-Versuche in Folge.`,
+    "Die IP wurde für 15 Minuten gesperrt.",
+    "",
+    `Zeitpunkt (UTC): ${timestamp}`,
+    `IP-Adresse: ${clientIp}`,
+    `User-Agent: ${userAgent || "unbekannt"}`
+  ].join("\n");
+
+  const html = `
+    <h2>Sicherheitswarnung: colin-buck.dev/admin</h2>
+    <p>Es gab <strong>${LOGIN_MAX_ATTEMPTS} fehlgeschlagene Admin-Login-Versuche</strong> in Folge. Die IP wurde automatisch für 15 Minuten gesperrt.</p>
+    <ul>
+      <li><strong>Zeitpunkt (UTC):</strong> ${timestamp}</li>
+      <li><strong>IP-Adresse:</strong> ${clientIp}</li>
+      <li><strong>User-Agent:</strong> ${userAgent || "unbekannt"}</li>
+    </ul>
+  `;
+
+  try {
+    await env.EMAIL.send({
+      from: { email: "security@colin-buck.dev", name: "colin-buck.dev Security" },
+      to: "colin.buck@web.de",
+      subject: "[colin-buck.dev] 5 fehlgeschlagene Admin-Logins",
+      text,
+      html
+    });
+    console.log(JSON.stringify({ event: "alert_email_sent", ip: clientIp }));
+  } catch (err) {
+    console.error(JSON.stringify({ event: "alert_email_failed", error: err?.message || String(err) }));
+  }
+}
+
+async function handleApi(request, url, env, ctx) {
   const path = url.pathname;
   const isHttps = url.protocol === "https:";
 
@@ -209,6 +250,10 @@ async function handleApi(request, url, env) {
         );
       }
       console.warn(JSON.stringify({ event: "admin_login_failed", ip: clientIp, attempt: nextCount }));
+      if (nextCount === LOGIN_MAX_ATTEMPTS && ctx?.waitUntil) {
+        const userAgent = request.headers.get("User-Agent") || "";
+        ctx.waitUntil(sendSecurityAlertEmail(env, clientIp, userAgent));
+      }
       await new Promise((r) => setTimeout(r, 300));
       return jsonResponse({ error: "Falsches Passwort." }, 401);
     }
@@ -339,12 +384,12 @@ async function handleApi(request, url, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     if (path.startsWith("/api/admin/")) {
-      return handleApi(request, url, env);
+      return handleApi(request, url, env, ctx);
     }
 
     if (path === "/data/site-data.json" && request.method === "GET") {

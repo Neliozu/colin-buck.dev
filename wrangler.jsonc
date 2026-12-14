@@ -19,6 +19,12 @@
       "id": "35cb6226827a40859b0873aac39dd8e5"
     }
   ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "colin.buck@web.de"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {
