@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Cloudflare Wrangler local state & secrets
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
