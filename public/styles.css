@@ -922,11 +922,22 @@ button { font: inherit; color: inherit; }
 .ms-done { color: var(--ink-muted); }
 .ms-done .ms-check { color: var(--done); }
 
+.updates-list li {
+  white-space: pre-line;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.updates-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
 .upd-date {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-soft);
+  margin-bottom: 4px;
 }
 
 .dialog-footer {
