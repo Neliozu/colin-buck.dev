@@ -253,6 +253,16 @@
           "src": "./images/thinkcentre-m720q.jpg",
           "alt": "Lenovo ThinkCentre M720q Tiny Homeserver-Hardware",
           "caption": "Hardware-Basis: Lenovo ThinkCentre M720q Tiny (i3 9th Gen · 16 GB RAM · 512 GB NVMe)"
+        },
+        {
+          "src": "./images/homeserver-ubuntu-install.jpg",
+          "alt": "Lenovo ThinkCentre M720q auf dem Schreibtisch während der Ubuntu-Einrichtung",
+          "caption": "Ubuntu-Grundsystem & Paketinstallation direkt am ThinkCentre"
+        },
+        {
+          "src": "./images/homeserver-samba-ssh.jpg",
+          "alt": "Dual-Monitor-Setup bei der Konfiguration von Samba und Docker/Jellyfin per SSH",
+          "caption": "Einrichtung von Samba (/etc/samba/smb.conf) und Docker/Jellyfin über SSH"
         }
       ],
       "status": "active",

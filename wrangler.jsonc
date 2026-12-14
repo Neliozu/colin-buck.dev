@@ -1,6 +1,7 @@
 {
   "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
   "name": "projekt-hub",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-07",
   "routes": [
     {
@@ -9,8 +10,15 @@
     }
   ],
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
+  "kv_namespaces": [
+    {
+      "binding": "CONTENT_KV",
+      "id": "35cb6226827a40859b0873aac39dd8e5"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

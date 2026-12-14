@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Admin — Colin Buck</title>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .admin-wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+    .admin-card {
+      background: var(--surface, rgba(255,255,255,0.03));
+      border: 1px solid var(--border, rgba(128,128,128,0.22));
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .admin-header {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .admin-tab {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border, rgba(128,128,128,0.28));
+      background: transparent; color: inherit; cursor: pointer; font: inherit; font-size: 0.92rem;
+    }
+    .admin-tab.is-active {
+      background: var(--accent, #e07a5f); color: #fff; border-color: transparent; font-weight: 600;
+    }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.84rem; font-weight: 600; opacity: 0.85; }
+    .field input, .field select, .field textarea {
+      font: inherit; font-size: 0.95rem; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border, rgba(128,128,128,0.3));
+      background: var(--bg, #111); color: inherit; width: 100%; box-sizing: border-box;
+    }
+    .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+    .btn-primary {
+      background: var(--accent, #e07a5f); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary {
+      background: transparent; color: inherit; border: 1px solid var(--border, rgba(128,128,128,0.35));
+      border-radius: 10px; padding: 9px 14px; font: inherit; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-danger {
+      background: transparent; color: #ef4444; border: 1px solid rgba(239,68,68,0.4);
+      border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer;
+    }
+    .status-banner {
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 0.92rem;
+      border: 1px solid var(--border, rgba(128,128,128,0.25));
+      display: none;
+    }
+    .status-banner.is-visible { display: block; }
+    .status-banner.is-ok { border-color: #22c55e; color: #22c55e; }
+    .status-banner.is-err { border-color: #ef4444; color: #ef4444; }
+    .list-item {
+      border: 1px solid var(--border, rgba(128,128,128,0.2));
+      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    }
+    .img-row {
+      display: grid; grid-template-columns: 110px 1fr auto; gap: 12px; align-items: start;
+      border: 1px solid var(--border, rgba(128,128,128,0.2)); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .img-row img { width: 110px; height: 76px; object-fit: cover; border-radius: 8px; }
+    @media (max-width: 640px) {
+      .img-row { grid-template-columns: 1fr; }
+      .img-row img { width: 100%; height: 160px; }
+    }
+    .muted { opacity: 0.7; font-size: 0.88rem; }
+    .badge-source {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border, rgba(128,128,128,0.3));
+    }
+  </style>
+</head>
+<body>
+  <main class="admin-wrap">
+    <div class="admin-header">
+      <div>
+        <h1 style="margin:0 0 4px;">Admin-Bereich</h1>
+        <p class="muted" style="margin:0;">Inhalte, Dev-Logs &amp; Bilder direkt für <a href="/">colin-buck.dev</a> verwalten.</p>
+      </div>
+      <div class="admin-actions">
+        <a href="/" class="btn-secondary">Zur Website</a>
+        <button type="button" id="logoutBtn" class="btn-secondary" hidden>Abmelden</button>
+      </div>
+    </div>
+
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+    <!-- Login View -->
+    <section id="loginView" class="admin-card" hidden>
+      <h2 style="margin-top:0;">Anmelden</h2>
+      <p class="muted">Nur mit deinem Admin-Passwort zugänglich.</p>
+      <form id="loginForm" style="max-width:380px;">
+        <div class="field">
+          <label for="passwordInput">Admin-Passwort</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" required autofocus>
+        </div>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn">Einloggen</button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardView" hidden>
+      <div class="admin-card" style="padding:16px 20px;">
+        <div class="admin-header" style="margin-bottom:0;">
+          <div class="admin-actions">
+            <label for="langSelect" style="font-weight:600; font-size:0.9rem;">Sprache:</label>
+            <select id="langSelect" style="padding:8px 12px; border-radius:10px; font:inherit; background:var(--bg,#111); color:inherit; border:1px solid var(--border,rgba(128,128,128,0.3));">
+              <option value="de">Deutsch (site-data.json)</option>
+              <option value="en">English (site-data.en.json)</option>
+            </select>
+            <span id="sourceBadge" class="badge-source">Quelle: …</span>
+          </div>
+          <div class="admin-actions">
+            <button type="button" id="exportBtn" class="btn-secondary">JSON exportieren</button>
+            <button type="button" id="resetBtn" class="btn-danger">Git-Stand wiederherstellen</button>
+            <button type="button" id="saveBtn" class="btn-primary">Speichern &amp; live schalten</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab is-active" data-tab="projects">Projekte, Logs &amp; Bilder</button>
+        <button type="button" class="admin-tab" data-tab="profile">Profil &amp; Aktuell</button>
+        <button type="button" class="admin-tab" data-tab="timeline">Meilensteine</button>
+      </div>
+
+      <!-- Tab: Projects -->
+      <div id="tab-projects" class="tab-panel">
+        <div class="admin-card">
+          <div class="admin-header" style="margin-bottom:14px;">
+            <div class="admin-actions" style="flex:1;">
+              <label for="projectSelect" style="font-weight:600;">Projekt wählen:</label>
+              <select id="projectSelect" style="min-width:260px; flex:1; max-width:420px; padding:9px 12px; border-radius:10px; font:inherit; background:var(--bg,#111); color:inherit; border:1px solid var(--border,rgba(128,128,128,0.3));"></select>
+            </div>
+            <div class="admin-actions">
+              <button type="button" id="addProjectBtn" class="btn-secondary">+ Neues Projekt</button>
+              <button type="button" id="deleteProjectBtn" class="btn-danger">Projekt löschen</button>
+            </div>
+          </div>
+
+          <div id="projectEditor">
+            <div class="field-grid">
+              <div class="field">
+                <label for="projTitle">Titel</label>
+                <input id="projTitle" type="text">
+              </div>
+              <div class="field">
+                <label for="projStatus">Status</label>
+                <select id="projStatus">
+                  <option value="active">Aktiv (active)</option>
+                  <option value="planned">Geplant (planned)</option>
+                  <option value="paused">Pausiert (paused)</option>
+                  <option value="completed">Abgeschlossen (completed)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projCategory">Kategorie</label>
+                <input id="projCategory" type="text" placeholder="z. B. Linux / IT">
+              </div>
+              <div class="field">
+                <label for="projTags">Tags (kommagetrennt)</label>
+                <input id="projTags" type="text" placeholder="Linux, Docker, Jellyfin">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="projSummary">Kurzbeschreibung (Karte)</label>
+              <textarea id="projSummary" style="min-height:68px;"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="projDescription">Ausführliche Beschreibung (Detailansicht)</label>
+              <textarea id="projDescription" style="min-height:130px;"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="projHighlights">Highlights (eine Zeile pro Stichpunkt)</label>
+              <textarea id="projHighlights" style="min-height:100px;"></textarea>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="projLiveUrl">Live-URL (optional)</label>
+                <input id="projLiveUrl" type="url" placeholder="https://...">
+              </div>
+              <div class="field">
+                <label for="projRepoUrl">GitHub-URL (optional)</label>
+                <input id="projRepoUrl" type="url" placeholder="https://github.com/...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dev-Logs / Updates -->
+        <div class="admin-card">
+          <h3 style="margin-top:0;">Dev-Log / Updates</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="newLogDate">Datum</label>
+              <input id="newLogDate" type="date">
+            </div>
+            <div class="field" style="grid-column: span 2;">
+              <label for="newLogText">Neuer Log-Eintrag</label>
+              <textarea id="newLogText" style="min-height:68px;" placeholder="Was hast du umgesetzt oder gelernt?"></textarea>
+            </div>
+          </div>
+          <button type="button" id="addLogBtn" class="btn-secondary" style="margin-bottom:16px;">+ Log-Eintrag hinzufügen</button>
+          <div id="logsList"></div>
+        </div>
+
+        <!-- Images / Screenshots -->
+        <div class="admin-card">
+          <h3 style="margin-top:0;">Bilder &amp; Screenshots</h3>
+          <p class="muted">Bild direkt vom PC oder Handy hochladen – wird automatisch in Cloudflare gespeichert und dem Projekt angehängt.</p>
+          <div class="field-grid" style="align-items:end;">
+            <div class="field">
+              <label for="imageUploadInput">Bilddatei (JPG, PNG, WebP, GIF, max. 10 MB)</label>
+              <input id="imageUploadInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+            </div>
+            <div class="field">
+              <label for="imageCaptionInput">Bildunterschrift (optional)</label>
+              <input id="imageCaptionInput" type="text" placeholder="Kurze Beschreibung für das Bild">
+            </div>
+            <div class="field">
+              <button type="button" id="uploadImageBtn" class="btn-primary">Bild hochladen &amp; anhängen</button>
+            </div>
+          </div>
+          <div id="imagesList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Profile & Now -->
+      <div id="tab-profile" class="tab-panel" hidden>
+        <div class="admin-card">
+          <h3 style="margin-top:0;">Profil</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="profRole">Rolle / Eyebrow</label>
+              <input id="profRole" type="text">
+            </div>
+            <div class="field">
+              <label for="profLocation">Standort</label>
+              <input id="profLocation" type="text">
+            </div>
+            <div class="field">
+              <label for="profMainFocus">Hauptfokus</label>
+              <input id="profMainFocus" type="text">
+            </div>
+            <div class="field">
+              <label for="profEmail">E-Mail</label>
+              <input id="profEmail" type="email">
+            </div>
+          </div>
+          <div class="field">
+            <label for="profStatusText">Status-Text (Hero)</label>
+            <textarea id="profStatusText" style="min-height:70px;"></textarea>
+          </div>
+          <div class="field">
+            <label for="profBio">Über mich (Bio)</label>
+            <textarea id="profBio" style="min-height:110px;"></textarea>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-header" style="margin-bottom:12px;">
+            <h3 style="margin:0;">Aktuell-Einträge</h3>
+            <button type="button" id="addNowBtn" class="btn-secondary">+ Eintrag</button>
+          </div>
+          <div id="nowList"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Timeline -->
+      <div id="tab-timeline" class="tab-panel" hidden>
+        <div class="admin-card">
+          <div class="admin-header" style="margin-bottom:12px;">
+            <h3 style="margin:0;">Meilensteine (Timeline)</h3>
+            <button type="button" id="addTimelineBtn" class="btn-secondary">+ Meilenstein</button>
+          </div>
+          <div id="timelineList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./admin.js"></script>
+</body>
+</html>
