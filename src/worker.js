@@ -419,8 +419,8 @@ export default {
     }
 
     if (path === "/admin" || path === "/admin/") {
-      const adminUrl = new URL("/admin.html", request.url);
-      const res = await env.ASSETS.fetch(new Request(adminUrl, request));
+      const adminUrl = new URL("/admin", request.url);
+      const res = await env.ASSETS.fetch(new Request(adminUrl, { method: request.method, headers: request.headers }));
       const headers = new Headers(res.headers);
       headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(res.body, { status: res.status, headers });
