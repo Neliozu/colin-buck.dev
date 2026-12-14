@@ -542,7 +542,7 @@ function renderAll() {
 async function loadLangData(lang) {
   if (state.cache[lang]) return state.cache[lang];
   const file = lang === "en" ? "./data/site-data.en.json" : "./data/site-data.json";
-  const res = await fetch(file);
+  const res = await fetch(file, { cache: "no-cache" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   state.cache[lang] = data;
