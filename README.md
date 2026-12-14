@@ -8,7 +8,7 @@ My personal portfolio and project tracker where I document active projects, dev 
 
 - **Bilingual (DE / EN):** Instant language switch backed by structured JSON (`site-data.json` & `site-data.en.json`).
 - **Privacy-first:** Self-hosted fonts (`Newsreader`, `IBM Plex Sans`, `IBM Plex Mono`), no third-party trackers, built-in privacy modal.
-- **Built-in Admin CMS (`/admin`):** Password-protected browser interface to edit projects, add dev-log entries, upload screenshots, and publish changes live to Cloudflare KV.
+- **Built-in Admin CMS:** Password-protected browser interface on a configurable secret route (`ADMIN_PATH`) to edit projects, add dev-log entries, upload screenshots, and publish changes live to Cloudflare KV.
 - **Security hardening:**
   - Server-side session verification using HMAC-SHA256 signed `HttpOnly; Secure; SameSite=Strict` cookies.
   - Constant-time password & signature comparison via Web Crypto (`SHA-256`).
@@ -48,6 +48,7 @@ npm run dev
 # Set required Worker secrets (one-time setup)
 npx wrangler secret put ADMIN_PASSWORD
 npx wrangler secret put ADMIN_SESSION_SECRET
+npx wrangler secret put ADMIN_PATH   # e.g. /your-custom-admin-route
 
 # Deploy to Cloudflare Workers
 npm run deploy

@@ -418,12 +418,21 @@ export default {
       });
     }
 
-    if (path === "/admin" || path === "/admin/") {
+    const adminPath = (env.ADMIN_PATH || "/admin").replace(/\/+$/, "") || "/admin";
+
+    if (path === adminPath || path === `${adminPath}/`) {
       const adminUrl = new URL("/admin", request.url);
       const res = await env.ASSETS.fetch(new Request(adminUrl, { method: request.method, headers: request.headers }));
       const headers = new Headers(res.headers);
       headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(res.body, { status: res.status, headers });
+    }
+
+    if (
+      adminPath !== "/admin" &&
+      (path === "/admin" || path === "/admin/" || path === "/admin.html")
+    ) {
+      return new Response("Not found", { status: 404 });
     }
 
     return env.ASSETS.fetch(request);
