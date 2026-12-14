@@ -636,6 +636,13 @@
     });
   });
 
+  window.addEventListener("beforeunload", (e) => {
+    if (state.dirty || el.newLogText.value.trim().length > 0) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
   el.newLogDate.value = todayIso();
   checkSession();
 })();
