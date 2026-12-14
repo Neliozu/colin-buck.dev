@@ -1,6 +1,8 @@
 const SESSION_COOKIE_NAME = "admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_WINDOW_SECONDS = 15 * 60; // 15 minutes
 
 const ALLOWED_IMAGE_TYPES = new Map([
   ["image/jpeg", "jpg"],
@@ -171,6 +173,22 @@ async function handleApi(request, url, env) {
       console.error(JSON.stringify({ event: "admin_login_misconfigured" }));
       return jsonResponse({ error: "Admin credentials not configured on Worker" }, 500);
     }
+
+    const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+    const rlKey = `ratelimit:login:${clientIp}`;
+    const now = Date.now();
+    const rlRecord = env.CONTENT_KV ? await env.CONTENT_KV.get(rlKey, "json") : null;
+    if (rlRecord && rlRecord.count >= LOGIN_MAX_ATTEMPTS && now < rlRecord.resetAt) {
+      const retryAfterSec = Math.max(1, Math.ceil((rlRecord.resetAt - now) / 1000));
+      const retryMins = Math.ceil(retryAfterSec / 60);
+      console.warn(JSON.stringify({ event: "admin_login_rate_limited", ip: clientIp, retryAfterSec }));
+      return jsonResponse(
+        { error: `Zu viele Fehlversuche. Bitte in ${retryMins} Minute(n) erneut versuchen.` },
+        429,
+        { "Retry-After": String(retryAfterSec) }
+      );
+    }
+
     let body;
     try {
       body = await request.json();
@@ -180,13 +198,27 @@ async function handleApi(request, url, env) {
 
     const valid = await timingSafeStringEqual(body?.password || "", env.ADMIN_PASSWORD);
     if (!valid) {
-      console.warn(JSON.stringify({ event: "admin_login_failed" }));
+      const activeWindow = rlRecord && now < rlRecord.resetAt;
+      const nextCount = activeWindow ? rlRecord.count + 1 : 1;
+      const nextResetAt = activeWindow ? rlRecord.resetAt : now + LOGIN_WINDOW_SECONDS * 1000;
+      if (env.CONTENT_KV) {
+        await env.CONTENT_KV.put(
+          rlKey,
+          JSON.stringify({ count: nextCount, resetAt: nextResetAt }),
+          { expirationTtl: LOGIN_WINDOW_SECONDS }
+        );
+      }
+      console.warn(JSON.stringify({ event: "admin_login_failed", ip: clientIp, attempt: nextCount }));
       await new Promise((r) => setTimeout(r, 300));
       return jsonResponse({ error: "Falsches Passwort." }, 401);
     }
 
+    if (env.CONTENT_KV && rlRecord) {
+      await env.CONTENT_KV.delete(rlKey);
+    }
+
     const token = await createSessionToken(env.ADMIN_SESSION_SECRET);
-    console.log(JSON.stringify({ event: "admin_login_success" }));
+    console.log(JSON.stringify({ event: "admin_login_success", ip: clientIp }));
     return jsonResponse(
       { ok: true },
       200,
